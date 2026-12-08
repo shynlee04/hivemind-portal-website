@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 const ROOT = process.cwd();
 
-const BANNED = [
+const BANNED_ALL_SRC = [
   "swe-2-max",
   "argon-4-high",
   "glm-5.3-flash",
@@ -15,11 +15,29 @@ const BANNED = [
   "ModelSlotChain",
   "Payload",
   "hmoc-steward-acp@0.2",
+  "hmoc-steward-acp@0.3",
+  "hmoc-steward-acp@0.4.0",
   "devin_run",
   "devin_doctor",
-  "hmoc-steward-acp@0.3",
   "tools denied",
   "công cụ bị chặn",
+  "1:Workstreams",
+  "2:Setup & Harnesses",
+  "2:Graph & DB",
+];
+
+const BANNED_MODULE_AND_DICTIONARY_PATTERNS: ReadonlyArray<{
+  readonly label: string;
+  readonly pattern: RegExp;
+}> = [
+  { label: "/freebuff slash command", pattern: /(^|[^/:])\/freebuff(?![.a-z0-9-])/ },
+  { label: "hivemind-delegate", pattern: /hivemind-delegate/ },
+  { label: "hivemind-doctor", pattern: /hivemind-doctor/ },
+  { label: "/hivemind-setup", pattern: /\/hivemind-setup/ },
+  { label: "The Spine", pattern: /\bThe Spine\b/ },
+  { label: "The Honeycomb", pattern: /\bThe Honeycomb\b/ },
+  { label: "substrate.valve", pattern: /substrate\.valve/ },
+  { label: "substrate.viewport", pattern: /substrate\.viewport/ },
 ];
 
 function collectFiles(dir: string): Array<string> {
@@ -28,7 +46,7 @@ function collectFiles(dir: string): Array<string> {
     const path = join(dir, entry);
     if (statSync(path).isDirectory()) {
       files.push(...collectFiles(path));
-    } else {
+    } else if (/\.(ts|tsx|js|jsx|mjs|json|css)$/.test(path)) {
       files.push(path);
     }
   }
@@ -36,14 +54,20 @@ function collectFiles(dir: string): Array<string> {
 }
 
 describe("banned stale claims", () => {
-  test("no banned claim appears anywhere in src/ or the dictionaries", () => {
+  test("no banned claim appears in src/ code, styles, or JSON dictionaries", () => {
     const files = collectFiles(join(ROOT, "src"));
     for (const file of files) {
       const content = readFileSync(file, "utf8");
-      for (const claim of BANNED) {
+      for (const claim of BANNED_ALL_SRC) {
         expect(
           content.includes(claim),
           `${file} contains banned claim "${claim}"`,
+        ).toBe(false);
+      }
+      for (const rule of BANNED_MODULE_AND_DICTIONARY_PATTERNS) {
+        expect(
+          rule.pattern.test(content),
+          `${file} contains retired capability claim "${rule.label}"`,
         ).toBe(false);
       }
     }

@@ -1,23 +1,27 @@
 import enRaw from "./en.json";
 import viRaw from "./vi.json";
 import {
-  ArtIdSchema,
+  InfographicIdSchema,
   LocaleSchema,
   PortalDictionarySchema,
+  SubstrateShotIdSchema,
   SUPPORTED_LOCALES,
-  type ArtId,
+  type InfographicId,
   type Locale,
   type PortalDictionary,
+  type SubstrateShotId,
 } from "./schema";
 
 export {
-  ArtIdSchema,
+  InfographicIdSchema,
   LocaleSchema,
   PortalDictionarySchema,
+  SubstrateShotIdSchema,
   SUPPORTED_LOCALES,
-  type ArtId,
+  type InfographicId,
   type Locale,
   type PortalDictionary,
+  type SubstrateShotId,
 };
 
 const DICTIONARIES: Record<Locale, PortalDictionary> = {

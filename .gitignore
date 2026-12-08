@@ -14,3 +14,5 @@ coverage/
 
 .taste-skill/inspect/
 .vercel/
+playwright-report/
+test-results/

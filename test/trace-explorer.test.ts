@@ -1,67 +1,75 @@
 import { describe, expect, test } from "bun:test";
-import {
-  exampleChangePackage,
-  openLeaf,
-  type TraceBranch,
-  type TraceLeaf,
-} from "@/modules/trace-explorer";
 import type { Locale } from "@/modules/locale-dictionary";
+import {
+  formatComposerMention,
+  getMcpToolSample,
+  getSessionTrajectory,
+  type McpToolId,
+} from "@/modules/trace-explorer";
 
 const LOCALES: ReadonlyArray<Locale> = ["en", "vi"];
+const MCP_TOOLS: Array<McpToolId> = [
+  "hivemind_orient",
+  "hivemind_search",
+  "hivemind_traverse",
+  "hivemind_record",
+];
 
-const EXPECTED_KIND: Record<TraceBranch, TraceLeaf["kind"]> = {
-  source: "diff",
-  test: "diff",
-  actors: "actors",
-  evidence: "evidence",
-  "pre-existing": "diff",
-};
-
-describe("TraceExplorerModule seam", () => {
-  test("every package row handle opens a leaf of the expected kind", () => {
+describe("TraceExplorerModule seam (Substrate E4.6)", () => {
+  test("getSessionTrajectory returns E4.6 turns, related cross-harness activity, and 2:Map graph", () => {
     for (const locale of LOCALES) {
-      const change = exampleChangePackage(locale);
-      expect(change.id).toBe("c7f2");
-      expect(change.rows).toHaveLength(5);
-      for (const row of change.rows) {
-        expect(row.handle).toBe(`c7f2:${row.branch}`);
-        const leaf = openLeaf(row.handle, locale);
-        expect(leaf.kind).toBe(EXPECTED_KIND[row.branch]);
-        expect(leaf.kind).not.toBe("not-found");
-        expect(leaf.handle).toBe(row.handle);
+      const pkg = getSessionTrajectory(locale);
+      expect(pkg.repo).toBe("hivemind-steward-oc-devin-dev");
+      expect(pkg.branchSha).toBe("main@4f291a3");
+      expect(pkg.turns.length).toBeGreaterThanOrEqual(2);
+      expect(pkg.relatedActivity.length).toBeGreaterThanOrEqual(3);
+      expect(pkg.mapNodes.length).toBeGreaterThanOrEqual(4);
+      expect(pkg.mapEdges.length).toBeGreaterThanOrEqual(3);
+      expect(pkg.mcpSamples.map((s) => s.tool)).toEqual(MCP_TOOLS);
+    }
+  });
+
+  test("formatComposerMention produces newline-preserved ComposerNote chips for turns and related activity", () => {
+    for (const locale of LOCALES) {
+      const pkg = getSessionTrajectory(locale);
+      for (const turn of pkg.turns) {
+        const chip = formatComposerMention(turn.id, locale);
+        expect(chip.found).toBe(true);
+        if (chip.found) {
+          expect(chip.text).toContain("\n");
+          expect(chip.chipLabel.length).toBeGreaterThan(0);
+        }
+      }
+      for (const activity of pkg.relatedActivity) {
+        const chip = formatComposerMention(activity.id, locale);
+        expect(chip.found).toBe(true);
+        if (chip.found) {
+          expect(chip.text).toContain("\n");
+        }
+      }
+      const missing = formatComposerMention("missing-id", locale);
+      expect(missing).toEqual({ found: false, itemId: "missing-id" });
+    }
+  });
+
+  test("getMcpToolSample returns valid samples for all 4 strict MCP tools", () => {
+    for (const locale of LOCALES) {
+      for (const tool of MCP_TOOLS) {
+        const sample = getMcpToolSample(tool, locale);
+        expect(sample.tool).toBe(tool);
+        expect(sample.call).toContain(tool);
+        expect(sample.responseLines.length).toBeGreaterThan(0);
       }
     }
   });
 
-  test("the default leaf (evidence) reports stale bun test and current typecheck", () => {
-    for (const locale of LOCALES) {
-      const leaf = openLeaf("c7f2:evidence", locale);
-      expect(leaf.kind).toBe("evidence");
-      if (leaf.kind === "evidence") {
-        expect(leaf.checks.map((check) => check.state)).toEqual([
-          "stale",
-          "current",
-        ]);
-      }
-    }
-  });
-
-  test("unknown handles return a not-found leaf echoing the input", () => {
-    for (const handle of ["bogus", "c7f2:zzz", ":source", "c7f3:source"]) {
-      const leaf = openLeaf(handle, "en");
-      expect(leaf.kind).toBe("not-found");
-      expect(leaf.handle).toBe(handle);
-    }
-  });
-
-  test("en and vi rows share identical handles and branch order", () => {
-    const en = exampleChangePackage("en");
-    const vi = exampleChangePackage("vi");
-    expect(en.rows.map((row) => row.handle)).toEqual(
-      vi.rows.map((row) => row.handle),
+  test("en and vi share identical turn ids, activity ids, and map node ids", () => {
+    const en = getSessionTrajectory("en");
+    const vi = getSessionTrajectory("vi");
+    expect(en.turns.map((t) => t.id)).toEqual(vi.turns.map((t) => t.id));
+    expect(en.relatedActivity.map((a) => a.id)).toEqual(
+      vi.relatedActivity.map((a) => a.id),
     );
-    expect(en.rows.map((row) => row.branch)).toEqual(
-      vi.rows.map((row) => row.branch),
-    );
+    expect(en.mapNodes.map((n) => n.id)).toEqual(vi.mapNodes.map((n) => n.id));
   });
 });

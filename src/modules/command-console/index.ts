@@ -1,7 +1,8 @@
+import type { HarnessId } from "@/modules/ecosystem";
 import { LocaleSchema, type Locale } from "@/modules/locale-dictionary";
-import { CONSOLE_COPY, type ConsoleCopy, type ConsoleKeyId } from "./answers";
+import { CONSOLE_COPY, type CommandGroup, type ConsoleCopy } from "./answers";
 
-export type Harness = "devin" | "antigravity" | "freebuff";
+export type { CommandGroup };
 export type TuiTone = "prompt" | "agent" | "tool" | "plan" | "muted" | "ok";
 
 export interface TuiLine {
@@ -17,19 +18,28 @@ interface AnswerBase {
 }
 
 export type CommandAnswer =
-  | (AnswerBase & { readonly kind: "hosted-picker"; readonly harness: Harness })
+  | (AnswerBase & { readonly kind: "cli-check" })
+  | (AnswerBase & { readonly kind: "cli-diagnostics" })
+  | (AnswerBase & { readonly kind: "cli-project" })
+  | (AnswerBase & { readonly kind: "tui-harnesses" })
+  | (AnswerBase & { readonly kind: "tui-connect" })
+  | (AnswerBase & { readonly kind: "tui-compact" })
   | (AnswerBase & {
-    readonly kind: "hosted-task";
-    readonly harness: Harness;
-    readonly task: string;
-  })
-  | (AnswerBase & { readonly kind: "delegate"; readonly harness: Harness })
-  | (AnswerBase & { readonly kind: "setup" })
-  | (AnswerBase & { readonly kind: "setup-health" })
-  | (AnswerBase & { readonly kind: "key"; readonly key: string })
+      readonly kind: "subagent";
+      readonly harness: HarnessId;
+      readonly task: string;
+    })
+  | (AnswerBase & {
+      readonly kind: "config-snippet";
+      readonly harness: HarnessId;
+    })
+  | (AnswerBase & { readonly kind: "env-bypass" })
+  | (AnswerBase & { readonly kind: "safe-disable" })
+  | (AnswerBase & {
+      readonly kind: "retired-migration";
+      readonly retiredCommand: string;
+    })
   | (AnswerBase & { readonly kind: "unknown" });
-
-export type CommandGroup = "open" | "session" | "agent";
 
 export interface PluginCommand {
   readonly group: CommandGroup;
@@ -38,163 +48,139 @@ export interface PluginCommand {
   readonly what: string;
 }
 
-const HARNESS_NAMES: Record<Harness, string> = {
-  devin: "Devin",
-  antigravity: "Antigravity",
-  freebuff: "Freebuff",
-};
-
-const KEY_IDS: ReadonlySet<string> = new Set<ConsoleKeyId>([
-  "ctrl+o",
-  "ctrl+m",
-  "ctrl+e",
-  "ctrl+t",
-  "ctrl+x",
-  "esc",
-  "devin-children",
-  "hivemind-doctor",
-]);
-
-const KEY_ALIASES: Record<string, ConsoleKeyId> = {
-  "ctrl-o": "ctrl+o",
-  "ctrl-m": "ctrl+m",
-  "ctrl-e": "ctrl+e",
-  "ctrl-t": "ctrl+t",
-  "ctrl-x": "ctrl+x",
-  escape: "esc",
-};
-
 function copyFor(locale: Locale): ConsoleCopy {
   return CONSOLE_COPY[LocaleSchema.parse(locale)];
 }
 
-function pickerAnswer(
-  copy: ConsoleCopy,
-  harness: Harness,
-): CommandAnswer {
-  const picker = copy.pickers[harness];
-  return {
-    kind: "hosted-picker",
-    harness,
-    title: picker.title,
-    summary: picker.summary,
-    lines: [
-      { tone: "muted", label: "", text: copy.pickerNewSession },
-      { tone: "agent", label: "", text: picker.sessions[0] },
-      { tone: "agent", label: "", text: picker.sessions[1] },
-    ],
-  };
+function resolveHarnessFromText(text: string): HarnessId {
+  const lower = text.toLowerCase();
+  if (lower.includes("antigravity") || lower.includes("agy")) {
+    return "antigravity";
+  }
+  if (lower.includes("claude")) {
+    return "claude-acp";
+  }
+  if (lower.includes("cursor") || lower.includes("grok")) {
+    return "cursor";
+  }
+  if (lower.includes("copilot")) {
+    return "github-copilot-acp";
+  }
+  return "devin";
 }
 
-function hostedTaskAnswer(
+function subagentAnswer(
   copy: ConsoleCopy,
-  harness: Harness,
+  harness: HarnessId,
   task: string,
 ): CommandAnswer {
+  const detail = copy.subagent.harnesses[harness];
+  const resolvedTask = task || copy.subagent.defaultTask;
   return {
-    kind: "hosted-task",
+    kind: "subagent",
     harness,
-    task,
-    title: `${HARNESS_NAMES[harness]}${copy.hostedTask.titleSuffix}`,
-    summary: copy.hostedTask.summary,
-    lines: [
-      { tone: "prompt", label: copy.hostedTask.promptLabel, text: task },
-      {
-        tone: "plan",
-        label: copy.hostedTask.planLabel,
-        text: copy.hostedTask.planText,
-      },
-      {
-        tone: "tool",
-        label: copy.hostedTask.toolLabel,
-        text: copy.hostedTask.toolText,
-      },
-      {
-        tone: "agent",
-        label: HARNESS_NAMES[harness],
-        text: copy.hostedTask.workingText,
-      },
-      { tone: "muted", label: "", text: copy.hostedTask.hintText },
-    ],
-  };
-}
-
-function delegateAnswer(
-  copy: ConsoleCopy,
-  harness: Harness,
-): CommandAnswer {
-  const freebuff = copy.delegateFreebuff;
-  return {
-    kind: "delegate",
-    harness,
-    title: `${copy.delegate.titlePrefix}${HARNESS_NAMES[harness]}`,
-    summary: harness === "freebuff" ? freebuff.summary : copy.delegate.summary,
+    task: resolvedTask,
+    title: `${copy.subagent.titlePrefix}${harness}-delegate`,
+    summary: copy.subagent.summary,
     lines: [
       {
         tone: "tool",
-        label: copy.delegate.agentLabel,
-        text: `hivemind-delegate → ${HARNESS_NAMES[harness]}`,
+        label: copy.subagent.labels.agent,
+        text: `subagent ${harness}-delegate "${resolvedTask}"`,
       },
       {
         tone: "muted",
-        label: copy.delegate.childLabel,
-        text: harness === "freebuff" ? freebuff.childText : copy.delegate.childText,
+        label: copy.subagent.labels.child,
+        text: `${detail.session} · ${detail.model}`,
+      },
+      {
+        tone: "plan",
+        label: copy.subagent.labels.bridge,
+        text: copy.subagent.bridgeText,
       },
       {
         tone: "ok",
-        label: copy.delegate.resultLabel,
-        text:
-          harness === "freebuff"
-            ? freebuff.resultText
-            : copy.delegate.resultText,
+        label: copy.subagent.labels.result,
+        text: copy.subagent.resultText,
       },
     ],
   };
 }
 
-function setupAnswer(copy: ConsoleCopy): CommandAnswer {
+function configSnippetAnswer(
+  copy: ConsoleCopy,
+  harness: HarnessId,
+): CommandAnswer {
+  const snippetByHarness: Record<HarnessId, ReadonlyArray<string>> = {
+    devin: ['"harnesses": { "devin": { "bin": "devin", "bridge": true } }'],
+    antigravity: [
+      '"harnesses": { "antigravity": { "bin": "agy", "bridge": true } }',
+    ],
+    "claude-acp": [
+      '"harnesses": { "claude-acp": { "bridge": "same-provider" } }',
+    ],
+    cursor: [
+      '"harnesses": { "cursor": { "bin": "grok", "bridge": true } }',
+    ],
+    "github-copilot-acp": [
+      '"harnesses": { "github-copilot": { "runtimeVariant": "cli" } }',
+    ],
+  };
   return {
-    kind: "setup",
-    title: copy.setup.title,
-    summary: copy.setup.summary,
+    kind: "config-snippet",
+    harness,
+    title: copy.configSnippet.title,
+    summary: copy.configSnippet.summary,
     lines: [
       {
-        tone: "agent",
-        label: copy.setup.questionLabel,
-        text: copy.setup.questionText,
+        tone: "tool",
+        label: "json",
+        text: snippetByHarness[harness][0] ?? "",
       },
-      { tone: "muted", label: "", text: copy.setup.optionsText },
       {
-        tone: "ok",
-        label: copy.setup.savedLabel,
-        text: copy.setup.savedText,
+        tone: "muted",
+        label: "note",
+        text: copy.configSnippet.note,
       },
     ],
   };
 }
 
-function setupHealthAnswer(copy: ConsoleCopy): CommandAnswer {
-  const health = copy.setupHealth;
-  return {
-    kind: "setup-health",
-    title: health.title,
-    summary: health.summary,
-    lines: [
-      { tone: "agent", label: health.agentLabel, text: health.agentText },
-      { tone: "muted", label: "", text: health.statusText },
-      { tone: "ok", label: health.nextLabel, text: health.nextText },
-    ],
-  };
-}
+function retiredMigrationAnswer(
+  copy: ConsoleCopy,
+  retiredCommand: string,
+  category: "hosted" | "quarantined" | "delegate" | "setup",
+): CommandAnswer {
+  const m = copy.retiredMigration;
+  const summaryMap = {
+    hosted: m.hostedSummary,
+    quarantined: m.quarantinedSummary,
+    delegate: m.delegateSummary,
+    setup: m.setupSummary,
+  } as const;
+  const replaceMap = {
+    hosted: m.hostedReplace,
+    quarantined: m.quarantinedReplace,
+    delegate: m.delegateReplace,
+    setup: m.setupReplace,
+  } as const;
+  const whyMap = {
+    hosted: m.hostedWhy,
+    quarantined: m.quarantinedWhy,
+    delegate: m.delegateWhy,
+    setup: m.setupWhy,
+  } as const;
 
-function keyAnswer(copy: ConsoleCopy, key: string): CommandAnswer {
-  const summary = copy.keySummaries[key as ConsoleKeyId] ?? "";
   return {
-    kind: "key",
-    key,
-    title: key,
-    summary,
-    lines: [{ tone: "tool", label: copy.keyLabel, text: summary }],
+    kind: "retired-migration",
+    retiredCommand,
+    title: `${m.titlePrefix}${retiredCommand}`,
+    summary: summaryMap[category],
+    lines: [
+      { tone: "muted", label: m.labels.retired, text: retiredCommand },
+      { tone: "ok", label: m.labels.replaceWith, text: replaceMap[category] },
+      { tone: "plan", label: m.labels.why, text: whyMap[category] },
+    ],
   };
 }
 
@@ -211,46 +197,91 @@ export function interpretCommand(input: string, locale: Locale): CommandAnswer {
     };
   }
 
-  const firstSpace = trimmed.search(/\s/);
-  const token = (
-    firstSpace === -1 ? trimmed : trimmed.slice(0, firstSpace)
-  ).toLowerCase();
-  const rest = firstSpace === -1 ? "" : trimmed.slice(firstSpace + 1).trim();
+  const lower = trimmed.toLowerCase();
 
+  // CLI commands
+  if (lower.includes("hmoc-steward-acp") && lower.includes("--diagnostics")) {
+    return { kind: "cli-diagnostics", ...copy.cliDiagnostics };
+  }
+  if (lower.includes("hmoc-steward-acp") && lower.includes("--project")) {
+    return { kind: "cli-project", ...copy.cliProject };
+  }
   if (
-    token === "/devin" ||
-    token === "/antigravity" ||
-    token === "/freebuff"
+    lower === "--check" ||
+    (lower.includes("hmoc-steward-acp") && lower.includes("--check"))
   ) {
-    const harness = token.slice(1) as Harness;
-    return rest === ""
-      ? pickerAnswer(copy, harness)
-      : hostedTaskAnswer(copy, harness, rest);
-  }
-  if (token === "/hivemind-setup") {
-    return /^health$/i.test(rest) ? setupHealthAnswer(copy) : setupAnswer(copy);
-  }
-  if (token === "hivemind-delegate" || token === "delegate") {
-    if (/freebuff/i.test(rest)) return delegateAnswer(copy, "freebuff");
-    return delegateAnswer(
-      copy,
-      /antigravity/i.test(rest) ? "antigravity" : "devin",
-    );
-  }
-  if (token === "delegate-devin" || token === "/devin_delegate") {
-    return delegateAnswer(copy, "devin");
+    return { kind: "cli-check", ...copy.cliCheck };
   }
 
-  const aliased = KEY_ALIASES[token];
-  const canonical = aliased ?? token;
-  if (KEY_IDS.has(canonical)) {
-    return keyAnswer(copy, canonical);
+  // TUI slash commands
+  const firstToken = (lower.split(/\s+/)[0] ?? "").trim();
+  if (
+    firstToken === "/acp-harnesses" ||
+    firstToken === "/harnesses" ||
+    firstToken === "/acp"
+  ) {
+    return { kind: "tui-harnesses", ...copy.tuiHarnesses };
   }
-  if (trimmed.startsWith("@")) {
-    return keyAnswer(copy, "@");
+  if (firstToken === "/connect") {
+    return { kind: "tui-connect", ...copy.tuiConnect };
   }
-  if (trimmed === "/") {
-    return keyAnswer(copy, "/");
+  if (firstToken === "/compact") {
+    return { kind: "tui-compact", ...copy.tuiCompact };
+  }
+
+  // Env & safe disable
+  if (lower.includes("hmoc_steward_startup_discovery")) {
+    return { kind: "env-bypass", ...copy.envBypass };
+  }
+  if (lower.includes("-hivemind-steward-oc-devin") || lower === "disable") {
+    return { kind: "safe-disable", ...copy.safeDisable };
+  }
+
+  // Config snippets (harnesses.*)
+  if (firstToken.startsWith("harnesses.") || firstToken === "opencode.json") {
+    return configSnippetAnswer(copy, resolveHarnessFromText(lower));
+  }
+
+  // Builtin subagent calls
+  if (
+    firstToken === "subagent" ||
+    /^(devin|antigravity|claude-acp|cursor|github-copilot)-delegate$/.test(
+      firstToken,
+    )
+  ) {
+    const rest =
+      firstToken === "subagent"
+        ? trimmed.slice(firstToken.length).trim()
+        : trimmed;
+    const harness = resolveHarnessFromText(rest);
+    const task = rest
+      .replace(
+        /^(devin|antigravity|claude-acp|cursor|github-copilot)-delegate\s*/i,
+        "",
+      )
+      .trim();
+    return subagentAnswer(copy, harness, task);
+  }
+
+  // Helpful migration responses for retired 0.6.x commands
+  if (/^\/free[b]uff$/i.test(firstToken)) {
+    return retiredMigrationAnswer(copy, firstToken, "quarantined");
+  }
+  if (/^\/(devin|antigravity)$/i.test(firstToken)) {
+    return retiredMigrationAnswer(copy, firstToken, "hosted");
+  }
+  if (
+    /^hive[m]ind-delegate$/i.test(firstToken) ||
+    /^delegate-devin$/i.test(firstToken) ||
+    /^\/devin_delegate$/i.test(firstToken)
+  ) {
+    return retiredMigrationAnswer(copy, firstToken, "delegate");
+  }
+  if (
+    /^\/hive[m]ind-setup$/i.test(firstToken) ||
+    /^hive[m]ind-doctor$/i.test(firstToken)
+  ) {
+    return retiredMigrationAnswer(copy, firstToken, "setup");
   }
 
   return {
