@@ -35,6 +35,7 @@ Routes under `src/app/[locale]/` are thin Server Component composition shells. I
 - **Deployment gate:** Never run `git push` or `vercel --prod` without explicit owner approval.
 - **Hygiene & quality:** Update `STRUCTURE.md` on file/dir add, move, or removal. Keep every file `< 1,000` LOC. Zero unnecessary comments. Test behavior at public module seams (`test/*.test.ts`) and keep `test/banned-claims.test.ts` green.
 - **Discovery & Hivemind workflow:** Bridge rules/skills via `.agents/{rules,skills}.json`; repo conventions live in `docs/agents/*.md` and `src/modules/{AGENTS,GLOSSARY}.md`.
+- **Latest-version auto-alignment:** Inherit `/Users/MAC/Documents/coding-projects/AGENTS.md` latest-version governance — always keep portal showcase copy, install specs, and product metadata (`PRODUCTS`, `CommandConsoleModule`, `en`/`vi` dictionaries) synchronized to the owner's latest published/verified `hmoc-steward-acp` and `hivemind-substrate` versions.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
