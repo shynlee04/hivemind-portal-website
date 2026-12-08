@@ -1,30 +1,31 @@
-# GLOSSARY: Hivemind portal
+# GLOSSARY: Hivemind Portal (`hivemind-portal-website`)
 
-Use these names in code, copy and tests. Product terms come from the plugin repositories; do not invent new ones.
+Root shared vocabulary for `hivemind-portal-website`. Module-specific implementation terms live in [`src/modules/GLOSSARY.md`](src/modules/GLOSSARY.md). Product terms come from verified source repositories (`hmoc-steward-acp@0.7.1` and `hivemind-substrate` `0.2.0-beta.1` / `Epic E4.6 Rev 2.1`); do not invent synonyms.
 
-## Products
+## Ecosystem Products
 
-- **Hivemind:** the umbrella name for the two plugins below.
-- **Steward (`hmoc-steward-acp`):** OpenCode V2 plugin that runs foreign agents inside OpenCode.
-- **Substrate (`hivemind-substrate`):** OpenCode V2 plugin that archives, indexes and prunes session context.
+- **Hivemind:** Umbrella name for the two independent OpenCode V2 plugins below.
+- **Steward (`hmoc-steward-acp@0.7.1`):** MIT-licensed OpenCode V2 plugin (`3` runtime dependencies) that integrates external coding agents over ACP as native OpenCode providers, models, efforts, and `subagent` delegates.
+- **Substrate (`hivemind-substrate`):** Local-first, out-of-repo control plane and cross-harness memory plugin (`0.2.0-beta.1` published on npm; `Epic E4.6 Rev 2.1` live preview evidenced in Desktop screenshots).
 
-## Steward terms
+## Steward Terms
 
-- **Harness / agent:** a foreign coding agent Steward bridges: Devin, Antigravity, Freebuff. Site copy says "agent"; code says `Harness`.
-- **Hosted session:** a real foreign session opened in the TUI (`/devin`, `/antigravity`, `/freebuff`).
-- **Delegation:** a task handed to a harness in a genuine OpenCode child session (`hivemind-delegate`, `delegate-devin`, `/devin_delegate`). Foreground waits; background reports later.
-- **Setup:** `/hivemind-setup` (choose), `/hivemind-setup health` (static read: ready / action-required / blocked), `hivemind-doctor` (engine checks under consent).
+- **Harness:** An external coding agent bridged by Steward over ACP v1: `devin`, `antigravity`, `claude-acp`, `cursor` (Cursor / Grok Build `2.x`), and `github-copilot-acp`.
+- **Harness-as-Model:** Steward `0.7.x` model where OpenCode owns root/child sessions, transcripts, diffs, and permissions while each Harness executes as a native provider (`<provider>/<model>#<effort>`).
+- **Zero-Setup Startup Discovery:** Bounded `session/new` probe with zero `session/prompt` frames and zero silent vendor auth handshakes (`HMOC_STEWARD_STARTUP_DISCOVERY=off` per-process bypass).
+- **ForeignPermissionMediator:** Host-mediated permission bridge enforcing `48` `PROTECTED_PERMISSION_ANCHORS` (`.env`, `.ssh`, `.aws`, credentials) over `*:* allow`, exact-literal `shell` saves, `${origin}/*` `webfetch` saves, and Mode-B `ses_fsub*` child ask routing.
+- **Loopback `opencode_subagent` MCP Bridge:** Scoped per-harness loopback bridge (`harnesses.<id>.bridge`) enabling a primary Harness session (e.g., `antigravity/gemini-4-neon#xhigh`) to dispatch OpenCode `.opencode/agents/*.md` roles and parallel subagents.
 
-## Substrate terms
+## Substrate Terms
 
-- **The Spine:** `.session-archive/` JSONL transcripts plus `blobs/<sha256>.txt`.
-- **The Honeycomb:** `.session-archive/index.sqlite`: sessions, delegations, file touches, receipts, AST skeletons, PageRank repo map, git co-change.
-- **Valve:** `substrate.valve`: replaces old tool output with blob breadcrumbs; manifest states `FRESH | SLICE | STALE`.
-- **Trace:** `substrate.viewport({ action: "trace" })`: call 1 returns the change-set package, call 2 a leaf (`<change>:<branch>` handle).
+- **Out-of-Repo Control Plane (`~/.hivemind/`):** External storage (`control-plane.sqlite` at `user_version = 4`, `vectors.sqlite` `384`-dim `int8` MemPalace across `8` Palace Halls) keeping zero clutter inside tracked Git repositories.
+- **4-Tool Cross-Platform MCP:** Strict MCP surface exposed by the `127.0.0.1` loopback daemon (`DAEMON_API_VERSION = 2`): `hivemind_orient`, `hivemind_search`, `hivemind_traverse`, `hivemind_record`.
+- **3-Tab Desktop Control Center (`Epic E4.6 Rev 2.1`):** Rebuilt Substrate tabs: `1:Trajectory` (active-session timeline + `Related Cross-Harness Activity`), `2:Map` (interactive visual canvas with `same branch` edges), and `3:Setup` (installed harnesses, local vector embedder, 4-skill pack).
+- **Click-to-`@ Mention` (`ComposerNote`) & `ComposerPill`:** One-click chip attaching any session, turn, subagent, or map node into OpenCode's composer, paired with 6-signal context-fatigue recovery actions.
 
-## Portal terms
+## Portal & Visual Terms
 
-- **Install plan:** ordered `InstallStep`s from `buildInstallPlan(plugins, scope)`.
-- **Fragment:** an HTML rendering of a TUI moment, root marked `data-ui`.
-- **Hex motif:** the pointy-top honeycomb cell used for every mask, button and bullet.
-- **Art id:** `agent | honeycomb | yield | build | orbit | diagram` — generated SVG scenes rendered by `HexArt`, with per-locale alt text under `common.images`.
+- **Precision Dark Control Plane:** Portal visual direction (`.taste-skill/direction.json` v2): obsidian `#07090D`, copper `#FF6B2B`, cyan `#38BDF8`, emerald `#10B981`, `Be Vietnam Pro` + `JetBrains Mono`.
+- **HeroTopology:** Client-only Three.js `0.187.0` 3D ACP constellation with `IntersectionObserver` pause and deterministic 2D SVG fallback under `prefers-reduced-motion: reduce` or missing WebGL.
+- **Infographic & Substrate Media (`MediaCatalogModule`):** Typed catalog (`public/media/{infographics,substrate,brand}/`) verified on disk against `test/media-catalog.test.ts`.
+- **Planned Roadmap (`ROADMAP_ITEMS`):** Post-completion items (`docs`, `storybook`, `discord`, `blog`) shown on the portal without broken routes or premature claims.
