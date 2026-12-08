@@ -17,16 +17,16 @@ export function HomePage({
   return (
     <>
       <HomeHero dict={dict} locale={locale} />
-      <ComplianceSection compliance={dict.home.compliance} />
       <OrchestrationExplorer orchestration={dict.home.orchestration} />
-      <InfographicShowcase
-        infographics={dict.home.infographics}
-        common={dict.common}
-      />
       <SubstratePreview
         substratePreview={dict.home.substratePreview}
         common={dict.common}
         locale={locale}
+      />
+      <ComplianceSection compliance={dict.home.compliance} />
+      <InfographicShowcase
+        infographics={dict.home.infographics}
+        common={dict.common}
       />
       <InstallConfigurator install={dict.home.install} common={dict.common} />
       <HomeLedger dict={dict} />

@@ -15,6 +15,8 @@ export type SubstrateShotId =
   | "control-center"
   | "extensions";
 
+export type StewardShotId = "tui-picker" | "tui-delegation";
+
 export type BrandMediaId = "og-portal";
 
 export interface MediaAsset<TId extends string = string> {
@@ -122,6 +124,23 @@ export const SUBSTRATE_SCREENSHOTS: ReadonlyArray<MediaAsset<SubstrateShotId>> =
   },
 ];
 
+export const STEWARD_SCREENSHOTS: ReadonlyArray<MediaAsset<StewardShotId>> = [
+  {
+    id: "tui-picker",
+    path: "/media/steward/tui-model-picker-5-harnesses.png",
+    width: 2560,
+    height: 1440,
+    aspectRatio: "2560 / 1440",
+  },
+  {
+    id: "tui-delegation",
+    path: "/media/steward/tui-subagent-delegated-turn.png",
+    width: 2560,
+    height: 1440,
+    aspectRatio: "2560 / 1440",
+  },
+];
+
 export const BRAND_MEDIA: Record<BrandMediaId, MediaAsset<BrandMediaId>> = {
   "og-portal": {
     id: "og-portal",
@@ -135,6 +154,7 @@ export const BRAND_MEDIA: Record<BrandMediaId, MediaAsset<BrandMediaId>> = {
 export const ALL_MEDIA_ASSETS: ReadonlyArray<MediaAsset> = [
   ...INFOGRAPHICS,
   ...SUBSTRATE_SCREENSHOTS,
+  ...STEWARD_SCREENSHOTS,
   BRAND_MEDIA["og-portal"],
 ];
 
@@ -154,6 +174,16 @@ export function getSubstrateShotById(
   const found = SUBSTRATE_SCREENSHOTS.find((item) => item.id === id);
   if (!found) {
     throw new Error(`Unknown substrate screenshot id: ${id}`);
+  }
+  return found;
+}
+
+export function getStewardShotById(
+  id: StewardShotId,
+): MediaAsset<StewardShotId> {
+  const found = STEWARD_SCREENSHOTS.find((item) => item.id === id);
+  if (!found) {
+    throw new Error(`Unknown steward screenshot id: ${id}`);
   }
   return found;
 }

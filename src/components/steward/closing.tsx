@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { PRODUCTS } from "@/modules/ecosystem";
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
@@ -12,29 +12,27 @@ export function StewardClosing({
   readonly locale: Locale;
 }) {
   return (
-    <section className="section section-elevated" data-testid="steward-closing">
+    <section className="band band-canvas" data-testid="steward-closing">
       <div className={`container ${styles.closingBox}`}>
         <div>
           <h2 className={styles.closingTitle}>
-            <span>{closing.line1}</span>{" "}
-            <span className={styles.heroTitleAccent}>{closing.line2}</span>
+            <span>{closing.line1}</span> <span>{closing.line2}</span>
           </h2>
           <p className={styles.closingBody}>{closing.body}</p>
         </div>
 
         <div className={styles.closingActions}>
-          <Link href={`/${locale}#install`} className="btn btn-primary">
-            <span>{closing.primary}</span>
-            <ArrowRight size={16} aria-hidden="true" />
+          <Link href={`/${locale}#install`} className="btn btn-ink">
+            {closing.primary}
           </Link>
           <a
             href={PRODUCTS.steward.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary"
+            className="btn btn-outline"
           >
             <span>{closing.secondary}</span>
-            <ExternalLink size={14} aria-hidden="true" />
+            <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

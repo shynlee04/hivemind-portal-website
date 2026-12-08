@@ -1,7 +1,8 @@
-import { ExternalLink, Info, Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { PRODUCTS } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
+import { getSubstrateShotById } from "@/modules/media-catalog";
 import styles from "./substrate.module.css";
 
 export function SubstrateHero({
@@ -10,31 +11,33 @@ export function SubstrateHero({
   readonly dict: PortalDictionary;
 }) {
   const hero = dict.substrate.hero;
+  const heroShot = getSubstrateShotById("trajectory");
+  const shotMeta = dict.common.substrateShots.trajectory;
 
   return (
-    <section className={styles.hero} data-testid="substrate-hero">
-      <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot eyebrow-dot--substrate" aria-hidden="true" />
-          {hero.eyebrow}
-        </p>
+    <section className={`${styles.hero} studio-enter`} data-testid="substrate-hero">
+      <div className={`container ${styles.heroGrid}`}>
+        <div className={styles.heroCopy}>
+          <p className={styles.heroMeta}>{hero.eyebrow}</p>
 
-        <h1 className={styles.heroTitle} aria-label={hero.accessibleHeadline}>
-          <span>{hero.line1}</span>{" "}
-          <span className={styles.heroTitleAccent}>{hero.line2}</span>
-        </h1>
+          <h1 className={styles.heroTitle} aria-label={hero.accessibleHeadline}>
+            <span>{hero.line1}</span>
+            <span>{hero.line2}</span>
+          </h1>
 
-        <p className={styles.heroSupport}>{hero.support}</p>
+          <p className={styles.heroSupport}>{hero.support}</p>
 
-        <p className={styles.disclosureBanner} data-testid="substrate-disclosure">
-          <Info size={16} aria-hidden="true" className={styles.disclosureIcon} />
-          <span>{hero.disclosure}</span>
-        </p>
+          <p className={styles.disclosureLine} data-testid="substrate-disclosure">
+            {hero.disclosure}
+          </p>
 
-        <div className={styles.installRow}>
           <div className={styles.installBox}>
-            <Terminal size={15} aria-hidden="true" className={styles.installIcon} />
-            <code>{hero.installCommand}</code>
+            <div className={styles.installCode}>
+              <span className={styles.promptPrefix} aria-hidden="true">
+                $
+              </span>
+              <code>{hero.installCommand}</code>
+            </div>
             <CopyButton
               text={hero.installCommand}
               label={dict.common.copy}
@@ -47,27 +50,55 @@ export function SubstrateHero({
 
           <div className={styles.heroLinks}>
             <a
-              href={PRODUCTS.substrate.npmUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              <span>{dict.common.npm}</span>
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
-            <a
               href={PRODUCTS.substrate.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-substrate"
+              className="btn btn-ink"
             >
               <span>{dict.common.github}</span>
-              <ExternalLink size={14} aria-hidden="true" />
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            <a
+              href={PRODUCTS.substrate.npmUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              <span>{dict.common.npm}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
+
+          <p className={styles.installNote}>{hero.installNote}</p>
         </div>
 
-        <p className={styles.installNote}>{hero.installNote}</p>
+        <div className={styles.heroMedia}>
+          <div className={styles.windowFrame}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={heroShot.path}
+              alt={shotMeta.alt}
+              width={heroShot.width}
+              height={heroShot.height}
+              className={styles.windowImg}
+            />
+          </div>
+
+          <dl className={styles.heroMetrics}>
+            <div className={styles.heroMetric}>
+              <dt>Strict MCP Tools</dt>
+              <dd>{PRODUCTS.substrate.mcpToolCount}</dd>
+            </div>
+            <div className={styles.heroMetric}>
+              <dt>MemPalace Halls</dt>
+              <dd>8</dd>
+            </div>
+            <div className={styles.heroMetric}>
+              <dt>Local Vector Dim</dt>
+              <dd>384</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
   );

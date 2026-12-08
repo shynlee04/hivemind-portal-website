@@ -33,7 +33,10 @@ export function TraceExplorer({
     if (!result.found) return;
     setMentions((prev) => {
       if (prev.some((item) => item.itemId === itemId)) return prev;
-      return [...prev, { itemId, chipLabel: result.chipLabel, meta: result.meta, text: result.text }];
+      return [
+        ...prev,
+        { itemId, chipLabel: result.chipLabel, meta: result.meta, text: result.text },
+      ];
     });
   };
 
@@ -47,14 +50,11 @@ export function TraceExplorer({
   return (
     <section
       id="trace"
-      className="section section-elevated"
+      className="band band-instrument"
       data-testid="substrate-trace-explorer"
     >
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot eyebrow-dot--substrate" aria-hidden="true" />
-          {trajectoryDict.eyebrow}
-        </p>
+        <p className="section-kicker">{trajectoryDict.eyebrow}</p>
         <h2 className="section-heading">{trajectoryDict.heading}</h2>
         <p className="section-body">{trajectoryDict.body}</p>
 
@@ -62,12 +62,12 @@ export function TraceExplorer({
           <div className={styles.traceWindow}>
             <div className={styles.traceHeader}>
               <div className={styles.traceIdentity}>
-                <GitBranch size={15} aria-hidden="true" className={styles.iconSubstrate} />
+                <GitBranch size={14} aria-hidden="true" className={styles.branchIcon} />
                 <code>{pkg.repo}</code>
-                <span className="mono-chip mono-chip--substrate">{pkg.branchSha}</span>
-                <span className="mono-chip mono-chip--verified">{pkg.daemonStatus}</span>
+                <code className={styles.branchSha}>{pkg.branchSha}</code>
+                <span className={styles.daemonBadge}>{pkg.daemonStatus}</span>
               </div>
-              <span className="mono-chip">{pkg.statusBadge}</span>
+              <span className={styles.statusText}>{pkg.statusBadge}</span>
             </div>
 
             <div
@@ -103,13 +103,13 @@ export function TraceExplorer({
               <div className={styles.trajectoryBody} data-testid="trace-trajectory-panel">
                 <div className={styles.turnList}>
                   {pkg.turns.map((turn) => (
-                    <article key={turn.id} className={styles.turnCard}>
+                    <article key={turn.id} className={styles.turnItem}>
                       <div className={styles.turnTop}>
                         <div className={styles.turnMeta}>
-                          <span className="mono-chip mono-chip--substrate">
-                            #{turn.turnIndex} · {turn.harness}
+                          <span className={styles.turnIndex}>
+                            #{turn.turnIndex} {turn.harness}
                           </span>
-                          <code>{turn.model}</code>
+                          <code className={styles.turnModel}>{turn.model}</code>
                         </div>
                         <button
                           type="button"
@@ -127,8 +127,8 @@ export function TraceExplorer({
                       <div className={styles.dispatchList}>
                         {turn.dispatches.map((disp) => (
                           <div key={disp.id} className={styles.dispatchRow}>
-                            <code>{disp.agent}</code>
-                            <span className="mono-chip">{disp.harness}</span>
+                            <code className={styles.dispatchAgent}>{disp.agent}</code>
+                            <span className={styles.dispatchHarness}>{disp.harness}</span>
                             <span className={styles.dispatchSummary}>{disp.summary}</span>
                           </div>
                         ))}
@@ -143,10 +143,10 @@ export function TraceExplorer({
                     {pkg.relatedActivity.map((act) => (
                       <div key={act.id} className={styles.relatedRow}>
                         <div className={styles.relatedInfo}>
-                          <span className="mono-chip">{act.harness}</span>
+                          <span className={styles.relatedHarness}>{act.harness}</span>
                           <span className={styles.relatedName}>{act.title}</span>
                           <span className={styles.relatedMeta}>
-                            {act.relation} · {act.age}
+                            {act.relation} ({act.age})
                           </span>
                         </div>
                         <button
@@ -165,47 +165,42 @@ export function TraceExplorer({
               </div>
             ) : (
               <div className={styles.mapPanel} data-testid="trace-map-panel">
-                <div className={styles.mapColumns}>
+                <div className={styles.mapGrid}>
                   {pkg.mapNodes.map((node) => {
                     const selected = node.id === selectedNodeId;
                     return (
                       <button
                         key={node.id}
                         type="button"
-                        className={styles.mapNodeCard}
+                        className={styles.mapNodeBtn}
                         data-selected={selected ? "true" : "false"}
                         data-testid={`map-node-${node.id}`}
                         onClick={() => setSelectedNodeId(node.id)}
                       >
                         <div className={styles.mapNodeTop}>
-                          <span className="mono-chip mono-chip--substrate">
-                            {node.harness}
-                          </span>
-                          <span className="mono-chip">{node.status}</span>
+                          <span className={styles.mapHarness}>{node.harness}</span>
+                          <span className={styles.mapStatus}>{node.status}</span>
                         </div>
-                        <strong>{node.title}</strong>
-                        <code>{node.branchSha}</code>
+                        <strong className={styles.mapNodeTitle}>{node.title}</strong>
+                        <code className={styles.mapNodeSha}>{node.branchSha}</code>
                       </button>
                     );
                   })}
                 </div>
                 {selectedMapNode ? (
                   <div className={styles.mapInspector} data-testid="map-node-inspector">
-                    <code>{selectedMapNode.id}</code> ·{" "}
-                    <span>{selectedMapNode.title}</span> ·{" "}
-                    <span className="mono-chip mono-chip--verified">
+                    <code>{selectedMapNode.id}</code>
+                    <span>{selectedMapNode.title}</span>
+                    <code className={styles.mapInspectorSha}>
                       {selectedMapNode.branchSha}
-                    </span>
+                    </code>
                   </div>
                 ) : null}
               </div>
             )}
           </div>
 
-          <aside
-            className={styles.composerPanel}
-            data-testid="trace-composer-panel"
-          >
+          <aside className={styles.composerPanel} data-testid="trace-composer-panel">
             <h3 className={styles.composerTitle}>{trajectoryDict.composerTitle}</h3>
             {mentions.length === 0 ? (
               <p className={styles.composerEmpty} data-testid="composer-empty-state">

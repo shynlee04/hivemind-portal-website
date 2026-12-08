@@ -5,16 +5,16 @@
     "switchLocaleLabel": "Tiếng Việt",
     "pages": {
       "home": {
-        "title": "Hivemind: 5 ACP Harnesses & Out-of-Repo Memory for OpenCode V2",
-        "description": "hmoc-steward-acp@0.7.1 brings Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot into OpenCode V2 as native providers. hivemind-substrate adds a 3-tab Desktop Control Center and 4-tool MCP memory."
+        "title": "Hivemind — Five ACP coding agents in OpenCode V2",
+        "description": "Steward 0.7.1 wires Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot directly into OpenCode V2 with 3 runtime dependencies. Substrate adds a local ~/.hivemind/ memory plane."
       },
       "steward": {
-        "title": "Hivemind Steward 0.7.1: Harness-as-Model for OpenCode V2",
-        "description": "Five ToS-safe ACP coding harnesses, 3 runtime dependencies, zero-setup startup discovery, multi-account /connect sync, and 48 protected permission anchors."
+        "title": "Steward 0.7.1 — Harness-as-Model for OpenCode V2",
+        "description": "Five unmodified vendor CLIs over official ACP, zero-setup catalog discovery, multi-account /connect sync, and 48 protected permission anchors."
       },
       "substrate": {
-        "title": "Hivemind Substrate: Out-of-Repo Control Plane & Session Trajectory",
-        "description": "hivemind-substrate (0.2.0-beta.1 on npm, Epic E4.6 Rev 2.1 live preview): ~/.hivemind/ SQLite + 384-dim MemPalace, 1:Trajectory, 2:Map, 3:Setup, and Click-to-@ Mention."
+        "title": "Substrate — Local cross-harness memory for OpenCode V2",
+        "description": "Out-of-repo ~/.hivemind/ SQLite control plane, 384-dim MemPalace retrieval, 3-tab Desktop Control Center (Epic E4.6 preview), and 4-tool MCP."
       }
     }
   },
@@ -32,275 +32,275 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyAria": "Copy command",
-    "copyAll": "Copy all",
+    "copyAll": "Copy all commands",
     "npm": "npm",
     "github": "GitHub",
-    "youtube": "Watch Demo",
+    "youtube": "Watch walkthrough",
     "closeModal": "Close preview",
     "expandImage": "Inspect full resolution",
-    "reducedMotionActive": "Reduced motion · 2D topology active",
-    "webglBadge": "WebGL 3D Topology",
-    "svgFallbackBadge": "Interactive 2D Topology",
+    "reducedMotionActive": "2D CAD blueprint (reduced motion)",
+    "webglBadge": "Interactive 3D stack",
+    "svgFallbackBadge": "Interactive 2D blueprint",
     "infographics": {
       "overview": {
-        "title": "01 · Harness-as-Model Overview",
-        "caption": "Five official ACP harnesses register as native OpenCode V2 providers with zero-setup session/new discovery and zero prompt frames.",
+        "title": "Harness-as-Model Overview",
+        "caption": "Five official ACP CLIs register as first-class OpenCode V2 providers with zero prompt-frame discovery.",
         "alt": "Architecture diagram showing OpenCode V2 Host connected via hmoc-steward-acp to Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot."
       },
       "architecture": {
-        "title": "02 · 4-Tier Canonical ACP Spine",
-        "caption": "Strict inward-only dependency boundaries isolate ACP v1 stdio wire adapters from OpenCode host runtime, UI surfaces, and quarantined legacy/.",
+        "title": "4-Tier Canonical ACP Spine",
+        "caption": "Inward-only boundaries separate stdio ACP wire adapters from OpenCode runtime hooks and quarantined legacy code.",
         "alt": "4-Tier Canonical ACP Spine diagram illustrating inward-only imports across UI Surfaces, Harness Wire Adapters, Neutral Core Domain, and Canonical ACP v2 Preview Contract."
       },
       "quickstart": {
-        "title": "03 · Zero-Setup Quickstart in 4 Steps",
-        "caption": "Check prerequisites read-only, wire global or project config, keep vendor-native sign-in, and pick any provider/model#effort in OpenCode.",
+        "title": "Zero-Setup Quickstart",
+        "caption": "Scan prerequisites read-only, wire global or project config, keep vendor login intact, and pick any model in OpenCode.",
         "alt": "Four-step quickstart guide: Check Prerequisites, Install Plugin, Vendor Sign-In, and Auto-Discover and Run."
       },
       "execution": {
-        "title": "04 · Root Sessions, Subagents & Continuity",
-        "caption": "Whole-session Mode A providers, Mode B builtin subagent delegates (ses_fsub* projection), opencode_subagent MCP bridge, and barrier-aware /compact.",
+        "title": "Root Sessions, Subagents & Continuity",
+        "caption": "Whole-session providers, builtin subagent delegates (ses_fsub* projection), opencode_subagent MCP bridge, and barrier-aware /compact.",
         "alt": "Execution diagram contrasting Mode A whole-session providers and Mode B builtin subagent delegates above the OpenCode Continuity and Compaction Engine."
       },
       "security": {
-        "title": "05 · Host-Governed Permissions & Defense",
-        "caption": "ForeignPermissionMediator enforces 48 protected anchors over *:* allow, exact-literal Allow always shell saves, realpath workspace containment, and env scrubbing.",
+        "title": "Host-Governed Permissions & Defense",
+        "caption": "ForeignPermissionMediator enforces 48 protected anchors over *:* allow, exact-literal shell approvals, realpath containment, and env scrubbing.",
         "alt": "Security architecture diagram showing Foreign Ask Routing, Action Normalization, ForeignPermissionMediator, Host Policy, and workspace containment."
       },
       "cheatsheet": {
-        "title": "06 · Operator Cheat Sheet & Surfaces",
-        "caption": "All 5 active provider IDs, delegate agents, CLI --check / --diagnostics flags, /acp-harnesses UI, opencode.json options, and safe disable syntax.",
+        "title": "Operator Cheat Sheet & Surfaces",
+        "caption": "All five provider IDs, delegate agents, CLI diagnostics flags, /acp-harnesses controls, opencode.json keys, and hyphen disable syntax.",
         "alt": "Operator cheat sheet table listing the 5 active providers, CLI and slash commands, per-project opencode.json options, and safe disable instructions."
       }
     },
     "substrateShots": {
       "trajectory": {
-        "title": "01 · 1:Trajectory & Cross-Harness Activity",
-        "caption": "Active-session-bound timeline (main@4f291a3, Daemon Running) showing Related Cross-Harness Activity across OpenCode, Antigravity, and Cursor on the same branch.",
+        "title": "1:Trajectory & Cross-Harness Activity",
+        "caption": "Active timeline bound to main@4f291a3 showing live sibling sessions across OpenCode, Antigravity, and Cursor.",
         "alt": "OpenCode Desktop screenshot showing Hivemind Substrate 1:Trajectory tab with Daemon Running and Related Cross-Harness Activity across OpenCode, Antigravity, and Cursor."
       },
       "single-mention": {
-        "title": "02 · Click-to-@ Mention Composer Chip",
-        "caption": "Clicking @ Mention on any trajectory header or activity card attaches a structured ComposerNote chip straight into OpenCode's composer.",
+        "title": "Click-to-@ Mention Composer Chip",
+        "caption": "One click on @ Mention attaches a structured ComposerNote chip directly into OpenCode's chat input.",
         "alt": "Desktop screenshot showing a structured ComposerNote chip attached inside the OpenCode chat composer after clicking @ Mention."
       },
       "multi-mention": {
-        "title": "03 · Cross-Harness Multi-@ Mention & Toast",
-        "caption": "Attach multiple sessions across OpenCode and Antigravity into one prompt context with instant confirmation toast feedback.",
+        "title": "Multi-Harness @ Mention & Confirmation",
+        "caption": "Pull context from separate OpenCode and Antigravity runs into a single prompt with immediate toast confirmation.",
         "alt": "Desktop screenshot showing two ComposerNote chips from OpenCode and Antigravity alongside the Mention attached confirmation toast."
       },
       "map-fatigue": {
-        "title": "04 · 2:Map Canvas & 6-Signal Context Fatigue",
-        "caption": "Interactive 2:Map session graph (OPENCODE, ANTIGRAVITY, CURSOR on same branch) paired with the ComposerPill fatigue split popover.",
+        "title": "2:Map Graph & Context Fatigue Guard",
+        "caption": "Interactive branch graph across harnesses paired with the 6-signal split advisor when context begins to saturate.",
         "alt": "Desktop screenshot showing the 2:Map node-and-edge graph canvas alongside the Strong split suggested context fatigue popover."
       },
       "setup": {
-        "title": "05 · 3:Setup, Harnesses, Embedder & 4-Skill Pack",
-        "caption": "Wired global harnesses, fallback:local-dense-384 vector indexing (107 / 4775 chunks), global 4-Skill Pack, and multi-repo switcher.",
+        "title": "3:Setup, Embedder & 4-Skill Pack",
+        "caption": "Wired global harnesses, local fallback:local-dense-384 embeddings, the global 4-Skill Pack, and repo switching.",
         "alt": "Desktop screenshot showing the 3:Setup tab with 6 Wired Global harnesses, Local Vector Embedder status, Hivemind 4-Skill Pack, and project switcher dropdown."
       },
       "control-center": {
-        "title": "06 · Multi-Project Control Center (11 Repos)",
-        "caption": "Open Hub modal tracking branch@sha, Stage A/B status, and verification receipts across 11 registered repositories.",
+        "title": "Multi-Project Control Center",
+        "caption": "Open Hub modal tracking branch commits, Stage A/B atlas state, and verification receipts across 11 repositories.",
         "alt": "Desktop screenshot of the Hivemind Multi-Project Control Center modal tracking 11 registered repositories with verification receipts."
       },
       "extensions": {
-        "title": "07 · Dual Plugins Live in OpenCode V2 Extensions",
-        "caption": "Settings > Extensions > Plugins running hivemind-steward-oc-devin (Server + TUI) alongside hivemind-substrate (Server) and ACP Harnesses.",
+        "title": "Dual Plugins in OpenCode V2",
+        "caption": "Steward and Substrate running side by side inside OpenCode V2 Settings > Extensions > Plugins.",
         "alt": "OpenCode V2 Settings Extensions screenshot showing hivemind-steward-oc-devin and hivemind-substrate enabled together."
       }
     }
   },
   "home": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 · MIT Open Source · OpenCode V2",
-      "accessibleHeadline": "Five ACP coding harnesses and out-of-repo memory for OpenCode V2",
-      "line1": "Five ACP harnesses,",
-      "line2": "one native terminal.",
-      "support": "Steward 0.7.1 turns Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot into first-class OpenCode V2 providers with 3 runtime dependencies. Substrate pairs them with an out-of-repo ~/.hivemind/ control plane.",
-      "primary": "Configure Install",
-      "watchDemo": "Watch Live Demo",
-      "github": "View Source on GitHub",
-      "stewardLink": "Explore Steward 0.7.1",
+      "eyebrow": "hmoc-steward-acp@0.7.1 — OpenCode V2",
+      "accessibleHeadline": "Five coding agents in one native terminal with local cross-harness memory",
+      "line1": "Five coding agents.",
+      "line2": "One native terminal.",
+      "support": "Steward 0.7.1 brings Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot directly into OpenCode V2 with three runtime dependencies. Substrate adds local ~/.hivemind/ memory across every branch.",
+      "primary": "Configure install",
+      "watchDemo": "Watch 0.7.1 walkthrough",
+      "github": "Source on GitHub",
+      "stewardLink": "Explore Steward",
       "substrateLink": "Explore Substrate",
-      "topologyLabel": "Live ACP & Control-Plane Topology",
-      "topologyHint": "Select any node to inspect wire protocol, isolation, or continuity.",
+      "topologyLabel": "ACP & Control-Plane Stack",
+      "topologyHint": "Select any tier or harness module to inspect routing, auth, and isolation",
       "topologyNodes": [
         {
           "id": "opencode",
-          "label": "OpenCode V2 Host",
-          "sublabel": "v2.4.5 · Native Transcripts & Permissions",
+          "label": "OpenCode V2",
+          "sublabel": "v2.4.5 Host Core",
           "group": "host",
-          "detail": "Owns root & child sessions, diffs, /connect auth sync, /compact continuity, and the authoritative PermissionTable."
+          "detail": "Owns root and child transcripts, diffs, /connect multi-account auth, /compact continuity, and the authoritative PermissionTable."
         },
         {
           "id": "devin",
           "label": "Devin",
-          "sublabel": "devin/* · devin acp (3000.16.16)",
+          "sublabel": "devin acp (3000.16.16)",
           "group": "harness",
-          "detail": "Full-session and devin-delegate child turns using native devin auth login and session/load resume."
+          "detail": "Runs as a full-session provider or resumable devin-delegate subagent using native devin auth login and session/load."
         },
         {
           "id": "antigravity",
           "label": "Antigravity",
-          "sublabel": "antigravity/* · agy 1.5.25 + 1.4.3",
+          "sublabel": "agy 1.5.25 + managed 1.4.3",
           "group": "harness",
-          "detail": "Runs gemini-4-neon#xhigh and gemini-4-hydrogen#xhigh over official ACP with zero OAuth shims and ToS Section 6 safety."
+          "detail": "Serves gemini-4-neon#xhigh and gemini-4-hydrogen#xhigh over official ACP with zero OAuth shims and ToS Section 6 compliance."
         },
         {
           "id": "claude-acp",
           "label": "Claude Agent ACP",
-          "sublabel": "claude-acp/* · 0.115.0",
+          "sublabel": "claude-agent-acp 0.115.0",
           "group": "harness",
-          "detail": "Resolves CLAUDE_ACP_BIN, claude-agent-acp, or pinned npx @agentclientprotocol/claude-agent-acp@0.115.0."
+          "detail": "Resolves CLAUDE_ACP_BIN, local claude-agent-acp, or pinned npx @agentclientprotocol/claude-agent-acp@0.115.0 automatically."
         },
         {
           "id": "cursor",
           "label": "Cursor / Grok Build",
-          "sublabel": "cursor/* · Grok Build 2.x",
+          "sublabel": "Grok Build 2.x",
           "group": "harness",
-          "detail": "Supports cursor, grok-build, and grok config aliases with isolated GROK_HOME multi-account support."
+          "detail": "Unifies cursor, grok-build, and grok config aliases under one provider with isolated GROK_HOME accounts."
         },
         {
           "id": "copilot",
           "label": "GitHub Copilot",
-          "sublabel": "github-copilot-acp/* · 1.0.121",
+          "sublabel": "github-copilot-acp 1.0.121",
           "group": "harness",
-          "detail": "Leaves OpenCode's built-in github-copilot untouched; maps 0-model Free accounts honestly to Auto / Account default."
+          "detail": "Keeps OpenCode's built-in github-copilot untouched and maps 0-model Free accounts honestly to Auto / Account default."
         },
         {
           "id": "agents",
-          "label": ".opencode/agents/*.md",
-          "sublabel": "executor.md · judge.md · image-generator",
+          "label": ".opencode/agents",
+          "sublabel": "opencode_subagent MCP",
           "group": "agent",
-          "detail": "Loopback opencode_subagent MCP bridge lets foreign harnesses dispatch native OpenCode agents and parallel media workers."
+          "detail": "Loopback MCP bridge lets foreign harnesses dispatch native .opencode/agents/*.md specialists and parallel image workers."
         },
         {
           "id": "substrate",
-          "label": "Substrate ~/.hivemind/",
-          "sublabel": "1:Trajectory · 2:Map · 4-Tool MCP",
+          "label": "Substrate",
+          "sublabel": "~/.hivemind/ Control Plane",
           "group": "substrate",
-          "detail": "Out-of-repo SQLite + 384-dim MemPalace vector index tracking cross-harness turns with Click-to-@ Mention composer chips."
+          "detail": "Out-of-repo SQLite and 384-dim MemPalace vector index tracking cross-harness turns with Click-to-@ Mention chips."
         }
       ]
     },
     "compliance": {
-      "eyebrow": "0.6.x -> 0.7.1 Architectural Shift",
-      "heading": "Why Harness-as-Model replaced hosted-session TUI facades.",
-      "body": "Steward 0.7.1 deleted the old custom TUI wrappers, trimmed runtime dependencies from 11 down to 3, and moved to OpenCode-owned native sessions over official ACP.",
+      "eyebrow": "From 0.6.x to 0.7.1",
+      "heading": "We deleted the custom TUI wrappers and kept only the wire.",
+      "body": "Steward 0.6.x fought OpenCode with parallel hosted-session slash facades and 11 runtime dependencies. Version 0.7.1 cuts runtime dependencies to three, hands every session back to OpenCode, and opens the full MIT codebase.",
       "comparison": {
-        "legacyTitle": "Retired 0.6.x Pattern",
-        "legacyVersion": "0.6.x (Superseded)",
+        "legacyTitle": "0.6.x Hosted Facades",
+        "legacyVersion": "Retired",
         "legacyPoints": [
-          "11 runtime dependencies and custom hosted-session slash facades",
-          "Parallel UI trees fighting OpenCode's native transcript and keybindings",
-          "Manual setup wizards and separate doctor/delegate tool layers"
+          "11 runtime dependencies and custom hosted-session slash wrappers",
+          "Parallel UI trees competing with OpenCode transcripts and keybindings",
+          "Manual setup wizards and separate doctor/delegate command layers"
         ],
-        "currentTitle": "Steward 0.7.1 Harness-as-Model",
-        "currentVersion": "0.7.1 (npm latest · MIT)",
+        "currentTitle": "0.7.1 Harness-as-Model",
+        "currentVersion": "Current on npm (MIT)",
         "currentPoints": [
-          "3 runtime dependencies (@opencode/client, diff, jsonc-parser) — zero effect in runtime",
-          "Zero-setup startup discovery via bounded session/new (0 prompt frames)",
+          "3 runtime dependencies (@opencode/client, diff, jsonc-parser), zero effect in runtime",
+          "Zero-setup startup discovery via bounded session/new with zero prompt frames",
           "Full MIT source open at github.com/shynlee04/hmoc-steward-acp"
         ]
       },
       "tosBanner": {
-        "badge": "Google Antigravity ToS Section 6 · Dec 2, 2026",
-        "title": "100% ToS-compliant orchestration — zero OAuth shims or proxies.",
-        "body": "Unofficial OAuth extractors, raw API proxies, and quota-pool rotators trigger 403 PERMISSION_DENIED account bans. Steward spawns only unmodified official vendor CLIs over standardized ACP + MCP/skills/hooks."
+        "badge": "Antigravity ToS Section 6 (Dec 2, 2026)",
+        "title": "Official vendor CLIs only. Zero OAuth shims, zero account bans.",
+        "body": "Unofficial OAuth token scrapers, raw API proxies, and quota-pool rotators trigger 403 PERMISSION_DENIED bans across primary accounts. Steward spawns only unmodified official vendor CLIs over standardized ACP, MCP, skills, and hooks."
       }
     },
     "orchestration": {
-      "eyebrow": "Interactive Harness & Bridge Explorer",
-      "heading": "Switch harnesses or inspect live cross-provider orchestration.",
-      "body": "Use any of the five ACP Harnesses as your root provider or builtin subagent, and let OpenCode bridge turns across vendors in real time.",
-      "harnessesTabLabel": "5 Active ACP Harnesses",
-      "teamModeTabLabel": "Cross-Provider Team Mode",
+      "eyebrow": "Harnesses and Cross-Provider Teams",
+      "heading": "Pick any vendor as primary, delegate across the rest.",
+      "body": "Switch models mid-session in OpenCode or wire .opencode/agents/*.md specialists across vendors without breaking transcripts, diffs, or /compact continuity.",
+      "harnessesTabLabel": "Five official harnesses",
+      "teamModeTabLabel": "Cross-provider team mode",
       "harnesses": [
         {
           "id": "devin",
-          "summary": "Official Devin CLI (devin acp, baseline 3000.16.16) as both root provider and resumable devin-delegate subagent.",
+          "summary": "Official Devin CLI (devin acp, baseline 3000.16.16) wired as both primary provider and resumable devin-delegate subagent.",
           "highlights": [
             "Resolution: harnesses.devin.bin -> DEVIN_BIN -> devin acp",
-            "Auth: native devin auth login (zero secrets stored in opencode.json)",
-            "Continuity: durable SessionBindingDocument + session/load"
+            "Sign-in: native devin auth login with zero secrets in opencode.json",
+            "Continuity: durable SessionBindingDocument and session/load resume"
           ]
         },
         {
           "id": "antigravity",
-          "summary": "Official Antigravity CLI (agy 1.5.25) with verified managed 1.4.3 server fallback on macOS and Windows.",
+          "summary": "Official Antigravity CLI (agy 1.5.25) with verified managed 1.4.3 fallback across macOS and Windows.",
           "highlights": [
             "Resolution: AGY_ACP_BIN -> harnesses.antigravity.bin -> agy acp -> managed 1.4.3",
-            "Auth: agy sign-in, ACP authenticate, /connect, or GEMINI_API_KEY",
-            "Subagents: internal foreign children project cleanly onto ses_fsub*"
+            "Sign-in: agy sign-in, ACP authenticate, /connect, or GEMINI_API_KEY",
+            "Subagents: internal foreign children project onto native ses_fsub* turns"
           ]
         },
         {
           "id": "claude-acp",
-          "summary": "Claude Agent ACP (baseline 0.115.0) with automatic npx fallback when no global binary is pinned.",
+          "summary": "Claude Agent ACP (baseline 0.115.0) with automatic pinned npx fallback when no local binary is configured.",
           "highlights": [
             "Resolution: CLAUDE_ACP_BIN / CLAUDE_CODE_ACP -> claude-agent-acp -> npx @0.115.0",
-            "Config alias: accepts both claude-acp and claude in opencode.json",
-            "Auth: claude auth login or ANTHROPIC_API_KEY with CLAUDE_CONFIG_DIR isolation"
+            "Config aliases: accepts claude-acp and claude in opencode.json",
+            "Sign-in: claude auth login or ANTHROPIC_API_KEY with isolated CLAUDE_CONFIG_DIR"
           ]
         },
         {
           "id": "cursor",
-          "summary": "Cursor Agent and Grok Build 2.x unified under the cursor provider with isolated GROK_HOME accounts.",
+          "summary": "Cursor Agent and Grok Build 2.x unified under the cursor provider with isolated GROK_HOME multi-account support.",
           "highlights": [
             "Resolution: CURSOR_AGENT_BIN / GROK_AGENT_BIN -> cursor-agent / agent / grok / ~/.grok/bin/agent-host",
             "Config aliases: cursor, grok-build, and grok",
-            "Auth: grok login, cursor-agent login, XAI_API_KEY, or CURSOR_API_KEY"
+            "Sign-in: grok login, cursor-agent login, XAI_API_KEY, or CURSOR_API_KEY"
           ]
         },
         {
           "id": "github-copilot-acp",
-          "summary": "GitHub Copilot ACP registered as github-copilot-acp so OpenCode's built-in github-copilot stays untouched.",
+          "summary": "GitHub Copilot ACP registered as github-copilot-acp so OpenCode's built-in github-copilot provider stays intact.",
           "highlights": [
             "Resolution: COPILOT_ACP_BIN -> copilot --acp -> copilot-language-server --acp -> pinned npx",
-            "Honest 0-model catalog: Free Copilot 1.0.121 exposes nd-delegate (Auto / Account default)",
-            "Auth: GitHub Copilot OAuth, COPILOT_GITHUB_TOKEN, or GITHUB_TOKEN"
+            "Honest catalog: Free Copilot 1.0.121 exposes nd-delegate (Auto / Account default)",
+            "Sign-in: GitHub Copilot OAuth, COPILOT_GITHUB_TOKEN, or GITHUB_TOKEN"
           ]
         }
       ],
       "teamMode": {
-        "badge": "Proven Live on Camera · Dec 2026",
-        "title": "Antigravity primary orchestrating DeepSeek, OpenAI, and parallel image-generators.",
-        "summary": "Via Steward's loopback opencode_subagent MCP bridge, an Antigravity primary session inside OpenCode dispatches native .opencode/agents/*.md specialists and parallel media subagents seamlessly.",
-        "videoLabel": "Watch the full walkthrough",
+        "badge": "Recorded live in Dec 2026",
+        "title": "Antigravity driving DeepSeek, OpenAI, and parallel image generators inside one OpenCode session.",
+        "summary": "Using Steward's loopback opencode_subagent MCP bridge, an Antigravity root session dispatches native .opencode/agents/*.md specialists and parallel visual workers straight back into your transcript.",
+        "videoLabel": "Watch the full demo",
         "flow": [
           {
-            "step": "01 · Primary",
+            "step": "Step 1",
             "actor": "OpenCode build",
             "model": "antigravity/gemini-4-neon#xhigh",
-            "output": "Plans & coordinates multi-agent execution inside native OpenCode transcript"
+            "output": "Coordinates the plan and owns the native OpenCode root transcript"
           },
           {
-            "step": "02 · Bridge",
+            "step": "Step 2",
             "actor": "opencode_subagent MCP",
             "model": "antigravity/gemini-4-hydrogen#xhigh (ses_fsub*)",
-            "output": "Projects Antigravity internal children into OpenCode with host-governed permissions"
+            "output": "Projects internal Antigravity subagents into OpenCode under host permissions"
           },
           {
-            "step": "03 · Specialists",
+            "step": "Step 3",
             "actor": "executor.md + judge.md",
             "model": "opencode-go/deepseek-v4.1-flash#max & openai/gpt-6.2-sol#xhigh",
-            "output": "Hot-swappable .opencode/agents/*.md roles run implementation and review"
+            "output": "Hot-swappable .opencode/agents/*.md manifests execute code and independent review"
           },
           {
-            "step": "04 · Media",
+            "step": "Step 4",
             "actor": "Parallel image-generator",
             "model": "Antigravity subagents",
-            "output": "Generates 6 x 1376x768 architecture infographics directly from OpenCode"
+            "output": "Generates all six 1376x768 architecture plates directly from the active session"
           }
         ]
       }
     },
     "infographics": {
-      "eyebrow": "Visual Architecture Atlas",
-      "heading": "Six 0.7.1 system infographics, inspectable at full resolution.",
-      "body": "Generated live during the cross-provider orchestration walkthrough and verified against the v0.7.1 codebase.",
-      "openFullRes": "Open full-resolution view",
+      "eyebrow": "System Blueprints",
+      "heading": "Six technical plates from the 0.7.1 codebase.",
+      "body": "Generated live inside the cross-provider walkthrough and audited line by line against the shipped plugin.",
+      "openFullRes": "Inspect full resolution",
       "items": [
         "overview",
         "architecture",
@@ -311,48 +311,48 @@
       ]
     },
     "substratePreview": {
-      "eyebrow": "Hivemind Substrate · Companion Memory",
-      "heading": "Out-of-repo control plane across every harness on your branch.",
-      "body": "Substrate stores transcripts, Git CommitBatches, VerificationReceipts, and a 384-dim MemPalace vector index inside ~/.hivemind/ — keeping git status completely clean.",
-      "disclosure": "Release boundary: hivemind-substrate 0.2.0-beta.1 is published on npm; these 7 Retina Desktop screenshots showcase the live Epic E4.6 Rev 2.1 rebuild (ENGINEERING_VERIFIED, UAT_PENDING).",
-      "exploreLink": "Open Substrate Deep-Dive",
+      "eyebrow": "Hivemind Substrate",
+      "heading": "One local memory plane watching every harness on your branch.",
+      "body": "Substrate indexes transcripts, commits, verification receipts, and a 384-dim MemPalace vector store inside ~/.hivemind/ so your git working tree stays spotless.",
+      "disclosure": "hivemind-substrate 0.2.0-beta.1 is published on npm. These Retina captures preview the upcoming Epic E4.6 Desktop Control Center rebuild.",
+      "exploreLink": "Open Substrate deep-dive",
       "tabs": [
         {
           "id": "trajectory",
           "tab": "1:Trajectory",
-          "title": "Active-session timeline & cross-harness radar",
-          "body": "Binds to branch@shortSha, shows Daemon Running, collapses noisy loops by default, surfaces Related Cross-Harness Activity across OpenCode, Antigravity, and Cursor, and attaches @ Mention chips into the composer.",
+          "title": "Session timeline and cross-harness radar",
+          "body": "Locks onto branch@shortSha, filters repetitive tool noise, surfaces sibling sessions from OpenCode, Antigravity, and Cursor on the same branch, and attaches @ Mention chips in one click.",
           "shotId": "trajectory"
         },
         {
           "id": "map",
           "tab": "2:Map",
-          "title": "Interactive node-and-edge canvas & fatigue guard",
-          "body": "Browser-safe SVG/HTML graph with zoom controls, Collapse All, Expand Active, docked node inspector, and the 6-signal ComposerPill fatigue split advisor.",
+          "title": "Interactive branch graph and context fatigue guard",
+          "body": "Explore cross-harness sessions on a native zoomable graph canvas paired with a 6-signal fatigue advisor that suggests clean handoff splits before quality degrades.",
           "shotId": "map-fatigue"
         },
         {
           "id": "setup",
           "tab": "3:Setup",
-          "title": "Installed harnesses, local embedder & 4-Skill Pack",
-          "body": "Displays only installed harnesses (Wired Global), manages the local fallback:local-dense-384 embedder with [Prefetch Models], and installs the global Hivemind 4-Skill Pack.",
+          "title": "Installed harnesses, local embeddings, and 4-Skill Pack",
+          "body": "Detects installed CLIs automatically, runs local 384-dim embeddings (fallback:local-dense-384) with zero cloud keys, and wires the global Hivemind 4-Skill Pack.",
           "shotId": "setup"
         },
         {
           "id": "hub",
           "tab": "Open Hub",
-          "title": "Multi-Project Control Center (11 repos witnessed live)",
-          "body": "Tracks branch@sha, Stage A/B atlas enrichment, verification receipts, and [Open Draft] / [Refresh Atlas] actions across every registered repository.",
+          "title": "Multi-Project Control Center across 11 live repos",
+          "body": "Monitor branch heads, Stage A/B code-atlas freshness, and verification receipts across every registered repository from a single desktop overlay.",
           "shotId": "control-center"
         }
       ]
     },
     "install": {
       "eyebrow": "Zero-Setup Quickstart",
-      "line1": "Pick your plugins,",
-      "line2": "then reload OpenCode.",
-      "body": "Copy the exact 0.7.1 commands for global or per-project wiring. Vendor logins stay in native CLI stores with zero secrets in opencode.json.",
-      "dialogTitle": "OpenCode V2 Setup Builder",
+      "line1": "Wire your plugins,",
+      "line2": "reopen OpenCode.",
+      "body": "Choose Steward, Substrate, or both for global or project-scoped config. Vendor logins stay inside official CLI stores with zero credentials written to opencode.json.",
+      "dialogTitle": "OpenCode V2 install sequence",
       "pluginLabel": "Plugins",
       "plugins": {
         "steward": "Steward 0.7.1",
@@ -364,30 +364,30 @@
         "global": "Global (all projects)",
         "project": "This project (./opencode.json)"
       },
-      "stepsLabel": "Run these commands",
+      "stepsLabel": "Commands",
       "notes": {
-        "stewardGlobal": "Installs hmoc-steward-acp@0.7.1 into your global OpenCode configuration.",
-        "stewardProject": "Safely wires Steward into ./opencode.json while preserving JSONC comments.",
-        "stewardCheck": "Read-only prerequisite scan across OpenCode V2 and all 5 Harness CLIs.",
-        "substrateGlobal": "Adds hivemind-substrate to your global OpenCode plugins.",
-        "substrateProject": "Add this entry to ./opencode.json to enable Substrate per project.",
-        "substrateDaemon": "Starts the ~/.hivemind/ loopback daemon, 4-tool MCP server, and optional 4-skill pack setup.",
-        "reload": "Restart OpenCode V2 so the host loads the newly wired plugins.",
-        "harnesses": "Optional: inspect discovered harnesses, aliases, and /connect accounts inside OpenCode."
+        "stewardGlobal": "Adds hmoc-steward-acp@0.7.1 to your global OpenCode plugin config.",
+        "stewardProject": "Wires Steward into ./opencode.json while preserving existing JSONC comments.",
+        "stewardCheck": "Runs a read-only prerequisite check across OpenCode V2 and all five vendor CLIs.",
+        "substrateGlobal": "Adds hivemind-substrate to your global OpenCode plugin list.",
+        "substrateProject": "Place this entry inside ./opencode.json to enable Substrate for this repository.",
+        "substrateDaemon": "Initializes the local ~/.hivemind/ daemon, 4-tool MCP server, and optional 4-skill pack.",
+        "reload": "Restart OpenCode V2 to load the configured plugins.",
+        "harnesses": "Optional: inspect discovered harnesses, config aliases, and /connect accounts inside OpenCode."
       }
     },
     "ledger": {
-      "eyebrow": "Verified Ground-Truth Ledger",
-      "heading": "What ships today, with zero inflated claims.",
-      "tableName": "Verified Release & Architecture Matrix",
+      "eyebrow": "Shipped Specification",
+      "heading": "What runs today, measured against the repo.",
+      "tableName": "Shipped Release Specification",
       "groups": [
         {
-          "label": "Steward · hmoc-steward-acp",
+          "label": "Steward (hmoc-steward-acp)",
           "rows": [
             {
-              "kind": "npm latest",
+              "kind": "Package",
               "what": "hmoc-steward-acp@0.7.1 (MIT open source)",
-              "value": "3 runtime deps · 0 effect"
+              "value": "3 runtime deps, zero effect"
             },
             {
               "kind": "Harnesses",
@@ -402,94 +402,94 @@
           ]
         },
         {
-          "label": "Substrate · hivemind-substrate",
+          "label": "Substrate (hivemind-substrate)",
           "rows": [
             {
-              "kind": "npm beta",
+              "kind": "Package",
               "what": "hivemind-substrate@0.2.0-beta.1",
-              "value": "Published on npm"
+              "value": "Live on npm"
             },
             {
-              "kind": "Live Preview",
+              "kind": "Desktop UI",
               "what": "Epic E4.6 Rev 2.1 (1:Trajectory, 2:Map, 3:Setup, @ Mention)",
-              "value": "ENGINEERING_VERIFIED · UAT_PENDING"
+              "value": "Live local preview"
             },
             {
               "kind": "Storage & MCP",
               "what": "~/.hivemind/ SQLite + 384-dim MemPalace (8 halls)",
-              "value": "4-tool MCP · read-only host DB"
+              "value": "4 MCP tools, read-only host DB"
             }
           ]
         }
       ]
     },
     "supporters": {
-      "eyebrow": "Independent & Open Source",
-      "heading": "Built independently in the open.",
-      "body": "Both plugins ship full MIT-licensed source with zero paywalls. If Hivemind saves you hours across multi-harness sessions, you can back continued engineering directly.",
-      "kofi": "Support on Ko-fi",
+      "eyebrow": "Independent Open Source",
+      "heading": "Built in the open without paywalls.",
+      "body": "Both plugins ship full MIT-licensed source code. If Hivemind keeps your multi-agent workflow sane, you can back ongoing maintenance directly.",
+      "kofi": "Back on Ko-fi",
       "bmc": "Buy Me a Coffee",
-      "referralsIntro": "Tools I actively use alongside Hivemind:",
+      "referralsIntro": "Tools I use alongside Hivemind:",
       "referralFreebuff": "Freebuff",
       "referralZai": "Z.ai GLM Coding Plan",
-      "referralDisclosure": "Transparency note: these are personal referral links (I receive credit if you sign up). Freebuff is an external tool and is NOT one of Steward 0.7.1's 5 active ACP Harnesses."
+      "referralDisclosure": "Personal referral links (I earn credit if you sign up). Freebuff is an external tool and is not one of Steward 0.7.1's five active ACP harnesses."
     },
     "roadmap": {
-      "eyebrow": "Post-Completion Roadmap",
-      "heading": "Coming next after launch.",
-      "body": "This portal is a live showcase for Steward 0.7.1 and Substrate. The dedicated resources below are scoped as post-completion roadmap items — no placeholder stubs or dead links.",
+      "eyebrow": "Next on the Horizon",
+      "heading": "What follows after this showcase.",
+      "body": "Scoped cleanly for the next milestone so nothing ships half-built or broken today.",
       "items": {
         "docs": {
-          "title": "Official Online Documentation",
-          "description": "Searchable multi-guide reference for ACP v2 Preview, custom agent manifests, and Substrate daemon APIs.",
-          "badge": "Roadmap · Planned"
+          "title": "Official Documentation",
+          "description": "Searchable guides for ACP v2 Preview, agent manifests, and Substrate daemon APIs.",
+          "badge": "Next"
         },
         "storybook": {
-          "title": "Interactive Component Storybook",
-          "description": "Isolated component sandbox for OpenTUI dialogs, Desktop control-center views, and theme tokens.",
-          "badge": "Roadmap · Planned"
+          "title": "Component Storybook",
+          "description": "Isolated workbench for OpenTUI dialogs, Desktop control views, and theme tokens.",
+          "badge": "Next"
         },
         "discord": {
           "title": "Community Discord",
-          "description": "Dedicated operator channels for harness recipes, .opencode/agents/*.md patterns, and release notes.",
-          "badge": "Roadmap · Planned"
+          "description": "Operator channels for harness setups, .opencode/agents/*.md recipes, and releases.",
+          "badge": "Next"
         },
         "blog": {
           "title": "Engineering Blog",
-          "description": "Deep-dive writeups on ACP v1-to-v2 spine translation, 48-anchor security, and MemPalace retrieval.",
-          "badge": "Roadmap · Planned"
+          "description": "Deep dives on ACP v1-to-v2 spine translation, 48-anchor defense, and MemPalace.",
+          "badge": "Next"
         }
       }
     }
   },
   "steward": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 · MIT · 3 Runtime Dependencies",
-      "accessibleHeadline": "Five official ACP harnesses as native OpenCode V2 models",
+      "eyebrow": "hmoc-steward-acp@0.7.1 — MIT",
+      "accessibleHeadline": "Five official ACP harnesses wired as native OpenCode V2 models",
       "line1": "Harness-as-Model",
       "line2": "for OpenCode V2.",
-      "support": "Every active harness registers as a native OpenCode provider and builtin subagent delegate. Zero prompt-frame discovery, isolated /connect accounts, barrier-aware /compact, and host-governed permissions.",
+      "support": "Every active harness registers as a native OpenCode provider and builtin subagent delegate. Zero prompt-frame discovery, isolated /connect multi-account auth, barrier-aware /compact, and host-governed permissions.",
       "installCommand": "opencode plugin add hmoc-steward-acp@0.7.1",
-      "installNote": "Requires OpenCode V2 (>=2.1.4 <3, baseline 2.4.5). Freebuff is quarantined under legacy/ and not active."
+      "installNote": "Targets OpenCode V2 (>=2.1.4 <3, baseline 2.4.5). Freebuff stays quarantined under legacy/."
     },
     "matrix": {
-      "eyebrow": "5 Active ACP Harnesses (0.7.1)",
-      "heading": "Exact binary resolution, baselines, and vendor sign-in.",
+      "eyebrow": "Five Active Harnesses",
+      "heading": "Binary resolution, baselines, and vendor sign-in.",
       "body": "Steward spawns unmodified official vendor CLIs over stdio ACP — never OAuth extractors or raw HTTP proxies.",
       "columns": {
-        "provider": "Provider ID",
-        "delegate": "Subagent Delegate",
-        "aliases": "Config Aliases",
+        "provider": "Provider",
+        "delegate": "Subagent",
+        "aliases": "Aliases",
         "resolution": "Resolution Order",
-        "baseline": "0.7.1 Baseline",
-        "signIn": "Vendor-Native Sign-In"
+        "baseline": "Baseline",
+        "signIn": "Vendor Sign-In"
       }
     },
     "security": {
-      "eyebrow": "Host-Governed Defense-in-Depth",
-      "heading": "48 protected anchors. Host PermissionTable always wins.",
-      "body": "ForeignPermissionMediator normalizes every foreign session/request_permission ask before OpenCode evaluates it. Explicit deny always wins; once never escalates to always.",
-      "anchorsCountLabel": "48 PROTECTED_PERMISSION_ANCHORS enforced over *:* allow",
+      "eyebrow": "Host-Governed Defense",
+      "heading": "48 protected anchors. OpenCode rules always win.",
+      "body": "ForeignPermissionMediator normalizes every incoming session/request_permission ask before OpenCode evaluates it. Explicit deny always wins; once never escalates to always.",
+      "anchorsCountLabel": "48 PROTECTED_PERMISSION_ANCHORS beat *:* allow",
       "anchorsSample": [
         ".env / .env.*",
         ".ssh/* & id_rsa",
@@ -500,81 +500,81 @@
       ],
       "rules": [
         {
-          "title": "Exact-Literal Allow Always (Shell)",
+          "title": "Exact-Literal Shell Approvals",
           "detail": "Persists exact literal shell commands with zero trailing * wildcards. Rejects pipes, wrappers (sudo, env), and nested shells (bash, python).",
-          "status": "Strict literal"
+          "status": "Literal only"
         },
         {
           "title": "Scoped Webfetch Origins",
-          "detail": "Persists strictly https://origin/* patterns while rejecting embedded credentials, file: URIs, and wildcard hosts.",
+          "detail": "Accepts strictly https://origin/* patterns while rejecting embedded credentials, file: URIs, and wildcard hosts.",
           "status": "https://origin/*"
         },
         {
           "title": "Canonical realpath Containment",
-          "detail": "Verifies workspace root containment with a 40-hop symlink cap, 16 MiB read limit, and re-check before writes.",
+          "detail": "Verifies workspace root containment with a 40-hop symlink cap, 16 MiB read limit, and re-verification before writes.",
           "status": "40-hop cap"
         },
         {
-          "title": "Subprocess Env Scrubbing & Redacted --diagnostics",
+          "title": "Env Scrubbing & Redacted Diagnostics",
           "detail": "Strips LD_*, DYLD_*, NODE_OPTIONS, BUN_OPTIONS, and host tokens from child harnesses; --diagnostics scrubs JWTs, PEM keys, emails, and $HOME.",
-          "status": "Zero leaks"
+          "status": "Redacted"
         }
       ]
     },
     "console": {
-      "eyebrow": "Interactive 0.7.1 Command Simulator",
-      "heading": "Test CLI flags, slash commands, subagents, or retired 0.6.x migration.",
-      "body": "Explore Steward 0.7.1 diagnostics, /acp-harnesses, /connect, /compact, builtin subagent dispatches, or see how retired 0.6.x commands map forward.",
-      "inputLabel": "Enter a 0.7.1 command (or a retired 0.6.x command to see its migration)",
+      "eyebrow": "Interactive 0.7.1 Terminal",
+      "heading": "Try CLI diagnostics, slash commands, subagents, or 0.6.x migrations.",
+      "body": "Run Steward 0.7.1 commands live in this simulator or type a retired 0.6.x command like /devin to inspect its native OpenCode V2 replacement.",
+      "inputLabel": "Command",
       "runButton": "Run",
-      "examplesLabel": "Quick examples",
-      "migrationHint": "Retired 0.6.x commands now map directly to OpenCode V2 native surfaces."
+      "examplesLabel": "Try a preset",
+      "migrationHint": "Retired 0.6.x slash wrappers now map straight to native OpenCode V2 surfaces."
     },
     "config": {
-      "eyebrow": "Per-Project Options & Safe Disable",
-      "heading": "Explicit fail-closed overrides and clean disable.",
-      "body": "Pin explicit binaries, tune the opencode_subagent MCP bridge (true | \"same-provider\" | \"same-provider-auto\" | false), or bypass startup discovery per process.",
-      "snippetTitle": "opencode.json · harnesses.*",
+      "eyebrow": "Per-Project Configuration",
+      "heading": "Fail-closed overrides and clean single-line disable.",
+      "body": "Pin exact binaries, configure the opencode_subagent bridge (true | \"same-provider\" | \"same-provider-auto\" | false), or skip startup discovery per process.",
+      "snippetTitle": "opencode.json — harnesses.*",
       "snippetJson": "{\n  \"harnesses\": {\n    \"antigravity\": { \"bin\": \"/path/to/agy\", \"bridge\": true },\n    \"cursor\": { \"bridge\": \"same-provider\" },\n    \"github-copilot\": { \"runtimeVariant\": \"cli\" }\n  }\n}",
       "disableTitle": "Disable without uninstalling",
       "disableBody": "Prefix the plugin entry with a hyphen in global or project opencode.json to bypass Steward cleanly on next start.",
       "disableJson": "{\n  \"plugins\": [\"-hivemind-steward-oc-devin\"]\n}",
-      "envBypassLabel": "Per-process startup probe bypass (0 session/new frames)",
+      "envBypassLabel": "Bypass startup catalog probe (0 session/new frames)",
       "envBypassCmd": "HMOC_STEWARD_STARTUP_DISCOVERY=off opencode"
     },
     "closing": {
       "line1": "Full MIT source.",
       "line2": "Zero lock-in.",
-      "body": "Inspect every adapter, permission rule, and test fixture on GitHub, or run npx hmoc-steward-acp --diagnostics --json to verify your local OpenCode V2 environment.",
-      "primary": "Configure Install",
-      "secondary": "Open GitHub Repository"
+      "body": "Audit every adapter, permission rule, and test fixture on GitHub, or run npx hmoc-steward-acp --diagnostics --json on your own machine.",
+      "primary": "Configure install",
+      "secondary": "Open GitHub"
     }
   },
   "substrate": {
     "hero": {
-      "eyebrow": "hivemind-substrate · 0.2.0-beta.1 on npm · Epic E4.6 Preview",
-      "accessibleHeadline": "Out-of-repo control plane and cross-harness session memory",
+      "eyebrow": "hivemind-substrate — Local Control Plane",
+      "accessibleHeadline": "Out-of-repo control plane and cross-harness session memory for OpenCode V2",
       "line1": "Every cross-harness turn,",
       "line2": "indexed outside git.",
-      "support": "Substrate pairs a local ~/.hivemind/ SQLite control plane and 384-dim MemPalace vector index with a 3-tab Desktop Control Center and a strict 4-tool cross-platform MCP.",
-      "disclosure": "Transparency boundary: 0.2.0-beta.1 is live on npm; the 3-tab Desktop Control Center (1:Trajectory, 2:Map, 3:Setup) shown here reflects the live Epic E4.6 Rev 2.1 rebuild (ENGINEERING_VERIFIED, UAT_PENDING).",
+      "support": "Substrate pairs a local ~/.hivemind/ SQLite control plane and 384-dim MemPalace vector index with a 3-tab Desktop Control Center and a strict 4-tool MCP server.",
+      "disclosure": "v0.2.0-beta.1 is live on npm; the 3-tab Desktop Control Center (1:Trajectory, 2:Map, 3:Setup) previews the Epic E4.6 Rev 2.1 rebuild.",
       "installCommand": "opencode plugin add hivemind-substrate",
-      "installNote": "Zero writes to OpenCode's opencode.db (strictly { readonly: true } external DB reads)."
+      "installNote": "Never writes to OpenCode's opencode.db — strictly { readonly: true } external DB reads."
     },
     "architecture": {
-      "eyebrow": "~/.hivemind/ Control Plane & MemPalace",
-      "heading": "Zero git status clutter. Strict read-only host access.",
-      "body": "Seven acyclic depth-2 modules power an HTTP/MCP/SSE loopback daemon on 127.0.0.1 (DAEMON_API_VERSION = 2) with KV-prefix-cache-safe prompt hooks.",
+      "eyebrow": "Storage and Invariants",
+      "heading": "Clean git status. Strict read-only host access.",
+      "body": "Seven acyclic modules run a loopback HTTP/MCP/SSE daemon on 127.0.0.1 (DAEMON_API_VERSION = 2) with KV-prefix-cache-safe prompt hooks.",
       "storageTitle": "Out-of-repo ~/.hivemind/ layout",
       "storageLines": [
-        "~/.hivemind/control-plane.sqlite   # user_version = 4 · 24 objects",
+        "~/.hivemind/control-plane.sqlite   # user_version = 4 (24 objects)",
         "  ├─ CommitBatch + patch-id & WorkingTreeDelta",
         "  ├─ Git-blob-SHA Code Atlas & 9-family LivingArtifact",
         "  └─ TurnAnchor, TaskDispatch, VerificationReceipt, HandoffBundle",
         "~/.hivemind/vectors.sqlite         # 384-dim int8 MemPalace (8 halls)",
         "  └─ fallback:local-dense-384 | ONNX CPU | Ollama"
       ],
-      "hallsTitle": "8 MemPalace Memory Halls",
+      "hallsTitle": "Eight MemPalace Memory Halls",
       "halls": [
         "commits & patch-ids",
         "code_atlas skeletons",
@@ -588,52 +588,52 @@
       "guarantees": [
         {
           "title": "Strictly { readonly: true } external DB opens",
-          "detail": "Never mutates OpenCode's opencode.db or vendor session databases; writes go exclusively into ~/.hivemind/.",
+          "detail": "Never mutates OpenCode's opencode.db or vendor session stores; every write stays inside ~/.hivemind/.",
           "on": true
         },
         {
           "title": "KV-prefix-cache-safe prompt hooks",
-          "detail": "Skips Steward-owned providers and avoids per-step dynamic prompt jitter that invalidates vendor prompt caches.",
+          "detail": "Skips Steward-owned providers and eliminates per-step dynamic prompt jitter that breaks vendor prompt caching.",
           "on": true
         },
         {
-          "title": "6-signal ComposerPill context fatigue detection",
-          "detail": "Detects compaction checkpoints and saturation, offering [Split + Bundle Handoff], [Open Fresh Draft], [Continue Here + Attach Drift Summary], or [Switch Harness / Model].",
+          "title": "6-signal context fatigue advisor",
+          "detail": "Detects compaction pressure and saturation, offering Split + Bundle Handoff, Open Fresh Draft, Continue Here, or Switch Harness.",
           "on": false
         },
         {
           "title": "Global 4-Skill Pack (--global)",
-          "detail": "Installs hivemind-workflow-init, hivemind-project-init, hivemind-breakdown-and-spec, and hivemind-loop-and-memory.",
+          "detail": "Wires hivemind-workflow-init, hivemind-project-init, hivemind-breakdown-and-spec, and hivemind-loop-and-memory.",
           "on": false
         }
       ]
     },
     "mcp": {
-      "eyebrow": "Strict 4-Tool Cross-Platform MCP",
+      "eyebrow": "Four-Tool Cross-Platform MCP",
       "heading": "Orient, search, traverse, and record.",
-      "body": "Four focused MCP tools give any OpenCode or ACP agent deterministic project orientation without dumping raw transcripts into context.",
-      "toolLabel": "MCP Tool",
-      "callLabel": "Sample Call",
-      "responseLabel": "Sample Output"
+      "body": "Four focused MCP tools give any OpenCode or ACP agent deterministic repo context without flooding its window with raw transcripts.",
+      "toolLabel": "Tool",
+      "callLabel": "Request",
+      "responseLabel": "Response"
     },
     "trajectory": {
-      "eyebrow": "Interactive Epic E4.6 Trajectory & @ Mention Simulator",
-      "heading": "Click @ Mention on any turn or sibling harness to attach a ComposerNote chip.",
-      "body": "Inspect how 1:Trajectory binds to main@4f291a3, surfaces Related Cross-Harness Activity on the same branch, switches to the 2:Map graph, and attaches newline-preserved context directly into OpenCode's composer.",
+      "eyebrow": "Interactive Trajectory Workbench",
+      "heading": "Click @ Mention on any turn to attach a structured ComposerNote.",
+      "body": "Try the Epic E4.6 Desktop workflow live: bind to main@4f291a3, pull sibling cross-harness runs into your composer, or switch to the 2:Map graph.",
       "tabs": {
         "trajectory": "1:Trajectory",
         "map": "2:Map"
       },
       "mentionButton": "@ Mention",
-      "composerTitle": "OpenCode Chat Composer · Attached ComposerNote",
-      "composerEmpty": "Click @ Mention on any turn or cross-harness activity card to preview the exact ComposerNote chip attached to OpenCode.",
+      "composerTitle": "OpenCode Composer — Attached ComposerNote",
+      "composerEmpty": "Click @ Mention on any turn or sibling harness row to preview the exact ComposerNote chip attached to OpenCode.",
       "relatedHeading": "Related Cross-Harness Activity",
       "runChecksLabel": "Run Checks"
     },
     "gallery": {
-      "eyebrow": "Epic E4.6 Rev 2.1 Live Desktop Captures",
-      "heading": "Seven Retina captures from the working Desktop Control Center.",
-      "body": "Every screenshot was captured directly from the live OpenCode V2 Desktop rebuild alongside Steward 0.7.1.",
+      "eyebrow": "Live Desktop Captures",
+      "heading": "Seven Retina captures from the E4.6 Desktop Control Center.",
+      "body": "Captured directly from OpenCode V2 Desktop running side by side with Steward 0.7.1. Click any capture to inspect at full resolution.",
       "items": [
         "trajectory",
         "single-mention",
@@ -646,14 +646,14 @@
     },
     "closing": {
       "line1": "Beta on npm.",
-      "line2": "E4.6 in live UAT.",
-      "body": "Test hivemind-substrate@0.2.0-beta.1 today or follow Epic E4.6 Rev 2.1 on GitHub. Report host-version reproduction notes directly on the issue tracker.",
-      "button": "Open Substrate Issue",
-      "privacy": "All trajectory data, embeddings, and verification receipts stay on your own machine under ~/.hivemind/ — never uploaded."
+      "line2": "E4.6 live in preview.",
+      "body": "Try hivemind-substrate@0.2.0-beta.1 locally or follow the Epic E4.6 rebuild on GitHub.",
+      "button": "Open Substrate issues",
+      "privacy": "Every trajectory, vector embedding, and verification receipt stays locally inside ~/.hivemind/."
     }
   },
   "footer": {
-    "tagline": "OpenCode V2 multi-harness orchestration & local control plane by shynlee04.",
+    "tagline": "OpenCode V2 multi-harness orchestration and local control plane by shynlee04.",
     "columns": {
       "plugins": "Plugins",
       "install": "Packages",
@@ -668,18 +668,18 @@
       "substrateNpm": "hivemind-substrate",
       "stewardGithub": "Steward on GitHub",
       "substrateGithub": "Substrate on GitHub",
-      "video": "0.7.1 + E4.6 Video",
+      "video": "0.7.1 + E4.6 Demo",
       "channel": "YouTube @Elecosys",
       "kofi": "Ko-fi",
       "bmc": "Buy Me a Coffee"
     },
-    "referralBefore": "Personal referral links for tools used alongside Hivemind:",
+    "referralBefore": "Personal referral links for external tools used alongside Hivemind:",
     "referralFreebuff": "Freebuff",
     "referralMiddle": "and",
     "referralZai": "Z.ai GLM Coding Plan",
-    "referralAfter": "(disclosed referrals — separate from Steward's 5 active ACP Harnesses; I earn credit if you sign up).",
-    "roadmapNote": "Roadmap items (planned post-launch): Official Docs · Storybook · Discord · Blog.",
-    "backToTop": "Back to top",
-    "copyright": "© 2026 shynlee04 · MIT License"
+    "referralAfter": "(disclosed referrals, separate from Steward's five active ACP harnesses; I earn credit if you sign up).",
+    "roadmapNote": "Planned after showcase: Official Docs, Component Storybook, Community Discord, Engineering Blog.",
+    "backToTop": "Top",
+    "copyright": "© 2026 shynlee04 — MIT License"
   }
 }

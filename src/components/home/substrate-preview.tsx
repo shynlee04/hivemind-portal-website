@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight, Info } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
@@ -27,34 +26,25 @@ export function SubstratePreview({
   const shotMeta = common.substrateShots[activeTab.shotId];
 
   return (
-    <section className="section" data-testid="substrate-preview">
+    <section className="band band-instrument" data-testid="substrate-preview">
       <div className="container">
-        <div className={styles.sectionHeaderRow}>
+        <div className={styles.bandHeadRow}>
           <div>
-            <p className="eyebrow">
-              <span className="eyebrow-dot eyebrow-dot--substrate" aria-hidden="true" />
-              {substratePreview.eyebrow}
-            </p>
+            <p className="section-kicker">{substratePreview.eyebrow}</p>
             <h2 className="section-heading">{substratePreview.heading}</h2>
             <p className="section-body">{substratePreview.body}</p>
           </div>
           <Link
             href={`/${locale}/substrate`}
-            className="btn btn-substrate"
+            className="btn btn-paper"
             data-testid="substrate-deep-dive-link"
           >
-            <span>{substratePreview.exploreLink}</span>
-            <ArrowRight size={16} aria-hidden="true" />
+            {substratePreview.exploreLink}
           </Link>
         </div>
 
-        <p className={styles.disclosureNote}>
-          <Info size={16} aria-hidden="true" className={styles.disclosureIcon} />
-          <span>{substratePreview.disclosure}</span>
-        </p>
-
         <div
-          className={styles.substrateTabBar}
+          className={styles.theaterTabs}
           role="tablist"
           aria-label={substratePreview.heading}
         >
@@ -67,7 +57,7 @@ export function SubstratePreview({
                 role="tab"
                 aria-selected={active}
                 data-active={active ? "true" : "false"}
-                className={styles.substrateTabBtn}
+                className={styles.theaterTabBtn}
                 data-testid={`substrate-preview-tab-${tab.id}`}
                 onClick={() => setActiveTabId(tab.id)}
               >
@@ -77,24 +67,25 @@ export function SubstratePreview({
           })}
         </div>
 
-        <div className={styles.substrateStage}>
-          <div className={styles.substrateStageCopy}>
-            <span className="mono-chip mono-chip--substrate">{activeTab.tab}</span>
-            <h3 className={styles.substrateStageTitle}>{activeTab.title}</h3>
-            <p className={styles.substrateStageBody}>{activeTab.body}</p>
-            <p className={styles.substrateShotCaption}>{shotMeta.caption}</p>
-          </div>
-
-          <div className={styles.substrateShotWrap}>
+        <div className={styles.theaterCanvas}>
+          <div className={styles.theaterShotFrame}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={shotAsset.path}
               alt={shotMeta.alt}
               width={shotAsset.width}
               height={shotAsset.height}
-              className={styles.substrateShotImg}
+              className={styles.theaterShotImg}
               data-testid="substrate-preview-image"
             />
+          </div>
+
+          <div className={styles.theaterCaptionRow}>
+            <div>
+              <h3 className={styles.theaterTitle}>{activeTab.title}</h3>
+              <p className={styles.theaterBody}>{activeTab.body}</p>
+            </div>
+            <p className={styles.theaterDisclosure}>{substratePreview.disclosure}</p>
           </div>
         </div>
       </div>

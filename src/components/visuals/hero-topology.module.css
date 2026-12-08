@@ -1,57 +1,65 @@
-.panel {
+.wrap {
   display: grid;
-  gap: 0.85rem;
-  padding: 1rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-strong);
-  background:
-    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.08), transparent 62%),
-    var(--bg-elevated);
+  gap: 0;
+  min-width: 0;
 }
 
-.panelHeader {
+.stageBar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.panelTitle {
-  font-family: var(--font-mono);
+.stageLabel {
   font-size: var(--text-xs);
-  color: var(--ink-muted);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.modeStatus {
+  font-family: var(--font-mono-stack);
+  font-size: 0.72rem;
+  color: var(--ink-tertiary);
 }
 
 .stage {
   position: relative;
-  height: 310px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: rgba(7, 9, 13, 0.72);
+  width: 100%;
+  height: clamp(300px, 38vw, 405px);
   overflow: hidden;
+  background: transparent;
 }
 
 .webglLayer {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .webglVisible {
-  display: block;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .webglHidden {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .webglCanvas {
-  width: 100%;
-  height: 100%;
   display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .svgStage {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   display: block;
@@ -61,87 +69,89 @@
   cursor: pointer;
 }
 
-.nodeStrip {
+.svgNode:focus-visible rect {
+  stroke: var(--cobalt);
+  stroke-width: 2.5;
+}
+
+.indexStrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.15rem 1.15rem;
+  padding-block: 0.75rem 0.55rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
-.nodePill {
+.indexBtn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  min-height: 32px;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
+  min-height: 36px;
+  padding: 0.25rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.14s ease, border-color 0.14s ease;
 }
 
-.nodePill:hover {
-  color: var(--ink-primary);
-  border-color: var(--border-strong);
+.indexBtn:hover {
+  color: var(--ink);
 }
 
-.nodePill[data-selected="true"] {
-  color: var(--ink-primary);
-  background: var(--bg-surface-hover);
-  border-color: var(--accent-substrate);
+.indexBtn[data-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--cobalt);
 }
 
-.nodeDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent-steward);
+.readout {
+  padding-top: 0.9rem;
+  display: grid;
+  gap: 0.35rem;
 }
 
-.nodePill[data-group="host"] .nodeDot {
-  background: var(--ink-primary);
-}
-
-.nodePill[data-group="agent"] .nodeDot {
-  background: var(--accent-verified);
-}
-
-.nodePill[data-group="substrate"] .nodeDot {
-  background: var(--accent-substrate);
-}
-
-.detailBox {
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-}
-
-.detailHead {
+.readoutMeta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.5rem 1rem;
 }
 
-.detailTitle {
+.readoutTitle {
+  font-family: var(--font-display-stack);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.readoutSub {
+  font-size: 0.75rem;
+  color: var(--cobalt);
+  font-weight: 500;
+}
+
+.readoutBody {
   font-size: var(--text-sm);
-  color: var(--ink-primary);
-}
-
-.detailSub {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--accent-substrate);
-}
-
-.detailBody {
-  margin-top: 0.45rem;
-  font-size: var(--text-sm);
-  color: var(--ink-muted);
   line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 640px) {
+  .stage {
+    height: 290px;
+  }
+
+  .indexStrip {
+    gap: 0.2rem 0.85rem;
+  }
+
+  .indexBtn {
+    min-height: 44px;
+  }
 }

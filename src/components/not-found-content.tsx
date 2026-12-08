@@ -7,29 +7,47 @@ export function NotFoundContent() {
         minHeight: "100svh",
         display: "grid",
         placeItems: "center",
-        padding: "2rem 1rem",
+        padding: "2.5rem 1.25rem",
+        background: "var(--canvas)",
+        color: "var(--ink)",
       }}
     >
       <div
-        className="surface-panel"
         style={{
           maxWidth: "34rem",
           width: "100%",
-          padding: "2rem",
+          padding: "2.5rem",
+          background: "var(--sheet)",
+          border: "1px solid var(--rule-strong)",
+          borderRadius: "var(--radius-md)",
+          boxShadow: "var(--shadow-sheet)",
           display: "grid",
           gap: "1rem",
         }}
       >
-        <p className="eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          HTTP 404 · Route Not Found
+        <p
+          style={{
+            fontFamily: "var(--font-mono-stack)",
+            fontSize: "var(--text-xs)",
+            color: "var(--cobalt)",
+            fontWeight: 600,
+          }}
+        >
+          404
         </p>
-        <h1 style={{ fontSize: "1.75rem", lineHeight: 1.15 }}>
-          Control plane route not found
+        <h1
+          style={{
+            fontFamily: "var(--font-display-stack)",
+            fontSize: "2rem",
+            lineHeight: 1.08,
+            letterSpacing: "-0.03em",
+          }}
+        >
+          That route does not exist
         </h1>
-        <p style={{ color: "var(--ink-muted)" }}>
-          Supported portal locales are English (<code>/en</code>) and Vietnamese (
-          <code>/vi</code>).
+        <p style={{ color: "var(--ink-secondary)" }}>
+          Hivemind Portal publishes English (<code>/en</code>) and Vietnamese (
+          <code>/vi</code>) views.
         </p>
         <div
           style={{
@@ -39,11 +57,11 @@ export function NotFoundContent() {
             marginTop: "0.5rem",
           }}
         >
-          <Link href="/en" className="btn btn-primary">
-            Open English Portal (/en)
+          <Link href="/en" className="btn btn-ink">
+            Open English Portal
           </Link>
-          <Link href="/vi" className="btn btn-secondary">
-            Mở Trang Tiếng Việt (/vi)
+          <Link href="/vi" className="btn btn-outline">
+            Mở trang Tiếng Việt
           </Link>
         </div>
       </div>

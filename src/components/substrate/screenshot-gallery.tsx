@@ -20,12 +20,9 @@ export function ScreenshotGallery({
   const activeMeta = lightboxShotId ? common.substrateShots[lightboxShotId] : null;
 
   return (
-    <section className="section" data-testid="substrate-screenshot-gallery">
+    <section className="band band-sheet" data-testid="substrate-screenshot-gallery">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot eyebrow-dot--substrate" aria-hidden="true" />
-          {gallery.eyebrow}
-        </p>
+        <p className="section-kicker">{gallery.eyebrow}</p>
         <h2 className="section-heading">{gallery.heading}</h2>
         <p className="section-body">{gallery.body}</p>
 
@@ -36,7 +33,7 @@ export function ScreenshotGallery({
             return (
               <figure
                 key={shotId}
-                className={styles.galleryCard}
+                className={styles.galleryItem}
                 data-testid={`gallery-card-${shotId}`}
               >
                 <button
@@ -53,8 +50,8 @@ export function ScreenshotGallery({
                     height={asset.height}
                     className={styles.galleryImg}
                   />
-                  <span className={styles.galleryExpandBadge}>
-                    <Maximize2 size={13} aria-hidden="true" />
+                  <span className={styles.galleryExpand}>
+                    <Maximize2 size={14} aria-hidden="true" />
                   </span>
                 </button>
                 <figcaption className={styles.galleryCap}>

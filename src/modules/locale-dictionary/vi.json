@@ -5,16 +5,16 @@
     "switchLocaleLabel": "English",
     "pages": {
       "home": {
-        "title": "Hivemind: 5 ACP Harness & Bộ Nhớ Ngoài Repo cho OpenCode V2",
-        "description": "hmoc-steward-acp@0.7.1 đưa Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot vào OpenCode V2 dưới dạng provider gốc. hivemind-substrate bổ sung Desktop Control Center 3 tab và MCP 4 công cụ."
+        "title": "Hivemind — Năm coding agent ACP ngay trong OpenCode V2",
+        "description": "Steward 0.7.1 đưa Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot vào OpenCode V2 chỉ với 3 runtime dependency. Substrate bổ sung bộ nhớ cục bộ ~/.hivemind/ ngoài git."
       },
       "steward": {
-        "title": "Hivemind Steward 0.7.1: Harness-as-Model cho OpenCode V2",
-        "description": "Năm ACP coding harness tuân thủ ToS, 3 runtime dependency, discovery không cần setup, đồng bộ đa tài khoản /connect và 48 neo quyền được bảo vệ."
+        "title": "Steward 0.7.1 — Harness-as-Model cho OpenCode V2",
+        "description": "Năm CLI chính thức nguyên bản qua ACP, tự động nhận diện không cần setup, đồng bộ đa tài khoản /connect và 48 neo quyền được bảo vệ."
       },
       "substrate": {
-        "title": "Hivemind Substrate: Control Plane Ngoài Repo & Dòng Thời Gian Phiên",
-        "description": "hivemind-substrate (0.2.0-beta.1 trên npm, bản dựng thử Epic E4.6 Rev 2.1): ~/.hivemind/ SQLite + MemPalace 384-dim, 1:Trajectory, 2:Map, 3:Setup và Click-to-@ Mention."
+        "title": "Substrate — Bộ nhớ đa harness cục bộ cho OpenCode V2",
+        "description": "Control plane SQLite ~/.hivemind/ ngoài git, tìm kiếm vector MemPalace 384-dim, Desktop Control Center 3 tab (xem trước Epic E4.6) và máy chủ MCP 4 công cụ."
       }
     }
   },
@@ -35,218 +35,218 @@
     "copyAll": "Sao chép tất cả",
     "npm": "npm",
     "github": "GitHub",
-    "youtube": "Xem Video Demo",
+    "youtube": "Xem video demo",
     "closeModal": "Đóng xem trước",
     "expandImage": "Xem độ phân giải đầy đủ",
-    "reducedMotionActive": "Giảm chuyển động · Đang dùng đồ thị 2D",
-    "webglBadge": "Đồ thị WebGL 3D",
-    "svgFallbackBadge": "Đồ thị 2D Tương tác",
+    "reducedMotionActive": "Bản vẽ 2D CAD (giảm chuyển động)",
+    "webglBadge": "Khối 3D tương tác",
+    "svgFallbackBadge": "Bản vẽ 2D tương tác",
     "infographics": {
       "overview": {
-        "title": "01 · Tổng quan Harness-as-Model",
-        "caption": "Năm ACP harness chính thức đăng ký thành provider gốc trong OpenCode V2 với discovery session/new không cần setup và 0 prompt frame.",
+        "title": "Tổng quan Harness-as-Model",
+        "caption": "Năm CLI ACP chính thức đăng ký thành provider gốc trong OpenCode V2 với cơ chế tự nhận diện 0 prompt frame.",
         "alt": "Sơ đồ kiến trúc minh họa OpenCode V2 Host kết nối qua hmoc-steward-acp tới Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot."
       },
       "architecture": {
-        "title": "02 · Trục ACP Chuẩn 4 Tầng",
-        "caption": "Ranh giới import hướng-vào nghiêm ngặt tách biệt adapter ACP v1 stdio khỏi OpenCode host runtime, bề mặt UI và vùng legacy/ cách ly.",
+        "title": "Trục ACP Chuẩn 4 Tầng",
+        "caption": "Ranh giới import hướng vào tách biệt adapter ACP v1 stdio khỏi OpenCode runtime và mã legacy cách ly.",
         "alt": "Sơ đồ 4 tầng Canonical ACP Spine minh họa luồng import hướng vào giữa UI Surfaces, Harness Wire Adapters, Neutral Core Domain và Canonical ACP v2 Preview Contract."
       },
       "quickstart": {
-        "title": "03 · Bắt Đầu Nhanh 4 Bước Không Setup",
-        "caption": "Quét điều kiện đọc-chỉ, gắn cấu hình toàn cục hoặc dự án, giữ nguyên đăng nhập vendor gốc và chọn provider/model#effort trong OpenCode.",
+        "title": "Bắt đầu nhanh không cần setup",
+        "caption": "Quét điều kiện đọc-chỉ, gắn cấu hình toàn cục hoặc dự án, giữ nguyên đăng nhập vendor và chọn model trong OpenCode.",
         "alt": "Hướng dẫn nhanh 4 bước: Check Prerequisites, Install Plugin, Vendor Sign-In và Auto-Discover and Run."
       },
       "execution": {
-        "title": "04 · Phiên Gốc, Subagent & Tính Liên Tục",
-        "caption": "Provider Mode A toàn phiên, delegate Mode B qua builtin subagent (ánh xạ ses_fsub*), cầu nối MCP opencode_subagent và /compact nhận thức barrier.",
+        "title": "Phiên gốc, Subagent & Tính liên tục",
+        "caption": "Provider toàn phiên, builtin subagent delegate (ánh xạ ses_fsub*), cầu nối MCP opencode_subagent và /compact nhận thức barrier.",
         "alt": "Sơ đồ thực thi đối chiếu Mode A toàn phiên và Mode B builtin subagent phía trên OpenCode Continuity and Compaction Engine."
       },
       "security": {
-        "title": "05 · Quyền Do Host Kiểm Soát & Phòng Thủ Nhiều Lớp",
-        "caption": "ForeignPermissionMediator bảo vệ 48 neo quyền trước *:* allow, lưu Allow always lệnh shell khớp nguyên văn, khóa đường dẫn realpath và lọc biến môi trường.",
+        "title": "Quyền do Host kiểm soát & Phòng thủ",
+        "caption": "ForeignPermissionMediator giữ 48 neo quyền trên *:* allow, lưu lệnh shell khớp nguyên văn, khóa đường dẫn realpath và lọc biến môi trường.",
         "alt": "Sơ đồ bảo mật trình bày Foreign Ask Routing, Action Normalization, ForeignPermissionMediator, Host Policy và khóa vùng workspace."
       },
       "cheatsheet": {
-        "title": "06 · Bảng Tra Nhanh Cho Người Vận Hành",
-        "caption": "Đủ 5 provider ID, delegate agent, cờ CLI --check / --diagnostics, giao diện /acp-harnesses, tùy chọn opencode.json và cách tắt an toàn.",
+        "title": "Bảng tra nhanh cho người vận hành",
+        "caption": "Đủ 5 provider ID, delegate agent, cờ CLI chẩn đoán, giao diện /acp-harnesses, tùy chọn opencode.json và cách tắt bằng dấu gạch ngang.",
         "alt": "Bảng tra nhanh liệt kê 5 provider đang hoạt động, các lệnh CLI và slash command, tùy chọn opencode.json và cách tắt plugin an toàn."
       }
     },
     "substrateShots": {
       "trajectory": {
-        "title": "01 · 1:Trajectory & Hoạt Động Liên Harness",
-        "caption": "Dòng thời gian gắn phiên đang mở (main@4f291a3, Daemon Running) hiển thị Related Cross-Harness Activity giữa OpenCode, Antigravity và Cursor trên cùng nhánh.",
+        "title": "1:Trajectory & Hoạt động đa harness",
+        "caption": "Dòng thời gian khóa vào main@4f291a3 hiển thị các phiên song song từ OpenCode, Antigravity và Cursor.",
         "alt": "Ảnh chụp OpenCode Desktop hiển thị tab 1:Trajectory của Hivemind Substrate với Daemon Running và Related Cross-Harness Activity giữa OpenCode, Antigravity và Cursor."
       },
       "single-mention": {
-        "title": "02 · Chip @ Mention Vào Khung Soạn Thảo",
-        "caption": "Nhấn @ Mention trên bất kỳ tiêu đề trajectory hay thẻ hoạt động nào để gắn ngay chip ComposerNote có cấu trúc vào ô nhập liệu OpenCode.",
+        "title": "Chip @ Mention vào khung soạn thảo",
+        "caption": "Một cú nhấn @ Mention gắn thẳng chip ComposerNote có cấu trúc vào ô nhập liệu OpenCode.",
         "alt": "Ảnh chụp Desktop hiển thị chip ComposerNote có cấu trúc vừa gắn vào khung soạn thảo OpenCode sau khi nhấn @ Mention."
       },
       "multi-mention": {
-        "title": "03 · Đa @ Mention Liên Harness & Thông Báo Toast",
-        "caption": "Đính kèm nhiều phiên từ OpenCode và Antigravity vào cùng một prompt kèm thông báo xác nhận tức thì.",
+        "title": "Đa @ Mention liên harness & xác nhận",
+        "caption": "Gộp bối cảnh từ nhiều phiên OpenCode và Antigravity vào chung một prompt kèm thông báo tức thì.",
         "alt": "Ảnh chụp Desktop hiển thị hai chip ComposerNote từ OpenCode và Antigravity cùng thông báo xác nhận Mention attached."
       },
       "map-fatigue": {
-        "title": "04 · Đồ Thị 2:Map & Cảnh Báo Bão Hòa Ngữ Cảnh 6 Tín Hiệu",
-        "caption": "Đồ thị phiên 2:Map (OPENCODE, ANTIGRAVITY, CURSOR trên cùng nhánh) kết hợp popover gợi ý tách phiên khi phát hiện context fatigue.",
+        "title": "Đồ thị 2:Map & Cảnh báo bão hòa ngữ cảnh",
+        "caption": "Đồ thị liên kết phiên đa harness đi kèm bộ cảnh báo 6 tín hiệu gợi ý tách phiên trước khi ngữ cảnh xuống chất lượng.",
         "alt": "Ảnh chụp Desktop hiển thị đồ thị nút-cạnh 2:Map cùng hộp thoại Strong split suggested cảnh báo context fatigue."
       },
       "setup": {
-        "title": "05 · 3:Setup, Harness, Embedder & Bộ 4 Kỹ Năng",
-        "caption": "Danh sách harness đã gắn (Wired Global), bộ nhúng fallback:local-dense-384 (107 / 4775 chunks), bộ 4-Skill Pack toàn cục và menu chuyển repo.",
+        "title": "3:Setup, Bộ nhúng & Bộ 4 kỹ năng",
+        "caption": "Nhận diện sẵn các harness đã cài, chạy bộ nhúng cục bộ fallback:local-dense-384 và cài đặt bộ 4 kỹ năng toàn cục.",
         "alt": "Ảnh chụp Desktop hiển thị tab 3:Setup với 6 harness Wired Global, trạng thái Local Vector Embedder, Hivemind 4-Skill Pack và menu chuyển dự án."
       },
       "control-center": {
-        "title": "06 · Trung Tâm Điều Khiển Đa Dự Án (11 Repo)",
-        "caption": "Hộp thoại Open Hub theo dõi branch@sha, trạng thái Stage A/B và verification receipt trên 11 kho mã nguồn đã đăng ký.",
+        "title": "Trung tâm điều khiển đa dự án",
+        "caption": "Hộp thoại Open Hub theo dõi nhánh commit, trạng thái code atlas Stage A/B và verification receipt trên 11 kho mã nguồn.",
         "alt": "Ảnh chụp Desktop của hộp thoại Hivemind Multi-Project Control Center theo dõi 11 kho mã nguồn cùng các verification receipt."
       },
       "extensions": {
-        "title": "07 · Song Plugin Hoạt Động Trong OpenCode V2 Extensions",
-        "caption": "Mục Settings > Extensions > Plugins chạy song song hivemind-steward-oc-devin (Server + TUI) và hivemind-substrate (Server) cùng ACP Harnesses.",
+        "title": "Chạy song song trong OpenCode V2",
+        "caption": "Steward và Substrate hoạt động cùng nhau trong mục Settings > Extensions > Plugins của OpenCode V2.",
         "alt": "Ảnh chụp Settings Extensions của OpenCode V2 cho thấy hivemind-steward-oc-devin và hivemind-substrate đang bật cùng lúc."
       }
     }
   },
   "home": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 · Mã nguồn mở MIT · OpenCode V2",
-      "accessibleHeadline": "Năm ACP coding harness và bộ nhớ ngoài repo cho OpenCode V2",
-      "line1": "Năm ACP harness,",
-      "line2": "một terminal gốc.",
-      "support": "Steward 0.7.1 biến Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot thành provider gốc trong OpenCode V2 chỉ với 3 runtime dependency. Substrate bổ sung control plane ~/.hivemind/ ngoài repo.",
-      "primary": "Cấu hình Cài đặt",
-      "watchDemo": "Xem Video Demo",
-      "github": "Xem Mã nguồn GitHub",
-      "stewardLink": "Khám phá Steward 0.7.1",
+      "eyebrow": "hmoc-steward-acp@0.7.1 — OpenCode V2",
+      "accessibleHeadline": "Năm coding agent ACP trong một terminal gốc kèm bộ nhớ cục bộ ngoài repo",
+      "line1": "Năm coding agent.",
+      "line2": "Một terminal gốc.",
+      "support": "Steward 0.7.1 đưa Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot vào thẳng OpenCode V2 với đúng ba runtime dependency. Substrate bổ sung bộ nhớ cục bộ ~/.hivemind/ xuyên suốt mọi nhánh code.",
+      "primary": "Cấu hình cài đặt",
+      "watchDemo": "Xem video demo 0.7.1",
+      "github": "Mã nguồn GitHub",
+      "stewardLink": "Khám phá Steward",
       "substrateLink": "Khám phá Substrate",
-      "topologyLabel": "Cấu trúc liên kết ACP & Control-Plane",
-      "topologyHint": "Chọn bất kỳ nút nào để xem giao thức truyền tin, cô lập quyền hoặc tính liên tục.",
+      "topologyLabel": "Kiến trúc tầng ACP & Bộ nhớ",
+      "topologyHint": "Chọn từng tầng hoặc harness để xem luồng định tuyến, xác thực và cô lập",
       "topologyNodes": [
         {
           "id": "opencode",
-          "label": "OpenCode V2 Host",
-          "sublabel": "v2.4.5 · Transcript & Quyền Gốc",
+          "label": "OpenCode V2",
+          "sublabel": "Nhân Host v2.4.5",
           "group": "host",
-          "detail": "Nắm giữ phiên gốc và phiên con, diff, đồng bộ đăng nhập /connect, nén /compact và bảng PermissionTable tối cao."
+          "detail": "Nắm giữ toàn bộ phiên gốc và phiên con, diff, đăng nhập đa tài khoản /connect, nén /compact và bảng PermissionTable tối cao."
         },
         {
           "id": "devin",
           "label": "Devin",
-          "sublabel": "devin/* · devin acp (3000.16.16)",
+          "sublabel": "devin acp (3000.16.16)",
           "group": "harness",
-          "detail": "Chạy toàn phiên hoặc lượt con devin-delegate dùng devin auth login gốc và khôi phục qua session/load."
+          "detail": "Chạy toàn phiên hoặc subagent devin-delegate có thể nối tiếp nhờ devin auth login gốc và session/load."
         },
         {
           "id": "antigravity",
           "label": "Antigravity",
-          "sublabel": "antigravity/* · agy 1.5.25 + 1.4.3",
+          "sublabel": "agy 1.5.25 + bản 1.4.3",
           "group": "harness",
-          "detail": "Chạy gemini-4-neon#xhigh và gemini-4-hydrogen#xhigh qua ACP chính thức, không OAuth shim, tuân thủ ToS Mục 6."
+          "detail": "Vận hành gemini-4-neon#xhigh và gemini-4-hydrogen#xhigh qua ACP chính thức, không OAuth shim, an toàn theo ToS Section 6."
         },
         {
           "id": "claude-acp",
           "label": "Claude Agent ACP",
-          "sublabel": "claude-acp/* · 0.115.0",
+          "sublabel": "claude-agent-acp 0.115.0",
           "group": "harness",
-          "detail": "Ưu tiên CLAUDE_ACP_BIN, claude-agent-acp, hoặc npx @agentclientprotocol/claude-agent-acp@0.115.0 ghim sẵn."
+          "detail": "Tự tìm CLAUDE_ACP_BIN, claude-agent-acp cục bộ hoặc chạy dự phòng npx @agentclientprotocol/claude-agent-acp@0.115.0 ghim sẵn."
         },
         {
           "id": "cursor",
           "label": "Cursor / Grok Build",
-          "sublabel": "cursor/* · Grok Build 2.x",
+          "sublabel": "Grok Build 2.x",
           "group": "harness",
-          "detail": "Hỗ trợ alias cursor, grok-build, grok kèm cô lập đa tài khoản bằng GROK_HOME."
+          "detail": "Gộp các alias cursor, grok-build và grok về cùng một provider kèm tách tài khoản bằng GROK_HOME."
         },
         {
           "id": "copilot",
           "label": "GitHub Copilot",
-          "sublabel": "github-copilot-acp/* · 1.0.121",
+          "sublabel": "github-copilot-acp 1.0.121",
           "group": "harness",
-          "detail": "Giữ nguyên github-copilot sẵn có của OpenCode; tài khoản Free 0-model hiển thị trung thực nd-delegate (Auto / Account default)."
+          "detail": "Giữ nguyên github-copilot sẵn có của OpenCode và hiển thị trung thực Auto / Account default trên gói Free 0-model."
         },
         {
           "id": "agents",
-          "label": ".opencode/agents/*.md",
-          "sublabel": "executor.md · judge.md · image-generator",
+          "label": ".opencode/agents",
+          "sublabel": "Cầu nối opencode_subagent",
           "group": "agent",
-          "detail": "Cầu nối loopback opencode_subagent MCP cho phép harness ngoài gọi ngược agent OpenCode gốc và các worker tạo ảnh song song."
+          "detail": "Cầu nối MCP loopback cho phép harness ngoài gọi ngược các agent .opencode/agents/*.md và worker tạo ảnh song song."
         },
         {
           "id": "substrate",
-          "label": "Substrate ~/.hivemind/",
-          "sublabel": "1:Trajectory · 2:Map · MCP 4 công cụ",
+          "label": "Substrate",
+          "sublabel": "Control Plane ~/.hivemind/",
           "group": "substrate",
-          "detail": "SQLite ngoài repo + chỉ mục vector MemPalace 384-dim theo dõi lượt chạy đa harness với chip Click-to-@ Mention."
+          "detail": "SQLite ngoài git kết hợp chỉ mục vector MemPalace 384-dim theo dõi lượt chạy đa harness với chip Click-to-@ Mention."
         }
       ]
     },
     "compliance": {
-      "eyebrow": "Bước Nhảy Kiến Trúc 0.6.x -> 0.7.1",
-      "heading": "Vì sao Harness-as-Model thay thế hoàn toàn giao diện TUI tự chế.",
-      "body": "Steward 0.7.1 dọn sạch các lớp bọc TUI cũ, rút gọn dependency runtime từ 11 xuống còn 3 và chuyển hẳn sang phiên gốc do OpenCode làm chủ qua ACP chính thức.",
+      "eyebrow": "Từ 0.6.x sang 0.7.1",
+      "heading": "Chúng tôi xóa sạch lớp bọc TUI tự chế, chỉ giữ lại đường truyền.",
+      "body": "Bản 0.6.x từng phải gồng gánh các phiên hosted tự chế cùng 11 runtime dependency. Sang 0.7.1, Steward rút gọn còn đúng 3 dependency, trả toàn bộ phiên về tay OpenCode và mở 100% mã nguồn MIT.",
       "comparison": {
-        "legacyTitle": "Mô hình 0.6.x đã nghỉ hưu",
-        "legacyVersion": "0.6.x (Đã thay thế)",
+        "legacyTitle": "Mô hình 0.6.x cũ",
+        "legacyVersion": "Đã nghỉ hưu",
         "legacyPoints": [
-          "11 runtime dependency cùng các slash command phiên hosted tự chế",
-          "Cây giao diện song song xung đột với transcript và phím tắt gốc của OpenCode",
-          "Cần wizard thiết lập thủ công và lớp tool doctor/delegate riêng"
+          "11 runtime dependency cùng hàng loạt slash command tự chế",
+          "Giao diện song song xung đột với transcript và phím tắt gốc của OpenCode",
+          "Cần wizard cài đặt thủ công và bộ tool doctor/delegate rời rạc"
         ],
-        "currentTitle": "Steward 0.7.1 Harness-as-Model",
-        "currentVersion": "0.7.1 (npm latest · MIT)",
+        "currentTitle": "0.7.1 Harness-as-Model",
+        "currentVersion": "Đang chạy trên npm (MIT)",
         "currentPoints": [
-          "Chỉ 3 runtime dependency (@opencode/client, diff, jsonc-parser) — 0 effect trong runtime",
-          "Discovery không cần setup qua session/new giới hạn (0 prompt frame)",
-          "Mã nguồn mở toàn phần MIT tại github.com/shynlee04/hmoc-steward-acp"
+          "Đúng 3 runtime dependency (@opencode/client, diff, jsonc-parser), 0 effect khi chạy",
+          "Tự nhận diện lúc khởi động qua session/new giới hạn với 0 prompt frame",
+          "Công khai toàn bộ mã nguồn MIT tại github.com/shynlee04/hmoc-steward-acp"
         ]
       },
       "tosBanner": {
-        "badge": "Google Antigravity ToS Mục 6 · 02/12/2026",
-        "title": "Điều phối tuân thủ 100% ToS — nói không với OAuth shim và proxy lậu.",
-        "body": "Các công cụ trích xuất OAuth lậu, proxy API thô và xoay vòng quota pool đã bị khóa tài khoản với lỗi 403 PERMISSION_DENIED. Steward chỉ chạy CLI chính thức nguyên bản của hãng qua ACP + MCP/skills/hooks."
+        "badge": "Antigravity ToS Mục 6 (02/12/2026)",
+        "title": "Chỉ chạy CLI chính thức nguyên bản. Không OAuth shim, không lo khóa tài khoản.",
+        "body": "Các trình rút trích OAuth lậu, proxy API thô và công cụ xoay vòng quota pool đã liên tục dính lệnh khóa 403 PERMISSION_DENIED trên cả tài khoản chính. Steward chỉ chạy CLI chính thức của từng hãng qua chuẩn ACP, MCP, skills và hooks."
       }
     },
     "orchestration": {
-      "eyebrow": "Khám Phá Harness & Điều Phối Đa Nhà Cung Cấp",
-      "heading": "Chuyển đổi 5 harness hoặc xem luồng điều phối chéo thực tế.",
-      "body": "Dùng bất kỳ ACP Harness nào làm provider gốc hoặc builtin subagent, và để OpenCode nối lượt giữa các hãng ngay trong thời gian thực.",
-      "harnessesTabLabel": "5 ACP Harness Hoạt Động",
-      "teamModeTabLabel": "Chế độ Đội Đa Hãng",
+      "eyebrow": "Harness và Điều phối đa hãng",
+      "heading": "Chọn bất kỳ hãng nào làm phiên chính, gọi chéo phần còn lại.",
+      "body": "Đổi model ngay giữa phiên OpenCode hoặc gán từng file .opencode/agents/*.md sang vendor khác mà không làm gãy transcript, diff hay nén /compact.",
+      "harnessesTabLabel": "Năm harness chính thức",
+      "teamModeTabLabel": "Chế độ đội đa hãng",
       "harnesses": [
         {
           "id": "devin",
-          "summary": "Devin CLI chính thức (devin acp, baseline 3000.16.16) hoạt động cả ở phiên gốc lẫn phiên con devin-delegate có thể nối lại.",
+          "summary": "Devin CLI chính thức (devin acp, chuẩn 3000.16.16) hoạt động cả ở phiên gốc lẫn subagent devin-delegate có thể nối tiếp.",
           "highlights": [
             "Thứ tự tìm: harnesses.devin.bin -> DEVIN_BIN -> devin acp",
-            "Đăng nhập: devin auth login gốc (0 bí mật trong opencode.json)",
-            "Tính liên tục: lưu SessionBindingDocument và khôi phục qua session/load"
+            "Đăng nhập: devin auth login gốc, không lưu bí mật vào opencode.json",
+            "Liên tục: lưu SessionBindingDocument và khôi phục qua session/load"
           ]
         },
         {
           "id": "antigravity",
-          "summary": "Antigravity CLI chính thức (agy 1.5.25) kèm server dự phòng 1.4.3 đã kiểm chứng cho macOS và Windows.",
+          "summary": "Antigravity CLI chính thức (agy 1.5.25) kèm server dự phòng 1.4.3 đã kiểm chứng cho cả macOS và Windows.",
           "highlights": [
-            "Thứ tự tìm: AGY_ACP_BIN -> harnesses.antigravity.bin -> agy acp -> bản 1.4.3 quản lý sẵn",
-            "Đăng nhập: agy sign-in, ACP authenticate, /connect, hoặc GEMINI_API_KEY",
-            "Subagent: phiên con nội bộ tự động ánh xạ sạch sẽ lên ses_fsub*"
+            "Thứ tự tìm: AGY_ACP_BIN -> harnesses.antigravity.bin -> agy acp -> bản 1.4.3 sẵn có",
+            "Đăng nhập: agy sign-in, ACP authenticate, /connect hoặc GEMINI_API_KEY",
+            "Subagent: phiên con nội bộ ánh xạ gọn lên lượt chạy ses_fsub* gốc"
           ]
         },
         {
           "id": "claude-acp",
-          "summary": "Claude Agent ACP (baseline 0.115.0) tự động dự phòng qua npx khi máy chưa cài binary toàn cục.",
+          "summary": "Claude Agent ACP (chuẩn 0.115.0) tự dự phòng bằng npx ghim phiên bản khi máy chưa cài sẵn binary.",
           "highlights": [
             "Thứ tự tìm: CLAUDE_ACP_BIN / CLAUDE_CODE_ACP -> claude-agent-acp -> npx @0.115.0",
-            "Alias cấu hình: nhận cả claude-acp và claude trong opencode.json",
+            "Alias cấu hình: hỗ trợ cả claude-acp và claude trong opencode.json",
             "Đăng nhập: claude auth login hoặc ANTHROPIC_API_KEY cô lập theo CLAUDE_CONFIG_DIR"
           ]
         },
         {
           "id": "cursor",
-          "summary": "Hợp nhất Cursor Agent và Grok Build 2.x dưới provider cursor với thư mục tài khoản GROK_HOME riêng biệt.",
+          "summary": "Hợp nhất Cursor Agent và Grok Build 2.x dưới provider cursor kèm cô lập đa tài khoản bằng GROK_HOME.",
           "highlights": [
             "Thứ tự tìm: CURSOR_AGENT_BIN / GROK_AGENT_BIN -> cursor-agent / agent / grok / ~/.grok/bin/agent-host",
             "Alias cấu hình: cursor, grok-build và grok",
@@ -255,52 +255,52 @@
         },
         {
           "id": "github-copilot-acp",
-          "summary": "GitHub Copilot ACP mang ID github-copilot-acp để không đụng vào github-copilot mặc định của OpenCode.",
+          "summary": "GitHub Copilot ACP đăng ký dưới ID github-copilot-acp để không đụng provider github-copilot có sẵn của OpenCode.",
           "highlights": [
             "Thứ tự tìm: COPILOT_ACP_BIN -> copilot --acp -> copilot-language-server --acp -> npx ghim sẵn",
-            "Catalog trung thực: tài khoản Free 1.0.121 hiện nd-delegate (Auto / Account default)",
+            "Catalog trung thực: gói Free 1.0.121 hiện đúng nd-delegate (Auto / Account default)",
             "Đăng nhập: GitHub Copilot OAuth, COPILOT_GITHUB_TOKEN hoặc GITHUB_TOKEN"
           ]
         }
       ],
       "teamMode": {
-        "badge": "Đã Chứng Minh Trực Tiếp Trên Video · 12/2026",
-        "title": "Antigravity làm phiên chính điều phối DeepSeek, OpenAI và dàn image-generator song song.",
-        "summary": "Nhờ cầu nối MCP loopback opencode_subagent của Steward, phiên chính Antigravity trong OpenCode gọi thẳng các file .opencode/agents/*.md và nhiều worker tạo ảnh chạy song song.",
+        "badge": "Ghi hình trực tiếp tháng 12/2026",
+        "title": "Antigravity điều phối DeepSeek, OpenAI và dàn tạo ảnh song song trong một phiên OpenCode.",
+        "summary": "Qua cầu nối loopback opencode_subagent MCP của Steward, phiên chính Antigravity gọi thẳng các chuyên gia .opencode/agents/*.md và nhiều worker đồ họa trả kết quả về ngay transcript gốc.",
         "videoLabel": "Xem trọn vẹn video demo",
         "flow": [
           {
-            "step": "01 · Phiên chính",
+            "step": "Bước 1",
             "actor": "OpenCode build",
             "model": "antigravity/gemini-4-neon#xhigh",
-            "output": "Lập kế hoạch và điều phối đa agent ngay trong transcript gốc của OpenCode"
+            "output": "Lên kế hoạch và giữ mạch điều phối ngay trong transcript gốc của OpenCode"
           },
           {
-            "step": "02 · Cầu nối",
+            "step": "Bước 2",
             "actor": "opencode_subagent MCP",
             "model": "antigravity/gemini-4-hydrogen#xhigh (ses_fsub*)",
-            "output": "Ánh xạ subagent nội bộ Antigravity về OpenCode với bảng quyền do host kiểm soát"
+            "output": "Ánh xạ subagent nội bộ của Antigravity vào OpenCode dưới sự kiểm soát quyền của host"
           },
           {
-            "step": "03 · Chuyên gia",
+            "step": "Bước 3",
             "actor": "executor.md + judge.md",
             "model": "opencode-go/deepseek-v4.1-flash#max & openai/gpt-6.2-sol#xhigh",
-            "output": "Các vai trò .opencode/agents/*.md nạp nóng đảm nhiệm thực thi và phản biện"
+            "output": "Các file .opencode/agents/*.md nạp nóng đảm nhận viết mã và phản biện độc lập"
           },
           {
-            "step": "04 · Đồ họa",
+            "step": "Bước 4",
             "actor": "image-generator song song",
             "model": "Subagent của Antigravity",
-            "output": "Tạo trực tiếp 6 infographic kiến trúc 1376x768 ngay từ trong OpenCode"
+            "output": "Xuất đồng loạt 6 bản vẽ kiến trúc 1376x768 ngay từ trong phiên làm việc"
           }
         ]
       }
     },
     "infographics": {
-      "eyebrow": "Tập Bản Đồ Kiến Trúc Trực Quan",
-      "heading": "Sáu infographic kiến trúc 0.7.1, phóng to từng chi tiết.",
-      "body": "Được tạo trực tiếp trong buổi demo điều phối đa hãng và đối chiếu từng điểm với mã nguồn v0.7.1.",
-      "openFullRes": "Mở xem độ phân giải đầy đủ",
+      "eyebrow": "Bản vẽ Kiến trúc",
+      "heading": "Sáu sơ đồ kỹ thuật từ mã nguồn 0.7.1.",
+      "body": "Được xuất trực tiếp trong buổi demo đa hãng và rà soát từng chi tiết theo đúng plugin đang phát hành.",
+      "openFullRes": "Xem độ phân giải đầy đủ",
       "items": [
         "overview",
         "architecture",
@@ -311,48 +311,48 @@
       ]
     },
     "substratePreview": {
-      "eyebrow": "Hivemind Substrate · Bộ Nhớ Đồng Hành",
-      "heading": "Control plane ngoài repo bao quát mọi harness trên nhánh của bạn.",
-      "body": "Substrate lưu transcript, Git CommitBatch, VerificationReceipt và chỉ mục vector MemPalace 384-dim trong ~/.hivemind/ — giữ git status sạch tuyệt đối.",
-      "disclosure": "Ranh giới phát hành: hivemind-substrate 0.2.0-beta.1 đã lên npm; 7 ảnh Desktop Retina dưới đây ghi lại bản dựng lại Epic E4.6 Rev 2.1 đang chạy thực tế (ENGINEERING_VERIFIED, UAT_PENDING).",
-      "exploreLink": "Xem Chi Tiết Substrate",
+      "eyebrow": "Hivemind Substrate",
+      "heading": "Một mặt phẳng bộ nhớ cục bộ theo dõi mọi harness trên nhánh của bạn.",
+      "body": "Substrate lưu transcript, lịch sử commit, verification receipt và kho vector MemPalace 384-dim trong ~/.hivemind/ để giữ thư mục git sạch hoàn toàn.",
+      "disclosure": "hivemind-substrate 0.2.0-beta.1 đã có trên npm. Loạt ảnh Retina dưới đây giới thiệu bản dựng Desktop Control Center Epic E4.6 sắp ra mắt.",
+      "exploreLink": "Xem chi tiết Substrate",
       "tabs": [
         {
           "id": "trajectory",
           "tab": "1:Trajectory",
-          "title": "Dòng thời gian theo phiên & radar đa harness",
-          "body": "Gắn với branch@shortSha, báo Daemon Running, thu gọn mặc định các vòng lặp nhiễu, hiện Related Cross-Harness Activity của OpenCode, Antigravity, Cursor và gắn chip @ Mention vào khung soạn thảo.",
+          "title": "Dòng thời gian phiên và radar đa harness",
+          "body": "Khóa vào branch@shortSha, thu gọn vòng lặp nhiễu, hiển thị các phiên OpenCode, Antigravity, Cursor cùng nhánh và gắn chip @ Mention chỉ bằng một cú nhấn.",
           "shotId": "trajectory"
         },
         {
           "id": "map",
           "tab": "2:Map",
-          "title": "Đồ thị nút-cạnh tương tác & cảnh báo bão hòa ngữ cảnh",
-          "body": "Đồ thị SVG/HTML an toàn cho trình duyệt với zoom, Collapse All, Expand Active, bảng thanh tra nút và hộp gợi ý tách phiên 6 tín hiệu của ComposerPill.",
+          "title": "Đồ thị nhánh tương tác và cảnh báo bão hòa ngữ cảnh",
+          "body": "Quan sát liên kết giữa các harness trên đồ thị thu phóng mượt mà, đi kèm bộ cảnh báo 6 tín hiệu gợi ý tách phiên trước khi ngữ cảnh xuống chất lượng.",
           "shotId": "map-fatigue"
         },
         {
           "id": "setup",
           "tab": "3:Setup",
-          "title": "Harness đã cài, embedder nội bộ & Bộ 4 Kỹ Năng",
-          "body": "Chỉ liệt kê các harness có mặt (Wired Global), quản lý mô hình nhúng fallback:local-dense-384 qua [Prefetch Models] và cài đặt bộ 4-Skill Pack toàn cục.",
+          "title": "Harness đã cài, bộ nhúng cục bộ và Bộ 4 kỹ năng",
+          "body": "Tự phát hiện các CLI có mặt trên máy, chạy vector 384-dim cục bộ (fallback:local-dense-384) không cần khóa cloud và cài đặt Bộ 4 kỹ năng Hivemind.",
           "shotId": "setup"
         },
         {
           "id": "hub",
           "tab": "Open Hub",
-          "title": "Trung Tâm Điều Khiển Đa Dự Án (11 repo thực tế)",
-          "body": "Theo dõi branch@sha, mức làm giàu atlas Stage A/B, verification receipt và các nút [Open Draft] / [Refresh Atlas] trên mọi kho mã nguồn đã đăng ký.",
+          "title": "Trung tâm điều khiển đa dự án trên 11 repo thực tế",
+          "body": "Theo dõi nhánh commit, độ mới của code atlas Stage A/B và verification receipt của toàn bộ kho mã nguồn trong một bảng điều khiển duy nhất.",
           "shotId": "control-center"
         }
       ]
     },
     "install": {
-      "eyebrow": "Bắt Đầu Nhanh Không Setup",
+      "eyebrow": "Cài đặt nhanh",
       "line1": "Chọn plugin bạn cần,",
-      "line2": "rồi mở lại OpenCode.",
-      "body": "Sao chép đúng bộ lệnh 0.7.1 cho cấu hình toàn cục hoặc riêng từng dự án. Thông tin đăng nhập ở lại trong CLI của vendor, không nằm trong opencode.json.",
-      "dialogTitle": "Trình Tạo Lệnh Cài Đặt OpenCode V2",
+      "line2": "mở lại OpenCode.",
+      "body": "Lấy đúng chuỗi lệnh cho cấu hình toàn cục hoặc riêng từng dự án. Đăng nhập của hãng nằm gọn trong CLI gốc, không ghi khóa bí mật vào opencode.json.",
+      "dialogTitle": "Chuỗi lệnh cài đặt OpenCode V2",
       "pluginLabel": "Plugin",
       "plugins": {
         "steward": "Steward 0.7.1",
@@ -364,30 +364,30 @@
         "global": "Toàn cục (mọi dự án)",
         "project": "Dự án hiện tại (./opencode.json)"
       },
-      "stepsLabel": "Chạy lần lượt các lệnh sau",
+      "stepsLabel": "Các lệnh cần chạy",
       "notes": {
-        "stewardGlobal": "Cài đặt hmoc-steward-acp@0.7.1 vào cấu hình OpenCode toàn cục.",
-        "stewardProject": "Gắn Steward vào ./opencode.json an toàn mà vẫn giữ nguyên comment JSONC.",
-        "stewardCheck": "Quét kiểm tra đọc-chỉ trên OpenCode V2 và cả 5 CLI harness.",
+        "stewardGlobal": "Thêm hmoc-steward-acp@0.7.1 vào cấu hình plugin OpenCode toàn cục.",
+        "stewardProject": "Gắn Steward vào ./opencode.json an toàn và giữ nguyên comment JSONC.",
+        "stewardCheck": "Chạy kiểm tra đọc-chỉ cho OpenCode V2 và cả năm CLI của hãng.",
         "substrateGlobal": "Thêm hivemind-substrate vào danh sách plugin OpenCode toàn cục.",
-        "substrateProject": "Thêm mục này vào ./opencode.json để bật Substrate riêng cho dự án.",
-        "substrateDaemon": "Khởi động daemon loopback ~/.hivemind/, máy chủ MCP 4 công cụ và tùy chọn bộ 4 kỹ năng.",
-        "reload": "Khởi động lại OpenCode V2 để nạp các plugin vừa cấu hình.",
-        "harnesses": "Tùy chọn: xem lại các harness đã nhận diện, alias và tài khoản /connect ngay trong OpenCode."
+        "substrateProject": "Dán mục này vào ./opencode.json để bật Substrate cho riêng repo hiện tại.",
+        "substrateDaemon": "Khởi tạo daemon cục bộ ~/.hivemind/, máy chủ MCP 4 công cụ và tùy chọn bộ 4 kỹ năng.",
+        "reload": "Mở lại OpenCode V2 để nạp các plugin vừa cấu hình.",
+        "harnesses": "Tùy chọn: xem lại danh sách harness đã nhận diện, alias và tài khoản /connect."
       }
     },
     "ledger": {
-      "eyebrow": "Bảng Sự Thật Đã Kiểm Chứng",
-      "heading": "Những gì đang chạy thật, không thổi phồng số liệu.",
-      "tableName": "Ma trận Phát hành & Kiến trúc Xác thực",
+      "eyebrow": "Thông số thực tế",
+      "heading": "Những gì đang chạy thật, đối chiếu thẳng với repo.",
+      "tableName": "Thông số phát hành thực tế",
       "groups": [
         {
-          "label": "Steward · hmoc-steward-acp",
+          "label": "Steward (hmoc-steward-acp)",
           "rows": [
             {
-              "kind": "npm latest",
+              "kind": "Gói npm",
               "what": "hmoc-steward-acp@0.7.1 (mã nguồn mở MIT)",
-              "value": "3 runtime deps · 0 effect"
+              "value": "3 runtime deps, 0 effect"
             },
             {
               "kind": "Harnesses",
@@ -402,94 +402,94 @@
           ]
         },
         {
-          "label": "Substrate · hivemind-substrate",
+          "label": "Substrate (hivemind-substrate)",
           "rows": [
             {
-              "kind": "npm beta",
+              "kind": "Gói npm",
               "what": "hivemind-substrate@0.2.0-beta.1",
-              "value": "Đã phát hành trên npm"
+              "value": "Đã lên npm"
             },
             {
-              "kind": "Xem trước",
+              "kind": "Desktop UI",
               "what": "Epic E4.6 Rev 2.1 (1:Trajectory, 2:Map, 3:Setup, @ Mention)",
-              "value": "ENGINEERING_VERIFIED · UAT_PENDING"
+              "value": "Bản xem trước thực tế"
             },
             {
               "kind": "Lưu trữ & MCP",
-              "what": "~/.hivemind/ SQLite + MemPalace 384-dim (8 hall)",
-              "value": "MCP 4 công cụ · đọc-chỉ DB host"
+              "what": "~/.hivemind/ SQLite + MemPalace 384-dim (8 sảnh)",
+              "value": "4 công cụ MCP, đọc-chỉ DB host"
             }
           ]
         }
       ]
     },
     "supporters": {
-      "eyebrow": "Độc Lập & Mã Nguồn Mở",
-      "heading": "Phát triển độc lập, công khai toàn bộ mã nguồn.",
-      "body": "Cả hai plugin đều phát hành dưới giấy phép MIT, không khóa tính năng trả phí. Nếu Hivemind giúp bạn tiết kiệm thời gian điều phối đa agent, bạn có thể ủng hộ tác giả tiếp tục phát triển.",
-      "kofi": "Ủng hộ trên Ko-fi",
+      "eyebrow": "Mã nguồn mở độc lập",
+      "heading": "Làm hoàn toàn công khai, không tường phí.",
+      "body": "Cả hai plugin đều mở 100% mã nguồn theo giấy phép MIT. Nếu Hivemind giúp luồng đa agent của bạn đỡ đau đầu hơn, bạn có thể ủng hộ tác giả duy trì dự án.",
+      "kofi": "Ủng hộ qua Ko-fi",
       "bmc": "Buy Me a Coffee",
-      "referralsIntro": "Công cụ mình đang dùng song song cùng Hivemind:",
+      "referralsIntro": "Công cụ mình dùng kèm Hivemind:",
       "referralFreebuff": "Freebuff",
       "referralZai": "Z.ai GLM Coding Plan",
-      "referralDisclosure": "Lưu ý minh bạch: đây là liên kết giới thiệu cá nhân (mình nhận credit nếu bạn đăng ký). Freebuff là công cụ bên ngoài, KHÔNG phải một trong 5 ACP Harness hoạt động của Steward 0.7.1."
+      "referralDisclosure": "Liên kết giới thiệu cá nhân (mình nhận credit nếu bạn đăng ký). Freebuff là công cụ bên ngoài, không thuộc 5 ACP harness hoạt động của Steward 0.7.1."
     },
     "roadmap": {
-      "eyebrow": "Lộ Trình Sau Hoàn Thiện",
-      "heading": "Những hạng mục sẽ lên sóng tiếp theo.",
-      "body": "Cổng thông tin này đóng vai trò showcase trực tiếp cho Steward 0.7.1 và Substrate. Các hạng mục dưới đây được hoạch định cho giai đoạn sau — không tạo trang dở dang hay liên kết chết.",
+      "eyebrow": "Chặng tiếp theo",
+      "heading": "Những hạng mục tiếp nối sau bản ra mắt.",
+      "body": "Tách rõ khỏi đợt phát hành hôm nay để không có trang dở dang hay liên kết hỏng.",
       "items": {
         "docs": {
-          "title": "Tài liệu Trực tuyến Chính thức",
-          "description": "Bộ tài liệu tra cứu tìm kiếm được cho ACP v2 Preview, khai báo agent tùy chỉnh và API daemon của Substrate.",
-          "badge": "Lộ trình · Dự kiến"
+          "title": "Tài liệu chính thức",
+          "description": "Tra cứu đầy đủ về ACP v2 Preview, khai báo agent và API daemon của Substrate.",
+          "badge": "Tiếp theo"
         },
         "storybook": {
-          "title": "Storybook Thành phần Tương tác",
-          "description": "Khu vực thử nghiệm tách biệt cho các hộp thoại OpenTUI, màn hình Desktop Control Center và token giao diện.",
-          "badge": "Lộ trình · Dự kiến"
+          "title": "Component Storybook",
+          "description": "Khu vực thử nghiệm riêng cho hộp thoại OpenTUI, màn hình Desktop và token giao diện.",
+          "badge": "Tiếp theo"
         },
         "discord": {
           "title": "Cộng đồng Discord",
-          "description": "Kênh trao đổi dành cho người vận hành về công thức harness, mẫu .opencode/agents/*.md và ghi chú phát hành.",
-          "badge": "Lộ trình · Dự kiến"
+          "description": "Kênh trao đổi cấu hình harness, mẫu .opencode/agents/*.md và ghi chú bản mới.",
+          "badge": "Tiếp theo"
         },
         "blog": {
-          "title": "Blog Kỹ thuật",
-          "description": "Chuỗi bài phân tích sâu về biên dịch ACP v1 sang v2, cơ chế bảo mật 48 neo và truy xuất MemPalace.",
-          "badge": "Lộ trình · Dự kiến"
+          "title": "Blog kỹ thuật",
+          "description": "Chuỗi bài chuyên sâu về biên dịch ACP v1 sang v2, bảo vệ 48 neo và MemPalace.",
+          "badge": "Tiếp theo"
         }
       }
     }
   },
   "steward": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 · MIT · 3 Runtime Dependency",
-      "accessibleHeadline": "Năm ACP harness chính thức làm model gốc trong OpenCode V2",
+      "eyebrow": "hmoc-steward-acp@0.7.1 — MIT",
+      "accessibleHeadline": "Năm harness ACP chính thức làm model gốc trong OpenCode V2",
       "line1": "Harness-as-Model",
       "line2": "cho OpenCode V2.",
-      "support": "Mỗi harness đang hoạt động đăng ký làm provider gốc và builtin subagent delegate của OpenCode. Discovery không cần setup, đồng bộ đa tài khoản /connect, nén /compact có nhận thức barrier và bảng quyền do host làm chủ.",
+      "support": "Mỗi harness đăng ký thẳng thành provider gốc và builtin subagent của OpenCode. Tự nhận diện không tốn prompt frame, đồng bộ đa tài khoản /connect, /compact nhận thức barrier và bảng quyền do host nắm giữ.",
       "installCommand": "opencode plugin add hmoc-steward-acp@0.7.1",
-      "installNote": "Yêu cầu OpenCode V2 (>=2.1.4 <3, chuẩn 2.4.5). Freebuff đã cách ly vào legacy/ và không còn hoạt động."
+      "installNote": "Hỗ trợ OpenCode V2 (>=2.1.4 <3, chuẩn 2.4.5). Freebuff được cách ly trong legacy/."
     },
     "matrix": {
-      "eyebrow": "5 ACP Harness Hoạt Động (0.7.1)",
-      "heading": "Thứ tự tìm nhị phân, baseline và đăng nhập gốc.",
-      "body": "Steward khởi chạy các CLI chính thức nguyên bản của vendor qua giao thức stdio ACP — tuyệt đối không dùng trình trích xuất OAuth hay proxy HTTP thô.",
+      "eyebrow": "Năm harness đang hoạt động",
+      "heading": "Thứ tự tìm nhị phân, chuẩn phiên bản và đăng nhập.",
+      "body": "Steward chỉ chạy CLI chính thức nguyên bản của vendor qua stdio ACP — không trích xuất OAuth hay dựng proxy HTTP thô.",
       "columns": {
-        "provider": "Provider ID",
-        "delegate": "Subagent Delegate",
-        "aliases": "Alias Cấu hình",
-        "resolution": "Thứ tự Tìm kiếm",
-        "baseline": "Baseline 0.7.1",
-        "signIn": "Đăng nhập Vendor"
+        "provider": "Provider",
+        "delegate": "Subagent",
+        "aliases": "Alias",
+        "resolution": "Thứ tự tìm kiếm",
+        "baseline": "Chuẩn 0.7.1",
+        "signIn": "Đăng nhập gốc"
       }
     },
     "security": {
-      "eyebrow": "Phòng Thủ Nhiều Lớp Do Host Kiểm Soát",
-      "heading": "48 neo quyền được bảo vệ. Bảng quyền OpenCode luôn thắng.",
-      "body": "ForeignPermissionMediator chuẩn hóa mọi yêu cầu session/request_permission từ agent ngoài trước khi OpenCode xét duyệt. Lệnh từ chối tường minh luôn thắng; quyền once không bao giờ tự leo thang thành always.",
-      "anchorsCountLabel": "48 PROTECTED_PERMISSION_ANCHORS chặn mọi quy tắc *:* allow",
+      "eyebrow": "Phòng thủ do Host kiểm soát",
+      "heading": "48 neo quyền được bảo vệ. Luật của OpenCode luôn thắng.",
+      "body": "ForeignPermissionMediator chuẩn hóa mọi yêu cầu session/request_permission từ agent ngoài trước khi OpenCode xét duyệt. Lệnh từ chối tường minh luôn thắng; quyền once không bao giờ leo thang thành always.",
+      "anchorsCountLabel": "48 PROTECTED_PERMISSION_ANCHORS chặn quy tắc *:* allow",
       "anchorsSample": [
         ".env / .env.*",
         ".ssh/* & id_rsa",
@@ -500,81 +500,81 @@
       ],
       "rules": [
         {
-          "title": "Lưu Allow Always Khớp Nguyên Văn (Shell)",
-          "detail": "Chỉ lưu đúng chuỗi lệnh shell nguyên văn, không thêm ký tự đại diện *. Từ chối pipe, wrapper (sudo, env) và shell lồng (bash, python).",
+          "title": "Lưu Allow Always khớp nguyên văn",
+          "detail": "Chỉ ghi đúng chuỗi lệnh shell nguyên văn, không thêm ký tự đại diện *. Từ chối pipe, wrapper (sudo, env) và shell lồng (bash, python).",
           "status": "Khớp nguyên văn"
         },
         {
-          "title": "Giới hạn Nguồn Webfetch",
-          "detail": "Chỉ chấp nhận mẫu https://origin/* chuẩn, từ chối URL chứa credential, giao thức file: và wildcard tên miền.",
+          "title": "Khóa nguồn Webfetch",
+          "detail": "Chỉ chấp nhận mẫu https://origin/* chuẩn, từ chối URL chứa credential, file: URI và wildcard tên miền.",
           "status": "https://origin/*"
         },
         {
-          "title": "Khóa Vùng Workspace Bằng realpath",
-          "detail": "Kiểm tra giới hạn thư mục gốc với trần 40 bước symlink, giới hạn đọc 16 MiB và kiểm tra lại trước mỗi lần ghi.",
+          "title": "Khóa workspace bằng realpath",
+          "detail": "Xác minh giới hạn thư mục gốc với trần 40 bước symlink, giới hạn đọc 16 MiB và kiểm tra lại trước khi ghi.",
           "status": "Trần 40 hop"
         },
         {
-          "title": "Làm sạch Môi trường & Lọc Bí mật --diagnostics",
-          "detail": "Loại bỏ LD_*, DYLD_*, NODE_OPTIONS, BUN_OPTIONS và token khỏi tiến trình con; --diagnostics xóa sạch JWT, khóa PEM, email và $HOME.",
-          "status": "Không rò rỉ"
+          "title": "Lọc môi trường & ẩn bí mật --diagnostics",
+          "detail": "Xóa LD_*, DYLD_*, NODE_OPTIONS, BUN_OPTIONS và token host khỏi tiến trình con; --diagnostics lọc sạch JWT, khóa PEM, email và $HOME.",
+          "status": "Đã lọc sạch"
         }
       ]
     },
     "console": {
-      "eyebrow": "Mô Phỏng Lệnh 0.7.1 Tương Tác",
-      "heading": "Thử cờ CLI, lệnh TUI, subagent hoặc kiểm tra chuyển đổi từ 0.6.x.",
-      "body": "Khám phá lệnh chẩn đoán Steward 0.7.1, /acp-harnesses, /connect, /compact, gọi builtin subagent hoặc xem cách các lệnh 0.6.x cũ chuyển sang 0.7.1.",
-      "inputLabel": "Nhập một lệnh 0.7.1 (hoặc lệnh 0.6.x cũ để xem hướng dẫn chuyển đổi)",
-      "runButton": "Chạy thử",
-      "examplesLabel": "Ví dụ nhanh",
-      "migrationHint": "Các lệnh 0.6.x đã nghỉ hưu nay chuyển thẳng sang bề mặt gốc của OpenCode V2."
+      "eyebrow": "Terminal mô phỏng 0.7.1",
+      "heading": "Thử lệnh chẩn đoán CLI, slash command, subagent hoặc chuyển đổi từ 0.6.x.",
+      "body": "Chạy thử bộ lệnh Steward 0.7.1 ngay tại đây hoặc gõ một lệnh 0.6.x cũ như /devin để xem cách chuyển sang bề mặt gốc OpenCode V2.",
+      "inputLabel": "Lệnh",
+      "runButton": "Chạy",
+      "examplesLabel": "Chọn nhanh",
+      "migrationHint": "Các slash command 0.6.x cũ nay chuyển thẳng về giao diện gốc của OpenCode V2."
     },
     "config": {
-      "eyebrow": "Tùy Chỉnh Từng Dự Án & Tắt An Toàn",
-      "heading": "Ghi đè fail-closed tường minh và tắt plugin không cần gỡ.",
-      "body": "Chỉ định nhị phân tường minh, chỉnh chế độ cầu nối opencode_subagent MCP (true | \"same-provider\" | \"same-provider-auto\" | false) hoặc bỏ qua dò catalog lúc mở phiên.",
-      "snippetTitle": "opencode.json · harnesses.*",
+      "eyebrow": "Cấu hình theo dự án",
+      "heading": "Ghi đè fail-closed rõ ràng và tắt nhanh bằng một dòng.",
+      "body": "Ghim đường dẫn binary cụ thể, chỉnh chế độ cầu nối opencode_subagent (true | \"same-provider\" | \"same-provider-auto\" | false) hoặc bỏ qua dò catalog theo từng tiến trình.",
+      "snippetTitle": "opencode.json — harnesses.*",
       "snippetJson": "{\n  \"harnesses\": {\n    \"antigravity\": { \"bin\": \"/path/to/agy\", \"bridge\": true },\n    \"cursor\": { \"bridge\": \"same-provider\" },\n    \"github-copilot\": { \"runtimeVariant\": \"cli\" }\n  }\n}",
-      "disableTitle": "Tắt plugin mà không cần gỡ gói",
-      "disableBody": "Thêm dấu gạch ngang phía trước tên plugin trong opencode.json toàn cục hoặc dự án để bỏ qua Steward ở lần khởi động kế tiếp.",
+      "disableTitle": "Tắt plugin mà không cần gỡ",
+      "disableBody": "Thêm dấu gạch ngang trước tên plugin trong opencode.json toàn cục hoặc dự án để bỏ qua Steward ở lần mở tiếp theo.",
       "disableJson": "{\n  \"plugins\": [\"-hivemind-steward-oc-devin\"]\n}",
-      "envBypassLabel": "Bỏ qua probe khởi động theo tiến trình (0 frame session/new)",
+      "envBypassLabel": "Bỏ qua dò catalog lúc mở phiên (0 frame session/new)",
       "envBypassCmd": "HMOC_STEWARD_STARTUP_DISCOVERY=off opencode"
     },
     "closing": {
       "line1": "Mã nguồn MIT đầy đủ.",
-      "line2": "Không khóa trói hệ sinh thái.",
-      "body": "Kiểm tra mọi adapter, quy tắc phân quyền và test fixture trên GitHub, hoặc chạy npx hmoc-steward-acp --diagnostics --json để rà soát môi trường OpenCode V2 của bạn.",
-      "primary": "Cấu hình Cài đặt",
-      "secondary": "Mở Kho Mã nguồn GitHub"
+      "line2": "Không khóa trói.",
+      "body": "Kiểm tra trực tiếp từng adapter, quy tắc phân quyền và test fixture trên GitHub, hoặc chạy npx hmoc-steward-acp --diagnostics --json ngay trên máy bạn.",
+      "primary": "Cấu hình cài đặt",
+      "secondary": "Mở GitHub"
     }
   },
   "substrate": {
     "hero": {
-      "eyebrow": "hivemind-substrate · 0.2.0-beta.1 trên npm · Xem trước Epic E4.6",
-      "accessibleHeadline": "Control plane ngoài repo và bộ nhớ phiên đa harness",
+      "eyebrow": "hivemind-substrate — Control Plane cục bộ",
+      "accessibleHeadline": "Control plane ngoài repo và bộ nhớ phiên đa harness cho OpenCode V2",
       "line1": "Mọi lượt chạy đa harness,",
       "line2": "lập chỉ mục ngoài git.",
-      "support": "Substrate kết hợp control plane SQLite ~/.hivemind/ và chỉ mục vector MemPalace 384-dim với Desktop Control Center 3 tab cùng máy chủ MCP 4 công cụ đa nền tảng.",
-      "disclosure": "Ranh giới minh bạch: bản 0.2.0-beta.1 đã có trên npm; giao diện Desktop Control Center 3 tab (1:Trajectory, 2:Map, 3:Setup) tại đây phản ánh bản dựng lại Epic E4.6 Rev 2.1 đang chạy thật (ENGINEERING_VERIFIED, UAT_PENDING).",
+      "support": "Substrate kết hợp control plane SQLite ~/.hivemind/ và chỉ mục vector MemPalace 384-dim với Desktop Control Center 3 tab cùng máy chủ MCP 4 công cụ.",
+      "disclosure": "Bản 0.2.0-beta.1 đã lên npm; Desktop Control Center 3 tab (1:Trajectory, 2:Map, 3:Setup) giới thiệu trước bản dựng lại Epic E4.6 Rev 2.1.",
       "installCommand": "opencode plugin add hivemind-substrate",
-      "installNote": "Không bao giờ ghi vào opencode.db của OpenCode (chỉ mở DB ngoài ở chế độ { readonly: true })."
+      "installNote": "Không bao giờ ghi vào opencode.db của OpenCode — chỉ đọc ngoài với { readonly: true }."
     },
     "architecture": {
-      "eyebrow": "Control Plane ~/.hivemind/ & MemPalace",
-      "heading": "Không làm bẩn git status. Truy cập DB host chỉ đọc.",
-      "body": "Bảy module bậc-2 không chu trình vận hành daemon loopback HTTP/MCP/SSE tại 127.0.0.1 (DAEMON_API_VERSION = 2) với prompt hook bảo toàn KV-prefix-cache.",
-      "storageTitle": "Cấu trúc thư mục ~/.hivemind/ ngoài repo",
+      "eyebrow": "Lưu trữ và Bất biến",
+      "heading": "Git status luôn sạch. Chỉ đọc DB host.",
+      "body": "Bảy module không chu trình chạy daemon loopback HTTP/MCP/SSE trên 127.0.0.1 (DAEMON_API_VERSION = 2) với prompt hook bảo toàn KV-prefix-cache.",
+      "storageTitle": "Cấu trúc ~/.hivemind/ ngoài repo",
       "storageLines": [
-        "~/.hivemind/control-plane.sqlite   # user_version = 4 · 24 đối tượng",
+        "~/.hivemind/control-plane.sqlite   # user_version = 4 (24 đối tượng)",
         "  ├─ CommitBatch + patch-id & WorkingTreeDelta",
         "  ├─ Git-blob-SHA Code Atlas & 9 nhóm LivingArtifact",
         "  └─ TurnAnchor, TaskDispatch, VerificationReceipt, HandoffBundle",
-        "~/.hivemind/vectors.sqlite         # MemPalace 384-dim int8 (8 hall)",
+        "~/.hivemind/vectors.sqlite         # MemPalace 384-dim int8 (8 sảnh)",
         "  └─ fallback:local-dense-384 | ONNX CPU | Ollama"
       ],
-      "hallsTitle": "8 Sảnh Bộ Nhớ MemPalace",
+      "hallsTitle": "Tám Sảnh Bộ Nhớ MemPalace",
       "halls": [
         "commit & patch-id",
         "bộ khung code_atlas",
@@ -588,52 +588,52 @@
       "guarantees": [
         {
           "title": "Mở DB ngoài nghiêm ngặt với { readonly: true }",
-          "detail": "Không bao giờ sửa đổi opencode.db của OpenCode hay DB của vendor; mọi dữ liệu ghi chỉ nằm trong ~/.hivemind/.",
+          "detail": "Không bao giờ sửa đổi opencode.db của OpenCode hay kho phiên vendor; mọi thao tác ghi chỉ nằm trong ~/.hivemind/.",
           "on": true
         },
         {
           "title": "Prompt hook an toàn cho KV-prefix-cache",
-          "detail": "Tự động bỏ qua các provider do Steward quản lý và tránh chèn nhiễu động làm mất cache prompt của model.",
+          "detail": "Tự động bỏ qua các provider do Steward quản lý và loại bỏ nhiễu động theo bước làm hỏng prompt cache.",
           "on": true
         },
         {
-          "title": "ComposerPill phát hiện bão hòa ngữ cảnh 6 tín hiệu",
-          "detail": "Nhận biết điểm compaction và mức đầy context để gợi ý [Split + Bundle Handoff], [Open Fresh Draft], [Continue Here + Attach Drift Summary], hoặc [Switch Harness / Model].",
+          "title": "Cảnh báo bão hòa ngữ cảnh 6 tín hiệu",
+          "detail": "Nhận diện áp lực nén và độ đầy ngữ cảnh để gợi ý Split + Bundle Handoff, Open Fresh Draft, Continue Here hoặc Switch Harness.",
           "on": false
         },
         {
-          "title": "Bộ 4 Kỹ Năng Toàn Cục (--global)",
-          "detail": "Cài sẵn hivemind-workflow-init, hivemind-project-init, hivemind-breakdown-and-spec và hivemind-loop-and-memory.",
+          "title": "Bộ 4 kỹ năng toàn cục (--global)",
+          "detail": "Cài đặt sẵn hivemind-workflow-init, hivemind-project-init, hivemind-breakdown-and-spec và hivemind-loop-and-memory.",
           "on": false
         }
       ]
     },
     "mcp": {
-      "eyebrow": "MCP 4 Công Cụ Chuẩn Đa Nền Tảng",
+      "eyebrow": "MCP 4 công cụ đa nền tảng",
       "heading": "Định hướng, tìm kiếm, lần vết và ghi nhận.",
-      "body": "Bốn công cụ MCP tinh gọn giúp mọi agent OpenCode hoặc ACP nắm bối cảnh dự án chính xác mà không đổ tràn transcript thô vào ngữ cảnh.",
-      "toolLabel": "Công cụ MCP",
-      "callLabel": "Lệnh gọi mẫu",
-      "responseLabel": "Kết quả mẫu"
+      "body": "Bốn công cụ MCP gọn gàng giúp mọi agent OpenCode hay ACP nắm ngay bối cảnh repo mà không đổ tràn transcript thô.",
+      "toolLabel": "Công cụ",
+      "callLabel": "Yêu cầu",
+      "responseLabel": "Phản hồi"
     },
     "trajectory": {
-      "eyebrow": "Mô Phỏng Epic E4.6 Trajectory & @ Mention",
-      "heading": "Nhấn @ Mention trên bất kỳ lượt chạy hay harness nào để gắn chip ComposerNote.",
-      "body": "Trải nghiệm cách 1:Trajectory gắn vào main@4f291a3, hiển thị Related Cross-Harness Activity cùng nhánh, chuyển sang đồ thị 2:Map và đính kèm ngữ cảnh giữ nguyên xuống dòng vào khung soạn thảo OpenCode.",
+      "eyebrow": "Bàn thử nghiệm Trajectory",
+      "heading": "Nhấn @ Mention trên bất kỳ lượt chạy nào để gắn chip ComposerNote.",
+      "body": "Trải nghiệm trực tiếp quy trình Desktop Epic E4.6: khóa vào main@4f291a3, kéo các phiên cùng nhánh vào khung soạn thảo hoặc mở đồ thị 2:Map.",
       "tabs": {
         "trajectory": "1:Trajectory",
         "map": "2:Map"
       },
       "mentionButton": "@ Mention",
-      "composerTitle": "Khung Soạn Thảo OpenCode · Chip ComposerNote Đã Gắn",
-      "composerEmpty": "Nhấn @ Mention trên bất kỳ lượt chạy hoặc thẻ hoạt động liên harness nào để xem trước chip ComposerNote gửi vào OpenCode.",
+      "composerTitle": "Khung soạn thảo OpenCode — Chip ComposerNote",
+      "composerEmpty": "Nhấn @ Mention trên một lượt chạy hoặc dòng hoạt động liên harness để xem đúng chip ComposerNote gắn vào OpenCode.",
       "relatedHeading": "Related Cross-Harness Activity",
       "runChecksLabel": "Run Checks"
     },
     "gallery": {
-      "eyebrow": "Ảnh Chụp Thực Tế Epic E4.6 Rev 2.1",
-      "heading": "Bảy ảnh chụp Retina từ Desktop Control Center đang vận hành.",
-      "body": "Mọi ảnh đều được chụp trực tiếp từ bản dựng lại OpenCode V2 Desktop chạy song song với Steward 0.7.1.",
+      "eyebrow": "Ảnh chụp Desktop thực tế",
+      "heading": "Bảy ảnh chụp Retina từ Desktop Control Center E4.6.",
+      "body": "Chụp trực tiếp từ OpenCode V2 Desktop đang chạy song song cùng Steward 0.7.1. Nhấn vào từng ảnh để xem độ phân giải đầy đủ.",
       "items": [
         "trajectory",
         "single-mention",
@@ -646,19 +646,19 @@
     },
     "closing": {
       "line1": "Beta trên npm.",
-      "line2": "E4.6 đang UAT thực tế.",
-      "body": "Trải nghiệm hivemind-substrate@0.2.0-beta.1 ngay hôm nay hoặc theo dõi Epic E4.6 Rev 2.1 trên GitHub. Nhớ đính kèm phiên bản OpenCode nếu bạn mở issue.",
-      "button": "Mở Issue Substrate",
-      "privacy": "Toàn bộ trajectory, vector embedding và verification receipt chỉ nằm trên máy của bạn tại ~/.hivemind/ — không tải lên máy chủ ngoài."
+      "line2": "E4.6 đang chạy xem trước.",
+      "body": "Thử hivemind-substrate@0.2.0-beta.1 ngay trên máy hoặc theo dõi tiến độ bản dựng Epic E4.6 trên GitHub.",
+      "button": "Mở mục Issue Substrate",
+      "privacy": "Toàn bộ trajectory, vector nhúng và verification receipt đều ở lại cục bộ trong ~/.hivemind/."
     }
   },
   "footer": {
-    "tagline": "Điều phối đa harness & control plane nội bộ cho OpenCode V2 bởi shynlee04.",
+    "tagline": "Điều phối đa harness và control plane cục bộ cho OpenCode V2 bởi shynlee04.",
     "columns": {
       "plugins": "Plugin",
       "install": "Gói npm",
       "source": "Mã nguồn",
-      "watch": "Video Demo",
+      "watch": "Video demo",
       "support": "Ủng hộ"
     },
     "links": {
@@ -669,17 +669,17 @@
       "stewardGithub": "Steward trên GitHub",
       "substrateGithub": "Substrate trên GitHub",
       "video": "Video 0.7.1 + E4.6",
-      "channel": "Kênh YouTube @Elecosys",
+      "channel": "YouTube @Elecosys",
       "kofi": "Ko-fi",
       "bmc": "Buy Me a Coffee"
     },
-    "referralBefore": "Liên kết giới thiệu cá nhân cho công cụ mình dùng kèm Hivemind:",
+    "referralBefore": "Liên kết giới thiệu cá nhân cho công cụ bên ngoài dùng kèm Hivemind:",
     "referralFreebuff": "Freebuff",
     "referralMiddle": "và",
     "referralZai": "Z.ai GLM Coding Plan",
-    "referralAfter": "(liên kết giới thiệu công khai — tách biệt khỏi 5 ACP Harness của Steward; mình nhận credit nếu bạn đăng ký).",
-    "roadmapNote": "Lộ trình sau ra mắt: Tài liệu chính thức · Storybook · Discord · Blog.",
-    "backToTop": "Lên đầu trang",
-    "copyright": "© 2026 shynlee04 · Giấy phép MIT"
+    "referralAfter": "(liên kết giới thiệu công khai, tách biệt khỏi 5 ACP harness của Steward; mình nhận credit nếu bạn đăng ký).",
+    "roadmapNote": "Lộ trình sau ra mắt: Tài liệu chính thức, Component Storybook, Cộng đồng Discord, Blog kỹ thuật.",
+    "backToTop": "Lên đầu",
+    "copyright": "© 2026 shynlee04 — Giấy phép MIT"
   }
 }

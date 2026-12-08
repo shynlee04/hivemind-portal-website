@@ -1,4 +1,4 @@
-import { ArrowUp, ExternalLink } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { LINKS, PRODUCTS } from "@/modules/ecosystem";
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
@@ -60,7 +60,7 @@ export function SiteFooter({
     <footer className={styles.footer} data-testid="site-footer">
       <div className="container">
         <div className={styles.topBand}>
-          <div>
+          <div className={styles.brandCol}>
             <p className={styles.brandName}>Hivemind</p>
             <p className={styles.tagline}>{footer.tagline}</p>
           </div>
@@ -71,7 +71,7 @@ export function SiteFooter({
           {columns.map((column) => (
             <div key={column.label} className={styles.column}>
               <h3 className={styles.columnLabel}>{column.label}</h3>
-              <ul>
+              <ul className={styles.linkList}>
                 {column.links.map((link) => (
                   <li key={link.href}>
                     {link.external ? (
@@ -82,7 +82,7 @@ export function SiteFooter({
                         className={styles.link}
                       >
                         <span>{link.text}</span>
-                        <ExternalLink size={12} aria-hidden="true" />
+                        <ArrowUpRight size={13} aria-hidden="true" className={styles.extIcon} />
                       </a>
                     ) : (
                       <Link href={link.href} className={styles.link}>

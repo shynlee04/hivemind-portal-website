@@ -12,28 +12,31 @@ function HivemindMark() {
     <svg
       className={styles.mark}
       viewBox="0 0 28 28"
-      width="22"
-      height="22"
+      width="24"
+      height="24"
       aria-hidden="true"
       focusable="false"
     >
-      <rect
-        x="2"
-        y="2"
-        width="24"
-        height="24"
-        rx="6"
-        fill="#131924"
-        stroke="rgba(255,255,255,0.18)"
-        strokeWidth="1.2"
-      />
+      {/* Architectural three-tier bus mark: obsidian crown + cobalt bus + open substrate base */}
+      <rect x="3" y="4" width="22" height="6" rx="1.5" fill="#0A0D14" />
       <path
-        d="M14 6.5 L20.5 10.25 L20.5 17.75 L14 21.5 L7.5 17.75 L7.5 10.25 Z"
+        d="M8 10 V14 H20 V10 M14 10 V22"
         fill="none"
-        stroke="#38BDF8"
-        strokeWidth="1.5"
+        stroke="#2341E6"
+        strokeWidth="2.1"
+        strokeLinecap="square"
       />
-      <circle cx="14" cy="14" r="3" fill="#FF6B2B" />
+      <rect
+        x="4"
+        y="19"
+        width="20"
+        height="5"
+        rx="1.5"
+        fill="none"
+        stroke="#0A0D14"
+        strokeWidth="1.8"
+      />
+      <rect x="11" y="20.5" width="6" height="2" fill="#2341E6" />
     </svg>
   );
 }
@@ -69,7 +72,7 @@ export function SiteHeader({
       <div className={`container ${styles.bar}`}>
         <Link href={homeHref} className={styles.brand} data-testid="nav-brand">
           <HivemindMark />
-          <span>{nav.brand}</span>
+          <span className={styles.brandText}>{nav.brand}</span>
           <span className={styles.versionTag}>0.7.1</span>
         </Link>
 
@@ -101,7 +104,7 @@ export function SiteHeader({
 
           <Link
             href={`${homeHref}#install`}
-            className={`btn btn-primary ${styles.installBtn}`}
+            className={`btn btn-ink ${styles.installBtn}`}
             data-testid="header-install-cta"
           >
             {nav.install}

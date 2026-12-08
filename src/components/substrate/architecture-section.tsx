@@ -1,4 +1,3 @@
-import { CheckCircle2, Database, Layers } from "lucide-react";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./substrate.module.css";
 
@@ -8,35 +7,26 @@ export function ArchitectureSection({
   readonly architecture: PortalDictionary["substrate"]["architecture"];
 }) {
   return (
-    <section className="section section-elevated" data-testid="substrate-architecture">
+    <section className="band band-sheet" data-testid="substrate-architecture">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot eyebrow-dot--substrate" aria-hidden="true" />
-          {architecture.eyebrow}
-        </p>
+        <p className="section-kicker">{architecture.eyebrow}</p>
         <h2 className="section-heading">{architecture.heading}</h2>
         <p className="section-body">{architecture.body}</p>
 
         <div className={styles.archGrid}>
-          <div className={styles.storageCard}>
-            <div className={styles.cardHead}>
-              <Database size={16} aria-hidden="true" className={styles.iconSubstrate} />
-              <h3>{architecture.storageTitle}</h3>
-            </div>
+          <div className={styles.storageBlock}>
+            <h3 className={styles.subHeading}>{architecture.storageTitle}</h3>
             <pre className={styles.storagePre}>
               <code>{architecture.storageLines.join("\n")}</code>
             </pre>
           </div>
 
-          <div className={styles.hallsCard}>
-            <div className={styles.cardHead}>
-              <Layers size={16} aria-hidden="true" className={styles.iconSubstrate} />
-              <h3>{architecture.hallsTitle}</h3>
-            </div>
+          <div className={styles.hallsBlock}>
+            <h3 className={styles.subHeading}>{architecture.hallsTitle}</h3>
             <ol className={styles.hallsGrid}>
               {architecture.halls.map((hall, index) => (
-                <li key={hall} className={styles.hallChip}>
-                  <span className={styles.hallNum}>{String(index + 1).padStart(2, "0")}</span>
+                <li key={hall} className={styles.hallRow}>
+                  <span className={styles.hallIndex}>{index + 1}</span>
                   <code>{hall}</code>
                 </li>
               ))}
@@ -44,22 +34,15 @@ export function ArchitectureSection({
           </div>
         </div>
 
-        <div className={styles.guaranteesGrid}>
+        <div className={styles.guaranteesStrip}>
           {architecture.guarantees.map((item) => (
             <article
               key={item.title}
-              className={styles.guaranteeCard}
+              className={styles.guaranteeCol}
               data-highlighted={item.on ? "true" : "false"}
             >
-              <div className={styles.guaranteeHead}>
-                <CheckCircle2
-                  size={16}
-                  aria-hidden="true"
-                  className={item.on ? styles.iconVerified : styles.iconSubstrate}
-                />
-                <h3>{item.title}</h3>
-              </div>
-              <p>{item.detail}</p>
+              <h3 className={styles.guaranteeTitle}>{item.title}</h3>
+              <p className={styles.guaranteeDetail}>{item.detail}</p>
             </article>
           ))}
         </div>

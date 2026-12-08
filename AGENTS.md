@@ -35,3 +35,21 @@ Routes under `src/app/[locale]/` are thin Server Component composition shells. I
 - **Deployment gate:** Never run `git push` or `vercel --prod` without explicit owner approval.
 - **Hygiene & quality:** Update `STRUCTURE.md` on file/dir add, move, or removal. Keep every file `< 1,000` LOC. Zero unnecessary comments. Test behavior at public module seams (`test/*.test.ts`) and keep `test/banned-claims.test.ts` green.
 - **Discovery & Hivemind workflow:** Bridge rules/skills via `.agents/{rules,skills}.json`; repo conventions live in `docs/agents/*.md` and `src/modules/{AGENTS,GLOSSARY}.md`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

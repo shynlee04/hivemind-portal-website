@@ -1,7 +1,8 @@
-import { ExternalLink, Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { PRODUCTS } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
+import { getStewardShotById } from "@/modules/media-catalog";
 import styles from "./steward.module.css";
 
 export function StewardHero({
@@ -10,26 +11,28 @@ export function StewardHero({
   readonly dict: PortalDictionary;
 }) {
   const hero = dict.steward.hero;
+  const tuiPicker = getStewardShotById("tui-picker");
 
   return (
-    <section className={styles.hero} data-testid="steward-hero">
-      <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          {hero.eyebrow}
-        </p>
+    <section className={`${styles.hero} studio-enter`} data-testid="steward-hero">
+      <div className={`container ${styles.heroGrid}`}>
+        <div className={styles.heroCopy}>
+          <p className={styles.heroMeta}>{hero.eyebrow}</p>
 
-        <h1 className={styles.heroTitle} aria-label={hero.accessibleHeadline}>
-          <span>{hero.line1}</span>{" "}
-          <span className={styles.heroTitleAccent}>{hero.line2}</span>
-        </h1>
+          <h1 className={styles.heroTitle} aria-label={hero.accessibleHeadline}>
+            <span>{hero.line1}</span>
+            <span>{hero.line2}</span>
+          </h1>
 
-        <p className={styles.heroSupport}>{hero.support}</p>
+          <p className={styles.heroSupport}>{hero.support}</p>
 
-        <div className={styles.installRow}>
           <div className={styles.installBox}>
-            <Terminal size={15} aria-hidden="true" className={styles.installIcon} />
-            <code>{hero.installCommand}</code>
+            <div className={styles.installCode}>
+              <span className={styles.promptPrefix} aria-hidden="true">
+                $
+              </span>
+              <code>{hero.installCommand}</code>
+            </div>
             <CopyButton
               text={hero.installCommand}
               label={dict.common.copy}
@@ -42,27 +45,55 @@ export function StewardHero({
 
           <div className={styles.heroLinks}>
             <a
-              href={PRODUCTS.steward.npmUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              <span>{dict.common.npm}</span>
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
-            <a
               href={PRODUCTS.steward.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-ink"
             >
               <span>{dict.common.github}</span>
-              <ExternalLink size={14} aria-hidden="true" />
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            <a
+              href={PRODUCTS.steward.npmUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              <span>{dict.common.npm}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
+
+          <p className={styles.installNote}>{hero.installNote}</p>
         </div>
 
-        <p className={styles.installNote}>{hero.installNote}</p>
+        <div className={styles.heroMedia}>
+          <div className={styles.windowFrame}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={tuiPicker.path}
+              alt="OpenCode V2 TUI model picker showing all five native ACP harnesses registered by Steward 0.7.1"
+              width={tuiPicker.width}
+              height={tuiPicker.height}
+              className={styles.windowImg}
+            />
+          </div>
+
+          <dl className={styles.heroMetrics}>
+            <div className={styles.heroMetric}>
+              <dt>Active Harnesses</dt>
+              <dd>5</dd>
+            </div>
+            <div className={styles.heroMetric}>
+              <dt>Runtime Deps</dt>
+              <dd>{PRODUCTS.steward.runtimeDeps}</dd>
+            </div>
+            <div className={styles.heroMetric}>
+              <dt>Protected Anchors</dt>
+              <dd>{PRODUCTS.steward.protectedAnchors}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
   );

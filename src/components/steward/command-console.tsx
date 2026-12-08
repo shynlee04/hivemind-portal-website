@@ -1,6 +1,5 @@
 "use client";
 
-import { Play } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
   commandExamples,
@@ -35,12 +34,9 @@ export function CommandConsole({
   };
 
   return (
-    <section className="section section-elevated" data-testid="command-console">
+    <section className="band band-instrument" data-testid="command-console">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          {section.eyebrow}
-        </p>
+        <p className="section-kicker">{section.eyebrow}</p>
         <h2 className="section-heading">{section.heading}</h2>
         <p className="section-body">{section.body}</p>
 
@@ -71,18 +67,17 @@ export function CommandConsole({
                 />
                 <button
                   type="submit"
-                  className="btn btn-primary"
+                  className="btn btn-paper"
                   data-testid="command-console-run"
                 >
-                  <Play size={14} aria-hidden="true" />
-                  <span>{section.runButton}</span>
+                  {section.runButton}
                 </button>
               </div>
             </form>
 
             <div className={styles.examplesBox}>
               <span className={styles.examplesLabel}>{section.examplesLabel}</span>
-              <div className={styles.exampleChips}>
+              <div className={styles.exampleRow}>
                 {examples.map((example) => (
                   <button
                     key={example}
@@ -114,7 +109,7 @@ export function CommandConsole({
                   className={styles.catalogRow}
                   onClick={() => runCommandText(cmd.key)}
                 >
-                  <span className="mono-chip">{cmd.groupLabel}</span>
+                  <span className={styles.catalogGroup}>{cmd.groupLabel}</span>
                   <code className={styles.catalogKey}>{cmd.key}</code>
                   <span className={styles.catalogWhat}>{cmd.what}</span>
                 </button>
@@ -129,7 +124,7 @@ export function CommandConsole({
           >
             <div className={styles.outputHeader}>
               <code className={styles.outputTitle}>{answer.title}</code>
-              <span className="mono-chip mono-chip--substrate">{answer.kind}</span>
+              <span className={styles.outputKind}>{answer.kind}</span>
             </div>
 
             <div className={styles.tuiBlock}>

@@ -1,80 +1,83 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  background: rgba(4, 6, 10, 0.88);
-  backdrop-filter: blur(8px);
+  z-index: 140;
   display: grid;
   place-items: center;
-  padding: clamp(0.75rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgba(10, 13, 20, 0.86);
+  backdrop-filter: blur(12px);
 }
 
 .dialog {
-  width: 100%;
-  max-width: 1120px;
+  width: min(1240px, 100%);
   max-height: 92svh;
   display: grid;
-  grid-template-rows: auto 1fr;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-window);
   overflow: hidden;
 }
 
-.header {
+.head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border-hairline);
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .title {
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.caption {
-  margin-top: 0.25rem;
-  font-size: var(--text-sm);
-  color: var(--ink-muted);
-  max-width: 72ch;
+  font-family: var(--font-display-stack);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .closeBtn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 36px;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  font-size: var(--text-xs);
-  font-weight: 600;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--canvas);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-xs);
+  color: var(--ink);
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .closeBtn:hover {
-  background: var(--bg-surface-hover);
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
 }
 
-.imageWrap {
-  overflow: auto;
-  padding: 1rem;
+.body {
   display: grid;
   place-items: center;
-  background: #05070a;
+  padding: 1.25rem;
+  background: var(--canvas);
+  overflow: auto;
 }
 
-.image {
-  width: 100%;
+.img {
+  max-width: 100%;
+  max-height: 74svh;
+  width: auto;
   height: auto;
-  max-height: calc(92svh - 120px);
-  object-fit: contain;
   border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sheet);
+}
+
+.caption {
+  padding: 0.9rem 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--rule);
+  background: var(--sheet);
 }

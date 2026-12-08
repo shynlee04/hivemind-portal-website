@@ -1,22 +1,33 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  IBM_Plex_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { getPortalDictionary } from "@/modules/locale-dictionary";
 
-export const beVietnamPro = Be_Vietnam_Pro({
+export const bricolageGrotesque = Bricolage_Grotesque({
+  weight: ["500", "600", "700", "800"],
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+export const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin", "vietnamese"],
-  variable: "--font-be-vietnam",
+  variable: "--font-sans",
   display: "swap",
 });
 
-export const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500"],
+export const ibmPlexMono = IBM_Plex_Mono({
+  weight: ["400", "500", "600"],
   subsets: ["latin", "vietnamese"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono",
   display: "swap",
 });
 
-export const FONT_CLASS_NAMES = `${beVietnamPro.variable} ${jetbrainsMono.variable}`;
+export const FONT_CLASS_NAMES = `${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`;
 
 const homeMeta = getPortalDictionary("en").meta.pages.home;
 

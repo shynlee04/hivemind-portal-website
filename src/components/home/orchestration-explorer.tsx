@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Layers, Play, Terminal } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { useState } from "react";
 import { getHarnessById, LINKS, type HarnessId } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
@@ -22,14 +22,11 @@ export function OrchestrationExplorer({
   const activeHarnessSpec = getHarnessById(activeHarnessCopy.id);
 
   return (
-    <section className="section" data-testid="orchestration-explorer">
+    <section className="band band-sheet" data-testid="orchestration-explorer">
       <div className="container">
-        <div className={styles.sectionHeaderRow}>
+        <div className={styles.bandHeadRow}>
           <div>
-            <p className="eyebrow">
-              <span className="eyebrow-dot" aria-hidden="true" />
-              {orchestration.eyebrow}
-            </p>
+            <p className="section-kicker">{orchestration.eyebrow}</p>
             <h2 className="section-heading">{orchestration.heading}</h2>
             <p className="section-body">{orchestration.body}</p>
           </div>
@@ -48,8 +45,7 @@ export function OrchestrationExplorer({
               data-testid="orchestration-tab-harnesses"
               onClick={() => setMode("harnesses")}
             >
-              <Terminal size={15} aria-hidden="true" />
-              <span>{orchestration.harnessesTabLabel}</span>
+              {orchestration.harnessesTabLabel}
             </button>
             <button
               type="button"
@@ -60,15 +56,18 @@ export function OrchestrationExplorer({
               data-testid="orchestration-tab-team"
               onClick={() => setMode("team")}
             >
-              <Layers size={15} aria-hidden="true" />
-              <span>{orchestration.teamModeTabLabel}</span>
+              {orchestration.teamModeTabLabel}
             </button>
           </div>
         </div>
 
         {mode === "harnesses" ? (
-          <div className={styles.explorerPanel} data-testid="harnesses-panel">
-            <div className={styles.harnessList} role="tablist" aria-label={orchestration.harnessesTabLabel}>
+          <div className={styles.workbenchGrid} data-testid="harnesses-panel">
+            <div
+              className={styles.harnessRail}
+              role="tablist"
+              aria-label={orchestration.harnessesTabLabel}
+            >
               {orchestration.harnesses.map((item) => {
                 const spec = getHarnessById(item.id);
                 const selected = item.id === activeHarnessSpec.id;
@@ -79,47 +78,51 @@ export function OrchestrationExplorer({
                     role="tab"
                     aria-selected={selected}
                     data-active={selected ? "true" : "false"}
-                    className={styles.harnessTab}
+                    className={styles.harnessRailBtn}
                     data-testid={`harness-tab-${item.id}`}
                     onClick={() => setActiveHarnessId(item.id)}
                   >
-                    <span className={styles.harnessTabName}>{spec.name}</span>
-                    <code className={styles.harnessTabId}>{spec.providerId}</code>
+                    <span className={styles.harnessRailName}>{spec.name}</span>
+                    <code className={styles.harnessRailId}>{spec.providerId}</code>
                   </button>
                 );
               })}
             </div>
 
-            <div className={styles.harnessDetail} data-testid="harness-detail-card">
-              <div className={styles.harnessDetailTop}>
+            <div className={styles.harnessSpecPane} data-testid="harness-detail-card">
+              <div className={styles.harnessSpecTop}>
                 <div>
-                  <h3 className={styles.harnessDetailTitle}>{activeHarnessSpec.name}</h3>
-                  <p className={styles.harnessDetailSummary}>{activeHarnessCopy.summary}</p>
+                  <h3 className={styles.harnessSpecTitle}>{activeHarnessSpec.name}</h3>
+                  <p className={styles.harnessSpecSummary}>{activeHarnessCopy.summary}</p>
                 </div>
-                <span className="mono-chip mono-chip--steward">
-                  {activeHarnessSpec.baseline}
-                </span>
+                <code className={styles.baselineTag}>{activeHarnessSpec.baseline}</code>
               </div>
 
-              <div className={styles.harnessMetaGrid}>
-                <div className={styles.metaCell}>
-                  <span className={styles.metaLabel}>providerId</span>
-                  <code>{activeHarnessSpec.providerId}</code>
+              <dl className={styles.specKeyRow}>
+                <div className={styles.specKeyCell}>
+                  <dt>Provider ID</dt>
+                  <dd>
+                    <code>{activeHarnessSpec.providerId}</code>
+                  </dd>
                 </div>
-                <div className={styles.metaCell}>
-                  <span className={styles.metaLabel}>subagent</span>
-                  <code>{activeHarnessSpec.delegateAgent}</code>
+                <div className={styles.specKeyCell}>
+                  <dt>Subagent</dt>
+                  <dd>
+                    <code>{activeHarnessSpec.delegateAgent}</code>
+                  </dd>
                 </div>
-                <div className={styles.metaCell}>
-                  <span className={styles.metaLabel}>sampleRef</span>
-                  <code>{activeHarnessSpec.sampleRef}</code>
+                <div className={styles.specKeyCell}>
+                  <dt>Sample Ref</dt>
+                  <dd>
+                    <code>{activeHarnessSpec.sampleRef}</code>
+                  </dd>
                 </div>
-              </div>
+              </dl>
 
-              <ul className={styles.highlightList}>
+              <ul className={styles.specPoints}>
                 {activeHarnessCopy.highlights.map((highlight) => (
-                  <li key={highlight} className={styles.highlightItem}>
-                    <span className={styles.highlightBullet} aria-hidden="true" />
+                  <li key={highlight} className={styles.specPoint}>
+                    <span className={styles.specDash} aria-hidden="true" />
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -127,34 +130,32 @@ export function OrchestrationExplorer({
             </div>
           </div>
         ) : (
-          <div className={styles.teamPanel} data-testid="team-mode-panel">
-            <div className={styles.teamHeader}>
+          <div className={styles.teamStage} data-testid="team-mode-panel">
+            <div className={styles.teamStageTop}>
               <div>
-                <span className="mono-chip mono-chip--verified">
-                  {orchestration.teamMode.badge}
-                </span>
-                <h3 className={styles.teamTitle}>{orchestration.teamMode.title}</h3>
-                <p className={styles.teamSummary}>{orchestration.teamMode.summary}</p>
+                <p className={styles.teamDate}>{orchestration.teamMode.badge}</p>
+                <h3 className={styles.teamHeading}>{orchestration.teamMode.title}</h3>
+                <p className={styles.teamLead}>{orchestration.teamMode.summary}</p>
               </div>
               <a
                 href={LINKS.video}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary"
+                className="btn btn-ink"
               >
-                <Play size={15} aria-hidden="true" />
+                <Play size={14} aria-hidden="true" />
                 <span>{orchestration.teamMode.videoLabel}</span>
-                <ExternalLink size={13} aria-hidden="true" />
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
 
-            <ol className={styles.teamFlow}>
+            <ol className={styles.teamSequence}>
               {orchestration.teamMode.flow.map((step) => (
-                <li key={step.step} className={styles.teamStep}>
-                  <span className={styles.teamStepTag}>{step.step}</span>
-                  <h4 className={styles.teamStepActor}>{step.actor}</h4>
-                  <code className={styles.teamStepModel}>{step.model}</code>
-                  <p className={styles.teamStepOutput}>{step.output}</p>
+                <li key={step.step} className={styles.teamSeqItem}>
+                  <span className={styles.teamSeqStep}>{step.step}</span>
+                  <h4 className={styles.teamSeqActor}>{step.actor}</h4>
+                  <code className={styles.teamSeqModel}>{step.model}</code>
+                  <p className={styles.teamSeqOut}>{step.output}</p>
                 </li>
               ))}
             </ol>

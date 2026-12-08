@@ -21,12 +21,9 @@ export function McpExplorer({
     samples.find((item) => item.tool === selectedTool) ?? samples[0]!;
 
   return (
-    <section className="section" data-testid="substrate-mcp-explorer">
+    <section className="band band-canvas" data-testid="substrate-mcp-explorer">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot eyebrow-dot--substrate" aria-hidden="true" />
-          {mcp.eyebrow}
-        </p>
+        <p className="section-kicker">{mcp.eyebrow}</p>
         <h2 className="section-heading">{mcp.heading}</h2>
         <p className="section-body">{mcp.body}</p>
 
@@ -51,10 +48,10 @@ export function McpExplorer({
             })}
           </div>
 
-          <div className={styles.mcpDetail} data-testid="mcp-tool-detail">
-            <div className={styles.mcpDetailTop}>
-              <span className="mono-chip mono-chip--substrate">{mcp.toolLabel}</span>
-              <code>{activeSample.tool}</code>
+          <div className={styles.mcpConsole} data-testid="mcp-tool-detail">
+            <div className={styles.mcpConsoleTop}>
+              <span className={styles.mcpTag}>{mcp.toolLabel}</span>
+              <code className={styles.mcpToolName}>{activeSample.tool}</code>
             </div>
             <p className={styles.mcpPurpose}>{activeSample.purpose}</p>
 

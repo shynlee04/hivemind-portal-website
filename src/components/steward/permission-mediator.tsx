@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, ShieldAlert } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useState } from "react";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./steward.module.css";
@@ -18,51 +18,55 @@ export function PermissionMediator({
   const activeRule = security.rules[selectedRuleIndex] ?? security.rules[0]!;
 
   return (
-    <section className="section" data-testid="foreign-permission-mediator">
+    <section className="band band-canvas" data-testid="foreign-permission-mediator">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot eyebrow-dot--verified" aria-hidden="true" />
-          {security.eyebrow}
-        </p>
+        <p className="section-kicker">{security.eyebrow}</p>
         <h2 className="section-heading">{security.heading}</h2>
         <p className="section-body">{security.body}</p>
 
         <div className={styles.mediatorGrid}>
-          <div className={styles.anchorPanel}>
+          <div className={styles.anchorSheet}>
             <div className={styles.anchorHead}>
-              <ShieldAlert size={18} aria-hidden="true" className={styles.anchorIcon} />
+              <Lock size={16} aria-hidden="true" className={styles.lockIcon} />
               <span className={styles.anchorCount}>{security.anchorsCountLabel}</span>
             </div>
 
-            <div className={styles.anchorChips} role="group" aria-label={security.anchorsCountLabel}>
+            <div
+              className={styles.anchorList}
+              role="group"
+              aria-label={security.anchorsCountLabel}
+            >
               {security.anchorsSample.map((anchor) => {
                 const active = anchor === selectedAnchor;
                 return (
                   <button
                     key={anchor}
                     type="button"
-                    className={styles.anchorChip}
+                    className={styles.anchorBtn}
                     data-active={active ? "true" : "false"}
                     aria-pressed={active}
                     data-testid={`anchor-chip-${anchor}`}
                     onClick={() => setSelectedAnchor(anchor)}
                   >
-                    <Lock size={12} aria-hidden="true" />
                     <code>{anchor}</code>
                   </button>
                 );
               })}
             </div>
 
-            <div className={styles.anchorProbe} data-testid="anchor-probe-readout">
-              <code>session/request_permission({selectedAnchor})</code>
-              <span className="mono-chip mono-chip--verified">
-                Host PermissionTable · Deny overrides *:*
-              </span>
+            <div className={styles.anchorReadout} data-testid="anchor-probe-readout">
+              <div className={styles.probeLine}>
+                <span className={styles.probeDir}>IN</span>
+                <code>session/request_permission({selectedAnchor})</code>
+              </div>
+              <div className={styles.probeDecision}>
+                <span className={styles.probeAllow}>HOST RULE</span>
+                <span>OpenCode PermissionTable — Deny beats *:* allow</span>
+              </div>
             </div>
           </div>
 
-          <div className={styles.rulesPanel}>
+          <div className={styles.rulesSheet}>
             <div className={styles.ruleTabs} role="tablist" aria-label={security.heading}>
               {security.rules.map((rule, index) => {
                 const active = index === selectedRuleIndex;
@@ -77,8 +81,8 @@ export function PermissionMediator({
                     data-testid={`security-rule-tab-${index}`}
                     onClick={() => setSelectedRuleIndex(index)}
                   >
-                    <span>{rule.title}</span>
-                    <span className="mono-chip mono-chip--verified">{rule.status}</span>
+                    <span className={styles.ruleTabTitle}>{rule.title}</span>
+                    <code className={styles.ruleTabStatus}>{rule.status}</code>
                   </button>
                 );
               })}
@@ -87,7 +91,7 @@ export function PermissionMediator({
             <div className={styles.ruleDetail} data-testid="security-rule-detail">
               <div className={styles.ruleDetailHead}>
                 <h3>{activeRule.title}</h3>
-                <span className="mono-chip mono-chip--verified">{activeRule.status}</span>
+                <code className={styles.ruleDetailTag}>{activeRule.status}</code>
               </div>
               <p>{activeRule.detail}</p>
             </div>

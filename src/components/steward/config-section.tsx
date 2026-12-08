@@ -10,17 +10,14 @@ export function StewardConfig({
   readonly common: PortalDictionary["common"];
 }) {
   return (
-    <section className="section" data-testid="steward-config">
+    <section className="band band-sheet" data-testid="steward-config">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          {config.eyebrow}
-        </p>
+        <p className="section-kicker">{config.eyebrow}</p>
         <h2 className="section-heading">{config.heading}</h2>
         <p className="section-body">{config.body}</p>
 
         <div className={styles.configGrid}>
-          <div className={styles.configCard}>
+          <div className={styles.configBlock}>
             <div className={styles.configHead}>
               <h3 className={styles.configTitle}>{config.snippetTitle}</h3>
               <CopyButton
@@ -28,7 +25,7 @@ export function StewardConfig({
                 label={common.copy}
                 copiedLabel={common.copied}
                 ariaLabel={common.copyAria}
-                className={styles.copyBtn}
+                className={styles.codeCopyBtn}
               />
             </div>
             <pre className={styles.codePre}>
@@ -37,7 +34,7 @@ export function StewardConfig({
           </div>
 
           <div className={styles.configStack}>
-            <div className={styles.configCard}>
+            <div className={styles.configBlock}>
               <div className={styles.configHead}>
                 <h3 className={styles.configTitle}>{config.disableTitle}</h3>
                 <CopyButton
@@ -45,7 +42,7 @@ export function StewardConfig({
                   label={common.copy}
                   copiedLabel={common.copied}
                   ariaLabel={common.copyAria}
-                  className={styles.copyBtn}
+                  className={styles.codeCopyBtn}
                 />
               </div>
               <p className={styles.configDesc}>{config.disableBody}</p>
@@ -54,7 +51,7 @@ export function StewardConfig({
               </pre>
             </div>
 
-            <div className={styles.configCard}>
+            <div className={styles.configBlock}>
               <div className={styles.configHead}>
                 <h3 className={styles.configTitle}>{config.envBypassLabel}</h3>
                 <CopyButton
@@ -62,7 +59,7 @@ export function StewardConfig({
                   label={common.copy}
                   copiedLabel={common.copied}
                   ariaLabel={common.copyAria}
-                  className={styles.copyBtn}
+                  className={styles.codeCopyBtn}
                 />
               </div>
               <pre className={styles.codePre}>

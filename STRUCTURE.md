@@ -2,7 +2,7 @@
 
 ## Runtime & Module Architecture
 
-`src/app/` holds Next.js `16.5.1` App Router multi-root shells (`(root)/` for `/` -> `/en` redirect and root 404, and `[locale]/` for statically generated `/[locale]`, `/[locale]/steward`, `/[locale]/substrate`, and localized 404). `src/modules/` owns all domain logic, Zod-validated copy, product metadata, simulators, and media manifests behind 5 deep module seams. `src/components/` owns pure UI presentation and client-side interactive views. `public/media/` holds verified static assets (`6` infographics, `7` Retina Desktop screenshots, `1` OG portal card).
+`src/app/` holds Next.js `16.5.1` App Router multi-root shells (`(root)/` for `/` -> `/en` redirect and root 404, and `[locale]/` for statically generated `/[locale]`, `/[locale]/steward`, `/[locale]/substrate`, and localized 404). `src/modules/` owns all domain logic, Zod-validated copy, product metadata, simulators, and media manifests behind 5 deep module seams. `src/components/` owns pure UI presentation and client-side interactive views. `public/media/` holds verified static assets (`6` infographics, `7` Retina Desktop screenshots, `2` live OpenCode TUI captures, `1` OG portal card).
 
 ```text
 src/
@@ -18,8 +18,8 @@ src/
 │   │   ├── page.tsx                     (29 LOC)  — /[locale] home shell
 │   │   ├── steward/page.tsx             (29 LOC)  — /[locale]/steward shell
 │   │   └── substrate/page.tsx           (29 LOC)  — /[locale]/substrate shell
-│   ├── fonts.ts                         (46 LOC)  — Be Vietnam Pro & JetBrains Mono + shared rootMetadata
-│   └── globals.css                      (311 LOC) — Precision Dark Control Plane tokens & base styles
+│   ├── fonts.ts                                 — Bricolage Grotesque, Plus Jakarta Sans & IBM Plex Mono + rootMetadata
+│   └── globals.css                              — Architectural Daylight & Obsidian Instrument tokens & band primitives
 ├── components/
 │   ├── copy-button.tsx                  (56 LOC)  — clipboard copy interaction
 │   ├── locale-html-sync.tsx             (12 LOC)  — client document.documentElement.lang sync on navigation
@@ -59,8 +59,8 @@ src/
 │   │   ├── substrate.module.css         (690 LOC)
 │   │   └── trace-explorer.tsx           (246 LOC) — 1:Trajectory, 2:Map & @ Mention ComposerNote simulator
 │   └── visuals/
-│       ├── hero-topology.tsx            (574 LOC) — Three.js 0.187.0 constellation (WebGL pre-probe) + 2D SVG fallback
-│       └── hero-topology.module.css     (147 LOC)
+│       ├── hero-topology.tsx                    — Three.js 0.187.0 3-tier isometric ACP stack (WebGL pre-probe) + 2D CAD SVG fallback
+│       └── hero-topology.module.css
 └── modules/
     ├── AGENTS.md                        — module tier boundaries & invariants
     ├── GLOSSARY.md                      — module-level domain terms
@@ -99,14 +99,15 @@ playwright/
 └── portal.spec.ts                       (493 LOC) — desktop/mobile E2E & reduced-motion browser verification
 
 public/media/
-├── brand/og-portal.png                  — 1200x630 OpenGraph / Twitter launch card
-├── infographics/01..06-*.png            — 6 x 1376x768 Steward 0.7.1 architecture infographics
+├── brand/og-portal.png                  — 1200x630 Daylight & Obsidian OpenGraph launch card
+├── infographics/01..06-*.png            — 6 x 1376x768 Steward 0.7.1 architecture blueprints
+├── steward/tui-*.png                    — 2 x 2560x1440 live OpenCode V2 TUI captures
 └── substrate/01..07-*.png               — 7 x 3248x1992 Substrate Epic E4.6 Rev 2.1 Desktop screenshots
 ```
 
 ## Planning, Workflow & Agent Guidance
 
-- `.planning/`: `PROJECT.md`, `ROADMAP.md`, `SPEC.md`, `STATE.md`, and `architecture/ADR-001-precision-dark-control-plane-and-v071-alignment.md`.
+- `.planning/`: `PROJECT.md`, `ROADMAP.md`, `SPEC.md`, `STATE.md`, `architecture/ADR-001-precision-dark-control-plane-and-v071-alignment.md`, and `architecture/ADR-002-architectural-daylight-and-obsidian-instrument.md`.
 - `.agents/`: `rules.json` and `skills.json` bridging workspace HQ rules and skills across `.git`.
 - `docs/agents/`: `artifacts.md`, `domain.md`, `harness-and-agents.md`, `issue-tracker.md`, `triage-labels.md`.
 - Root docs: `AGENTS.md`, `CODING_STANDARDS.md`, `GLOSSARY.md`, `README.md`, `STRUCTURE.md`, `.taste-skill/direction.json`.

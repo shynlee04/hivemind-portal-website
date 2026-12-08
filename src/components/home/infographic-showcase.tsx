@@ -23,71 +23,69 @@ export function InfographicShowcase({
   const meta = common.infographics[selectedId];
 
   return (
-    <section className="section section-elevated" data-testid="infographic-showcase">
+    <section className="band band-sheet" data-testid="infographic-showcase">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          {infographics.eyebrow}
-        </p>
-        <h2 className="section-heading">{infographics.heading}</h2>
-        <p className="section-body">{infographics.body}</p>
-
-        <div className={styles.infographicLayout}>
-          <div
-            className={styles.infographicTabs}
-            role="tablist"
-            aria-label={infographics.heading}
-          >
-            {infographics.items.map((id) => {
-              const itemMeta = common.infographics[id];
-              const active = id === selectedId;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  data-active={active ? "true" : "false"}
-                  className={styles.infographicTab}
-                  data-testid={`infographic-tab-${id}`}
-                  onClick={() => setSelectedId(id)}
-                >
-                  <span className={styles.infographicTabTitle}>{itemMeta.title}</span>
-                  <span className={styles.infographicTabCap}>{itemMeta.caption}</span>
-                </button>
-              );
-            })}
+        <div className={styles.bandHeadRow}>
+          <div>
+            <p className="section-kicker">{infographics.eyebrow}</p>
+            <h2 className="section-heading">{infographics.heading}</h2>
+            <p className="section-body">{infographics.body}</p>
           </div>
-
-          <figure className={styles.infographicStage} data-testid="infographic-stage">
-            <div className={styles.infographicFrame}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={asset.path}
-                alt={meta.alt}
-                width={asset.width}
-                height={asset.height}
-                className={styles.infographicImg}
-                data-testid="infographic-active-image"
-              />
-            </div>
-            <figcaption className={styles.infographicCaptionBar}>
-              <div>
-                <h3 className={styles.infographicActiveTitle}>{meta.title}</h3>
-                <p className={styles.infographicActiveCap}>{meta.caption}</p>
-              </div>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                data-testid="infographic-expand-btn"
-                onClick={() => setLightboxOpen(true)}
-              >
-                <Maximize2 size={15} aria-hidden="true" />
-                <span>{infographics.openFullRes}</span>
-              </button>
-            </figcaption>
-          </figure>
+          <button
+            type="button"
+            className="btn btn-outline"
+            data-testid="infographic-expand-btn"
+            onClick={() => setLightboxOpen(true)}
+          >
+            <Maximize2 size={15} aria-hidden="true" />
+            <span>{infographics.openFullRes}</span>
+          </button>
         </div>
+
+        {/* Clean horizontal architectural plate index */}
+        <div
+          className={styles.plateTabs}
+          role="tablist"
+          aria-label={infographics.heading}
+        >
+          {infographics.items.map((id) => {
+            const itemMeta = common.infographics[id];
+            const active = id === selectedId;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                data-active={active ? "true" : "false"}
+                className={styles.plateTab}
+                data-testid={`infographic-tab-${id}`}
+                onClick={() => setSelectedId(id)}
+              >
+                {itemMeta.title}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Light-ground technical blueprints sitting naturally on crisp studio paper */}
+        <figure className={styles.plateStage} data-testid="infographic-stage">
+          <div className={styles.plateFrame}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset.path}
+              alt={meta.alt}
+              width={asset.width}
+              height={asset.height}
+              className={styles.plateImg}
+              data-testid="infographic-active-image"
+            />
+          </div>
+          <figcaption className={styles.plateCaptionRow}>
+            <h3 className={styles.plateActiveTitle}>{meta.title}</h3>
+            <p className={styles.plateActiveCap}>{meta.caption}</p>
+          </figcaption>
+        </figure>
       </div>
 
       <MediaLightbox

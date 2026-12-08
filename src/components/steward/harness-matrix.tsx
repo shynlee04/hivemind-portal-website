@@ -8,12 +8,9 @@ export function HarnessMatrix({
   readonly matrix: PortalDictionary["steward"]["matrix"];
 }) {
   return (
-    <section className="section section-elevated" data-testid="steward-harness-matrix">
+    <section className="band band-sheet" data-testid="steward-harness-matrix">
       <div className="container">
-        <p className="eyebrow">
-          <span className="eyebrow-dot" aria-hidden="true" />
-          {matrix.eyebrow}
-        </p>
+        <p className="section-kicker">{matrix.eyebrow}</p>
         <h2 className="section-heading">{matrix.heading}</h2>
         <p className="section-body">{matrix.body}</p>
 
@@ -39,12 +36,12 @@ export function HarnessMatrix({
                     </div>
                   </td>
                   <td>
-                    <code>{harness.delegateAgent}</code>
+                    <code className={styles.monoStrong}>{harness.delegateAgent}</code>
                   </td>
                   <td>
                     <div className={styles.aliasStack}>
                       {harness.configAliases.map((alias) => (
-                        <code key={alias} className={styles.aliasChip}>
+                        <code key={alias} className={styles.aliasText}>
                           {alias}
                         </code>
                       ))}
@@ -52,13 +49,11 @@ export function HarnessMatrix({
                   </td>
                   <td>
                     <span className={styles.resolutionText}>
-                      {harness.resolutionOrder.join(" -> ")}
+                      {harness.resolutionOrder.join(" → ")}
                     </span>
                   </td>
                   <td>
-                    <span className="mono-chip mono-chip--steward">
-                      {harness.baseline}
-                    </span>
+                    <code className={styles.baselineCode}>{harness.baseline}</code>
                   </td>
                   <td className={styles.signInCell}>{harness.vendorSignIn}</td>
                 </tr>

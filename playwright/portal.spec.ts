@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
 const SCREENSHOT_DIR =
-  "/Users/MAC/.gemini/antigravity/brain/a9627b3f-ae2a-43d7-ba31-ac4ff52631b8/scratch/portal-screenshots";
+  "/Users/MAC/.gemini/antigravity/brain/c414a7f9-2f1f-47d5-99b6-89ad41d8f2eb/scratch/portal-redesign-shots";
 
 const RENDERED_ROUTES = [
   { name: "en-home", path: "/en" },
@@ -190,6 +190,13 @@ test.describe("Navigation, locale parity, and mobile drawer", () => {
     await page.goto("/en", { waitUntil: "networkidle" });
     const toggle = page.getByTestId("mobile-menu-toggle");
     await expect(toggle).toBeVisible();
+    const toggleBox = await toggle.boundingBox();
+    expect(toggleBox).not.toBeNull();
+    expect((toggleBox?.x ?? 0) + (toggleBox?.width ?? 0)).toBeLessThanOrEqual(390);
+    const installBox = await page.getByTestId("hero-quick-install").boundingBox();
+    expect(installBox).not.toBeNull();
+    expect((installBox?.x ?? 0) + (installBox?.width ?? 0)).toBeLessThanOrEqual(390);
+    await expect(page.getByTestId("header-install-cta")).toBeHidden();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(page.getByTestId("mobile-nav")).toHaveCount(0);
 
