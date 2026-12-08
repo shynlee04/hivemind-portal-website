@@ -1,11 +1,11 @@
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
-import { Revealer } from "@/components/revealer";
+import { ComplianceSection } from "./compliance-section";
 import { HomeHero } from "./hero";
-import { HomeIntro } from "./intro";
-import { HomeShowcase } from "./showcase";
-import { HomeSteps } from "./steps";
+import { InfographicShowcase } from "./infographic-showcase";
+import { InstallConfigurator } from "./install-configurator";
 import { HomeLedger } from "./ledger";
-import { HomeInstall } from "./install";
+import { OrchestrationExplorer } from "./orchestration-explorer";
+import { SubstratePreview } from "./substrate-preview";
 
 export function HomePage({
   dict,
@@ -15,17 +15,21 @@ export function HomePage({
   readonly locale: Locale;
 }) {
   return (
-    <Revealer>
+    <>
       <HomeHero dict={dict} locale={locale} />
-      <HomeIntro dict={dict} />
-      <HomeShowcase
-        showcase={dict.home.showcase}
-        images={dict.common.images}
+      <ComplianceSection compliance={dict.home.compliance} />
+      <OrchestrationExplorer orchestration={dict.home.orchestration} />
+      <InfographicShowcase
+        infographics={dict.home.infographics}
+        common={dict.common}
+      />
+      <SubstratePreview
+        substratePreview={dict.home.substratePreview}
+        common={dict.common}
         locale={locale}
       />
-      <HomeSteps dict={dict} />
+      <InstallConfigurator install={dict.home.install} common={dict.common} />
       <HomeLedger dict={dict} />
-      <HomeInstall dict={dict} />
-    </Revealer>
+    </>
   );
 }

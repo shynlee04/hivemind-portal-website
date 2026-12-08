@@ -1,45 +1,41 @@
-import { LINKS } from "@/modules/ecosystem";
-import type { PortalDictionary } from "@/modules/locale-dictionary";
-import { HexArt } from "@/components/hex-art";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { PRODUCTS } from "@/modules/ecosystem";
+import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./steward.module.css";
 
-export function StewardClosing({ dict }: { readonly dict: PortalDictionary }) {
-  const closing = dict.steward.closing;
+export function StewardClosing({
+  closing,
+  locale,
+}: {
+  readonly closing: PortalDictionary["steward"]["closing"];
+  readonly locale: Locale;
+}) {
   return (
-    <section className={styles.closing}>
-      <div className="shell">
-        <div className={styles.closingLeft}>
-          <HexArt
-            id="agent"
-            alt={dict.common.images.agent.alt}
-            className={styles.closingPhoto}
-          />
-          <h2 className={styles.closingHeadline} data-reveal>
-            <span>{closing.line1}</span>
-            <span>{closing.line2}</span>
+    <section className="section section-elevated" data-testid="steward-closing">
+      <div className={`container ${styles.closingBox}`}>
+        <div>
+          <h2 className={styles.closingTitle}>
+            <span>{closing.line1}</span>{" "}
+            <span className={styles.heroTitleAccent}>{closing.line2}</span>
           </h2>
-          <p className={styles.closingBody} data-reveal style={{ "--rd": 1 } as import("react").CSSProperties}>
-            {closing.body}
-          </p>
-          <div className={styles.closingActions} data-reveal style={{ "--rd": 2 } as import("react").CSSProperties}>
-            <a href={LINKS.kofi} className="btn-hex btn-hex--invert">
-              {closing.button}
-            </a>
-            <a href={LINKS.buyMeACoffee} className={styles.closingAlt}>
-              {closing.alt}
-            </a>
-          </div>
+          <p className={styles.closingBody}>{closing.body}</p>
         </div>
-        <div className={styles.closingRight} data-reveal style={{ "--rd": 3 } as import("react").CSSProperties}>
-          <div className={styles.roadmap} data-ui>
-            <p className={styles.roadmapTitle}>{closing.roadmapTitle}</p>
-            {closing.roadmap.map((row) => (
-              <div key={row.name} className={styles.roadmapRow}>
-                <span>{row.name}</span>
-                <span className={styles.roadmapState}>{row.state}</span>
-              </div>
-            ))}
-          </div>
+
+        <div className={styles.closingActions}>
+          <Link href={`/${locale}#install`} className="btn btn-primary">
+            <span>{closing.primary}</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <a
+            href={PRODUCTS.steward.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            <span>{closing.secondary}</span>
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

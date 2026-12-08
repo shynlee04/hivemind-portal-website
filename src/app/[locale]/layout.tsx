@@ -28,12 +28,15 @@ export default async function LocaleLayout({
 
   return (
     <div id="top" lang={locale}>
+      <a href="#main-content" className="skip-link">
+        {dict.nav.skip}
+      </a>
       <SiteHeader
         locale={locale}
         nav={dict.nav}
         switchLabel={dict.meta.switchLocaleLabel}
       />
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       <SiteFooter locale={locale} footer={dict.footer} />
     </div>
   );

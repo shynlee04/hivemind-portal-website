@@ -1,11 +1,10 @@
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
-import { Revealer } from "@/components/revealer";
-import { SwitchBands } from "@/components/switch-bands";
-import { StewardHero } from "./hero";
-import { TryCommand } from "./try-command";
-import { StewardSetup } from "./setup";
-import { StewardKeys } from "./keys";
 import { StewardClosing } from "./closing";
+import { CommandConsole } from "./command-console";
+import { StewardConfig } from "./config-section";
+import { HarnessMatrix } from "./harness-matrix";
+import { StewardHero } from "./hero";
+import { PermissionMediator } from "./permission-mediator";
 
 export function StewardPage({
   dict,
@@ -15,16 +14,13 @@ export function StewardPage({
   readonly locale: Locale;
 }) {
   return (
-    <Revealer>
+    <>
       <StewardHero dict={dict} />
-      <SwitchBands
-        label={dict.steward.switches.label}
-        items={dict.steward.switches.items}
-      />
-      <TryCommand dict={dict} locale={locale} />
-      <StewardSetup dict={dict} />
-      <StewardKeys dict={dict} locale={locale} />
-      <StewardClosing dict={dict} />
-    </Revealer>
+      <HarnessMatrix matrix={dict.steward.matrix} />
+      <PermissionMediator security={dict.steward.security} />
+      <CommandConsole dict={dict} locale={locale} />
+      <StewardConfig config={dict.steward.config} common={dict.common} />
+      <StewardClosing closing={dict.steward.closing} locale={locale} />
+    </>
   );
 }

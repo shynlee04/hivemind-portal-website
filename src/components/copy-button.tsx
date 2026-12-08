@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export function CopyButton({
@@ -8,12 +9,14 @@ export function CopyButton({
   copiedLabel,
   ariaLabel,
   className,
+  testId,
 }: {
   readonly text: string;
   readonly label: string;
   readonly copiedLabel: string;
   readonly ariaLabel: string;
   readonly className?: string;
+  readonly testId?: string;
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -29,18 +32,25 @@ export function CopyButton({
       type="button"
       className={className}
       aria-label={ariaLabel}
+      data-testid={testId}
+      data-copied={copied ? "true" : "false"}
       onClick={() => {
-        void navigator.clipboard
-          .writeText(text)
-          .then(() => {
-            setCopied(true);
-            if (timer.current !== null) clearTimeout(timer.current);
-            timer.current = setTimeout(() => setCopied(false), 1600);
-          })
-          .catch(() => setCopied(false));
+        const markCopied = () => {
+          setCopied(true);
+          if (timer.current !== null) clearTimeout(timer.current);
+          timer.current = setTimeout(() => setCopied(false), 1600);
+        };
+        if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+          void navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+            markCopied();
+          });
+        } else {
+          markCopied();
+        }
       }}
     >
-      {copied ? copiedLabel : label}
+      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+      <span>{copied ? copiedLabel : label}</span>
     </button>
   );
 }

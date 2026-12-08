@@ -1,98 +1,130 @@
+import { ArrowUp, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
 import { LINKS, PRODUCTS } from "@/modules/ecosystem";
-import { HexMark } from "./hex-mark";
+import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./site-footer.module.css";
-
-type FooterDict = PortalDictionary["footer"];
 
 export function SiteFooter({
   locale,
   footer,
 }: {
   readonly locale: Locale;
-  readonly footer: FooterDict;
+  readonly footer: PortalDictionary["footer"];
 }) {
   const columns: ReadonlyArray<{
     readonly label: string;
-    readonly links: ReadonlyArray<{ readonly href: string; readonly text: string }>;
+    readonly links: ReadonlyArray<{
+      readonly href: string;
+      readonly text: string;
+      readonly external?: boolean;
+    }>;
   }> = [
-      {
-        label: footer.columns.plugins,
-        links: [
-          { href: `/${locale}/steward`, text: footer.links.steward },
-          { href: `/${locale}/substrate`, text: footer.links.substrate },
-        ],
-      },
-      {
-        label: footer.columns.install,
-        links: [
-          { href: PRODUCTS.steward.npmUrl, text: footer.links.stewardNpm },
-          { href: PRODUCTS.substrate.npmUrl, text: footer.links.substrateNpm },
-        ],
-      },
-      {
-        label: footer.columns.source,
-        links: [
-          { href: PRODUCTS.steward.repoUrl, text: footer.links.stewardGithub },
-          { href: PRODUCTS.substrate.repoUrl, text: footer.links.substrateGithub },
-        ],
-      },
-      {
-        label: footer.columns.watch,
-        links: [
-          { href: LINKS.video, text: footer.links.video },
-          { href: LINKS.channel, text: footer.links.channel },
-        ],
-      },
-      {
-        label: footer.columns.support,
-        links: [
-          { href: LINKS.kofi, text: footer.links.kofi },
-          { href: LINKS.buyMeACoffee, text: footer.links.bmc },
-        ],
-      },
-    ];
+    {
+      label: footer.columns.plugins,
+      links: [
+        { href: `/${locale}/steward`, text: footer.links.steward },
+        { href: `/${locale}/substrate`, text: footer.links.substrate },
+      ],
+    },
+    {
+      label: footer.columns.install,
+      links: [
+        { href: PRODUCTS.steward.npmUrl, text: footer.links.stewardNpm, external: true },
+        { href: PRODUCTS.substrate.npmUrl, text: footer.links.substrateNpm, external: true },
+      ],
+    },
+    {
+      label: footer.columns.source,
+      links: [
+        { href: PRODUCTS.steward.repoUrl, text: footer.links.stewardGithub, external: true },
+        { href: PRODUCTS.substrate.repoUrl, text: footer.links.substrateGithub, external: true },
+      ],
+    },
+    {
+      label: footer.columns.watch,
+      links: [
+        { href: LINKS.video, text: footer.links.video, external: true },
+        { href: LINKS.channel, text: footer.links.channel, external: true },
+      ],
+    },
+    {
+      label: footer.columns.support,
+      links: [
+        { href: LINKS.kofi, text: footer.links.kofi, external: true },
+        { href: LINKS.buyMeACoffee, text: footer.links.bmc, external: true },
+      ],
+    },
+  ];
 
   return (
-    <footer className={styles.footer}>
-      <div className={styles.band}>
-        <HexMark />
-        <p className={styles.wordmark}>{footer.tagline}</p>
-      </div>
-      <div className={styles.columns}>
-        {columns.map((column) => (
-          <div key={column.label} className={styles.column}>
-            <h3 className={styles.columnLabel}>{column.label}</h3>
-            <ul>
-              {column.links.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className={styles.link}>
-                    {link.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
+    <footer className={styles.footer} data-testid="site-footer">
+      <div className="container">
+        <div className={styles.topBand}>
+          <div>
+            <p className={styles.brandName}>Hivemind</p>
+            <p className={styles.tagline}>{footer.tagline}</p>
           </div>
-        ))}
-      </div>
-      <p className={styles.referral}>
-        {footer.referralBefore}{" "}
-        <a href={LINKS.freebuffReferral} className={styles.link}>
-          {footer.referralFreebuff}
-        </a>{" "}
-        {footer.referralMiddle}{" "}
-        <a href={LINKS.zaiReferral} className={styles.link}>
-          {footer.referralZai}
-        </a>
-        {footer.referralAfter}
-      </p>
-      <div className={styles.lastRow}>
-        <p className={styles.copyright}>{footer.copyright}</p>
-        <Link href="#top" className={styles.topButton}>
-          <span className={styles.topGlyph} aria-hidden="true" />
-          {footer.backToTop}
-        </Link>
+          <p className={styles.roadmapNote}>{footer.roadmapNote}</p>
+        </div>
+
+        <div className={styles.columns}>
+          {columns.map((column) => (
+            <div key={column.label} className={styles.column}>
+              <h3 className={styles.columnLabel}>{column.label}</h3>
+              <ul>
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.link}
+                      >
+                        <span>{link.text}</span>
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <Link href={link.href} className={styles.link}>
+                        <span>{link.text}</span>
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <p className={styles.referral}>
+          {footer.referralBefore}{" "}
+          <a
+            href={LINKS.freebuffReferral}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.inlineLink}
+          >
+            {footer.referralFreebuff}
+          </a>{" "}
+          {footer.referralMiddle}{" "}
+          <a
+            href={LINKS.zaiReferral}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.inlineLink}
+          >
+            {footer.referralZai}
+          </a>{" "}
+          {footer.referralAfter}
+        </p>
+
+        <div className={styles.lastRow}>
+          <p className={styles.copyright}>{footer.copyright}</p>
+          <a href="#top" className={styles.topButton}>
+            <ArrowUp size={14} aria-hidden="true" />
+            <span>{footer.backToTop}</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

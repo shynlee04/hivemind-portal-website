@@ -1,49 +1,37 @@
+import { ExternalLink, Shield } from "lucide-react";
 import { PRODUCTS } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
-import { HexArt } from "@/components/hex-art";
-import { InstallDialog } from "@/components/install-dialog";
 import styles from "./substrate.module.css";
 
 export function SubstrateClosing({
-  dict,
+  closing,
 }: {
-  readonly dict: PortalDictionary;
+  readonly closing: PortalDictionary["substrate"]["closing"];
 }) {
-  const closing = dict.substrate.closing;
   return (
-    <section className={styles.closing}>
-      <div className="shell">
-        <div className={styles.closingLeft}>
-          <HexArt
-            id="build"
-            alt={dict.common.images.build.alt}
-            className={styles.closingPhoto}
-          />
-          <h2 className={styles.closingHeadline} data-reveal>
-            <span>{closing.line1}</span>
-            <span>{closing.line2}</span>
+    <section className="section section-elevated" data-testid="substrate-closing">
+      <div className={`container ${styles.closingBox}`}>
+        <div>
+          <h2 className={styles.closingTitle}>
+            <span>{closing.line1}</span>{" "}
+            <span className={styles.heroTitleAccent}>{closing.line2}</span>
           </h2>
-          <p className={styles.closingBody} data-reveal style={{ "--rd": 1 } as import("react").CSSProperties}>
-            {closing.body}
+          <p className={styles.closingBody}>{closing.body}</p>
+          <p className={styles.privacyNote}>
+            <Shield size={14} aria-hidden="true" className={styles.iconVerified} />
+            <span>{closing.privacy}</span>
           </p>
-          <div className={styles.closingActions} data-reveal style={{ "--rd": 2 } as import("react").CSSProperties}>
-            <a
-              href={PRODUCTS.substrate.issuesUrl}
-              className="btn-hex btn-hex--invert"
-            >
-              {closing.button}
-            </a>
-            <p className={styles.privacy}>{closing.privacy}</p>
-          </div>
         </div>
-        <div className={styles.closingRight} data-reveal style={{ "--rd": 3 } as import("react").CSSProperties}>
-          <InstallDialog
-            install={dict.home.install}
-            common={dict.common}
-            initialPlugin="substrate"
-            initialScope="project"
-          />
-        </div>
+
+        <a
+          href={PRODUCTS.substrate.issuesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-substrate"
+        >
+          <span>{closing.button}</span>
+          <ExternalLink size={14} aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

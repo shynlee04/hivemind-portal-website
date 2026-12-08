@@ -1,13 +1,10 @@
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
-import { Revealer } from "@/components/revealer";
-import { StatementWithThumbs } from "@/components/statement";
-import { SwitchBands } from "@/components/switch-bands";
-import { SubstrateHero } from "./hero";
-import { SubstrateLayers } from "./layers";
-import { SubstrateTrace } from "./trace";
-import { SubstrateCommands } from "./commands";
+import { ArchitectureSection } from "./architecture-section";
 import { SubstrateClosing } from "./closing";
-import styles from "./substrate.module.css";
+import { SubstrateHero } from "./hero";
+import { McpExplorer } from "./mcp-explorer";
+import { ScreenshotGallery } from "./screenshot-gallery";
+import { TraceExplorer } from "./trace-explorer";
 
 export function SubstratePage({
   dict,
@@ -17,26 +14,16 @@ export function SubstratePage({
   readonly locale: Locale;
 }) {
   return (
-    <Revealer>
+    <>
       <SubstrateHero dict={dict} />
-      <section className={styles.intro}>
-        <div className="shell">
-          <div className={styles.introInner}>
-            <StatementWithThumbs
-              segments={dict.substrate.intro}
-              alts={dict.common.images}
-            />
-          </div>
-        </div>
-      </section>
-      <SubstrateLayers layers={dict.substrate.layers} />
-      <SubstrateTrace dict={dict} locale={locale} />
-      <SwitchBands
-        label={dict.substrate.switches.label}
-        items={dict.substrate.switches.items}
+      <ArchitectureSection architecture={dict.substrate.architecture} />
+      <McpExplorer mcp={dict.substrate.mcp} locale={locale} />
+      <TraceExplorer trajectoryDict={dict.substrate.trajectory} locale={locale} />
+      <ScreenshotGallery
+        gallery={dict.substrate.gallery}
+        common={dict.common}
       />
-      <SubstrateCommands dict={dict} />
-      <SubstrateClosing dict={dict} />
-    </Revealer>
+      <SubstrateClosing closing={dict.substrate.closing} />
+    </>
   );
 }

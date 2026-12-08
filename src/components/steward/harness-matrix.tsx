@@ -1,0 +1,72 @@
+import { HARNESSES } from "@/modules/ecosystem";
+import type { PortalDictionary } from "@/modules/locale-dictionary";
+import styles from "./steward.module.css";
+
+export function HarnessMatrix({
+  matrix,
+}: {
+  readonly matrix: PortalDictionary["steward"]["matrix"];
+}) {
+  return (
+    <section className="section section-elevated" data-testid="steward-harness-matrix">
+      <div className="container">
+        <p className="eyebrow">
+          <span className="eyebrow-dot" aria-hidden="true" />
+          {matrix.eyebrow}
+        </p>
+        <h2 className="section-heading">{matrix.heading}</h2>
+        <p className="section-body">{matrix.body}</p>
+
+        <div className={styles.tableScroll}>
+          <table className={styles.matrixTable}>
+            <thead>
+              <tr>
+                <th>{matrix.columns.provider}</th>
+                <th>{matrix.columns.delegate}</th>
+                <th>{matrix.columns.aliases}</th>
+                <th>{matrix.columns.resolution}</th>
+                <th>{matrix.columns.baseline}</th>
+                <th>{matrix.columns.signIn}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {HARNESSES.map((harness) => (
+                <tr key={harness.id} data-testid={`matrix-row-${harness.id}`}>
+                  <td>
+                    <div className={styles.providerCell}>
+                      <strong>{harness.name}</strong>
+                      <code>{harness.providerId}</code>
+                    </div>
+                  </td>
+                  <td>
+                    <code>{harness.delegateAgent}</code>
+                  </td>
+                  <td>
+                    <div className={styles.aliasStack}>
+                      {harness.configAliases.map((alias) => (
+                        <code key={alias} className={styles.aliasChip}>
+                          {alias}
+                        </code>
+                      ))}
+                    </div>
+                  </td>
+                  <td>
+                    <span className={styles.resolutionText}>
+                      {harness.resolutionOrder.join(" -> ")}
+                    </span>
+                  </td>
+                  <td>
+                    <span className="mono-chip mono-chip--steward">
+                      {harness.baseline}
+                    </span>
+                  </td>
+                  <td className={styles.signInCell}>{harness.vendorSignIn}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
