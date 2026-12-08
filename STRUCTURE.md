@@ -2,23 +2,28 @@
 
 ## Runtime & Module Architecture
 
-`src/app/` holds Next.js `16.5.1` App Router thin composition shells (`/` redirect to `/en`, statically generated `/[locale]`, `/[locale]/steward`, `/[locale]/substrate`, and `not-found.tsx`). `src/modules/` owns all domain logic, Zod-validated copy, product metadata, simulators, and media manifests behind 5 deep module seams. `src/components/` owns pure UI presentation and client-side interactive views. `public/media/` holds verified static assets (`6` infographics, `7` Retina Desktop screenshots, `1` OG portal card).
+`src/app/` holds Next.js `16.5.1` App Router multi-root shells (`(root)/` for `/` -> `/en` redirect and root 404, and `[locale]/` for statically generated `/[locale]`, `/[locale]/steward`, `/[locale]/substrate`, and localized 404). `src/modules/` owns all domain logic, Zod-validated copy, product metadata, simulators, and media manifests behind 5 deep module seams. `src/components/` owns pure UI presentation and client-side interactive views. `public/media/` holds verified static assets (`6` infographics, `7` Retina Desktop screenshots, `1` OG portal card).
 
 ```text
 src/
 ├── app/
+│   ├── (root)/
+│   │   ├── layout.tsx                   (18 LOC)  — root <html lang="en"> shell, fonts & metadataBase
+│   │   ├── not-found.tsx                (5 LOC)   — root 404 boundary -> NotFoundContent
+│   │   └── page.tsx                     (5 LOC)   — / -> /en redirect
 │   ├── [locale]/
-│   │   ├── layout.tsx                   (43 LOC)  — locale validation & Header/Footer shell
+│   │   ├── layout.tsx                   (55 LOC)  — <html lang={locale}> shell, LocaleHtmlSync & Header/Footer
 │   │   ├── metadata.ts                  (53 LOC)  — canonical alternates, OG & Twitter cards
+│   │   ├── not-found.tsx                (5 LOC)   — localized 404 boundary -> NotFoundContent
 │   │   ├── page.tsx                     (29 LOC)  — /[locale] home shell
 │   │   ├── steward/page.tsx             (29 LOC)  — /[locale]/steward shell
 │   │   └── substrate/page.tsx           (29 LOC)  — /[locale]/substrate shell
-│   ├── globals.css                      (311 LOC) — Precision Dark Control Plane tokens & base styles
-│   ├── layout.tsx                       (70 LOC)  — Be Vietnam Pro & JetBrains Mono fonts, metadataBase
-│   ├── not-found.tsx                    (45 LOC)  — 404 recovery shell
-│   └── page.tsx                         (5 LOC)   — / -> /en redirect
+│   ├── fonts.ts                         (46 LOC)  — Be Vietnam Pro & JetBrains Mono + shared rootMetadata
+│   └── globals.css                      (311 LOC) — Precision Dark Control Plane tokens & base styles
 ├── components/
 │   ├── copy-button.tsx                  (56 LOC)  — clipboard copy interaction
+│   ├── locale-html-sync.tsx             (12 LOC)  — client document.documentElement.lang sync on navigation
+│   ├── not-found-content.tsx            (52 LOC)  — shared bilingual 404 recovery UI
 │   ├── media-lightbox.tsx               (80 LOC)  — accessible full-res media modal
 │   ├── media-lightbox.module.css        (80 LOC)
 │   ├── site-header.tsx                  (161 LOC) — top nav & locale toggle
@@ -54,7 +59,7 @@ src/
 │   │   ├── substrate.module.css         (690 LOC)
 │   │   └── trace-explorer.tsx           (246 LOC) — 1:Trajectory, 2:Map & @ Mention ComposerNote simulator
 │   └── visuals/
-│       ├── hero-topology.tsx            (560 LOC) — Three.js 0.187.0 constellation + 2D SVG fallback
+│       ├── hero-topology.tsx            (574 LOC) — Three.js 0.187.0 constellation (WebGL pre-probe) + 2D SVG fallback
 │       └── hero-topology.module.css     (147 LOC)
 └── modules/
     ├── AGENTS.md                        — module tier boundaries & invariants
@@ -75,15 +80,16 @@ src/
         └── index.ts                     (466 LOC) — TraceExplorerModule E4.6 trajectory & MCP samples
 ```
 
-*(All active `.ts`/`.tsx`/`.css`/`.json` source files are under `1,000` LOC; `src/` + `test/` total `10,666` LOC at baseline check.)*
+*(All active `.ts`/`.tsx`/`.css`/`.json` source files are under `1,000` LOC; `src/` + `test/` total `10,863` LOC at baseline check.)*
 
 ## Tests, E2E & Public Media
 
 ```text
 test/
-├── banned-claims.test.ts                (80 LOC)  — guards src/ code, styles & JSON from retired claims
+├── banned-claims.test.ts                (75 LOC)  — guards src/ code, styles & JSON from retired claims
 ├── command-console.test.ts              (132 LOC) — 0.7.1 CLI/TUI/subagent & 0.6.x migration tests
 ├── ecosystem.test.ts                    (248 LOC) — PRODUCTS, 5 HARNESSES & buildInstallPlan tests
+├── edge-regressions.test.ts             (153 LOC) — WebGL pre-probe & multi-root <html lang> regression guards
 ├── locale-dictionary.test.ts            (76 LOC)  — Zod 4.6.7 & 100% EN/VI parity check
 ├── media-catalog.test.ts                (36 LOC)  — verifies every MediaCatalogModule asset exists on disk
 └── trace-explorer.test.ts               (75 LOC)  — Trajectory, ComposerNote & 4-tool MCP sample tests

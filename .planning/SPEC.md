@@ -16,7 +16,7 @@ Every version, CLI flag, Harness ID, dependency count, capability, and screensho
 ## 2. Routes & Metadata
 
 - `/` redirects to `/en`.
-- Statically generated bilingual routes: `/en`, `/vi`, `/en/steward`, `/vi/steward`, `/en/substrate`, `/vi/substrate`; unknown locales return `404` (`src/app/not-found.tsx`).
+- Statically generated bilingual routes: `/en`, `/vi`, `/en/steward`, `/vi/steward`, `/en/substrate`, `/vi/substrate` under multi-root `src/app/(root)/` and `src/app/[locale]/` (`<html lang>` SSR + `LocaleHtmlSync`); unknown locales return `404` (`src/app/(root)/not-found.tsx`, `src/app/[locale]/not-found.tsx`).
 - `src/app/[locale]/metadata.ts` sets `metadataBase: new URL("https://hivemind-portal.vercel.app")`, canonical & `en`/`vi` `alternates`, OpenGraph (`1200x630` `/media/brand/og-portal.png`), and `summary_large_image` Twitter card.
 
 ## 3. Requirements
