@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { LocaleHtmlSync } from "@/components/locale-html-sync";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -8,6 +10,11 @@ import {
   SUPPORTED_LOCALES,
   type Locale,
 } from "@/modules/locale-dictionary";
+import { DEFAULT_METADATA, FONT_CLASS_NAMES } from "../fonts";
+import "../globals.css";
+
+export const dynamicParams = false;
+export const metadata: Metadata = DEFAULT_METADATA;
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -27,17 +34,22 @@ export default async function LocaleLayout({
   const dict = getPortalDictionary(locale);
 
   return (
-    <div id="top" lang={locale}>
-      <a href="#main-content" className="skip-link">
-        {dict.nav.skip}
-      </a>
-      <SiteHeader
-        locale={locale}
-        nav={dict.nav}
-        switchLabel={dict.meta.switchLocaleLabel}
-      />
-      <main id="main-content">{children}</main>
-      <SiteFooter locale={locale} footer={dict.footer} />
-    </div>
+    <html lang={locale} className={FONT_CLASS_NAMES}>
+      <body>
+        <LocaleHtmlSync locale={locale} />
+        <div id="top" lang={locale}>
+          <a href="#main-content" className="skip-link">
+            {dict.nav.skip}
+          </a>
+          <SiteHeader
+            locale={locale}
+            nav={dict.nav}
+            switchLabel={dict.meta.switchLocaleLabel}
+          />
+          <main id="main-content">{children}</main>
+          <SiteFooter locale={locale} footer={dict.footer} />
+        </div>
+      </body>
+    </html>
   );
 }

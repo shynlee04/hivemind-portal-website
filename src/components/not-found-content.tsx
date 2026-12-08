@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function NotFoundPage() {
+export function NotFoundContent() {
   return (
     <main
       style={{
@@ -31,7 +31,14 @@ export default function NotFoundPage() {
           Supported portal locales are English (<code>/en</code>) and Vietnamese (
           <code>/vi</code>).
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "0.5rem" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.75rem",
+            marginTop: "0.5rem",
+          }}
+        >
           <Link href="/en" className="btn btn-primary">
             Open English Portal (/en)
           </Link>

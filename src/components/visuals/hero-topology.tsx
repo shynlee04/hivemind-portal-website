@@ -130,9 +130,23 @@ export function HeroTopology({
     const container = stageRef.current;
     if (!host || !container) return;
 
+    const probeCanvas = document.createElement("canvas");
+    const contextAttrs: WebGLContextAttributes = {
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    };
+    const gl =
+      probeCanvas.getContext("webgl2", contextAttrs) ||
+      probeCanvas.getContext("webgl", contextAttrs);
+    if (!gl) {
+      return;
+    }
+
     let renderer: THREE.WebGLRenderer | null = null;
     try {
       renderer = new THREE.WebGLRenderer({
+        canvas: probeCanvas,
         antialias: true,
         alpha: true,
         powerPreference: "high-performance",
