@@ -1,12 +1,14 @@
 # AGENTS.md — `hivemind-portal-website`
 
-## Purpose & Scope
+## Scope
 
-Bilingual (`en` / `vi`) Vercel-ready public showcase for the Hivemind OpenCode V2 ecosystem: home `/[locale]`, `/[locale]/steward` (`hmoc-steward-acp@0.7.1`), and `/[locale]/substrate` (`hivemind-substrate@0.2.0-beta.1` + live `Epic E4.6 Rev 2.1` preview).
+Bilingual (`en` / `vi`) Vercel-ready public showcase for the Hivemind OpenCode V2 ecosystem. The home route is `/[locale]`. The Steward route `/[locale]/steward` covers `hmoc-steward-acp@0.8.0` on OpenCode V2 `2.5.1`. On `/[locale]/substrate`, distinguish the published `hivemind-substrate@0.2.0-beta.1` from the `Epic E4.6 Rev 2.1` preview.
 
-Read [`.planning/SPEC.md`](.planning/SPEC.md), [`CODING_STANDARDS.md`](CODING_STANDARDS.md), [`GLOSSARY.md`](GLOSSARY.md), and [`STRUCTURE.md`](STRUCTURE.md) before modifying code. Every capability claim, version, CLI flag, Harness ID, and screenshot must trace to verified source artifacts (`hivemind-steward-oc-devin-dev`, read-only `hivemind-substrate` `Epic E4.6`, or `.planning/launch-0.7.0/`).
+## Context
 
-## Commands
+Read [`.planning/SPEC.md`](.planning/SPEC.md), [`CODING_STANDARDS.md`](CODING_STANDARDS.md), [`GLOSSARY.md`](GLOSSARY.md), and [`STRUCTURE.md`](STRUCTURE.md) before modifying code. Check claims, CLI flags, harness pins and captions against the [release plan](.planning/PLAN-0.8.0.md) and the source artifacts named in the spec. Treat [Steward on GitHub](https://github.com/shynlee04/hmoc-steward-acp) as a read-only mirror.
+
+## Local Commands
 
 ```sh
 bun install             # Next 16.5.1, React 19.3.1, Zod 4.6.7, Three 0.187.0
@@ -17,20 +19,22 @@ bun run build           # next build (Vercel production target)
 bun run test:e2e        # playwright test against next start (1440x900 & 390x844)
 ```
 
-## Architecture & Modules (one seam each)
+## Repository Map
 
 | Module | Public Seam | Owns |
 | :--- | :--- | :--- |
 | `LocaleDictionaryModule` | `src/modules/locale-dictionary/index.ts` | Zod `4.6.7`-validated `en`/`vi` copy (`schema.ts`, `{en,vi}.json`) and recursive parity verification (`verifyDictionaryParity`). |
-| `EcosystemModule` | `src/modules/ecosystem/index.ts` | `PRODUCTS` (`0.7.1` / `0.2.0-beta.1` + `Epic E4.6 Rev 2.1`), `HARNESSES` (5 active Harnesses), `LINKS`, `ROADMAP_ITEMS`, and `buildInstallPlan`. |
-| `CommandConsoleModule` | `src/modules/command-console/index.ts` | Steward `0.7.1` CLI/TUI/subagent command simulator (`answers.ts`) plus migration guidance for retired `0.6.x` commands. |
+| `EcosystemModule` | `src/modules/ecosystem/index.ts` | `PRODUCTS`, `HARNESSES` (five baselines and isolation layouts), `LINKS`, `ROADMAP_ITEMS`, and `buildInstallPlan`. |
+| `CommandConsoleModule` | `src/modules/command-console/index.ts` | Steward `0.8.0` CLI, TUI and subagent simulation with migration advice for `0.6.x` and `0.7.x`. |
 | `TraceExplorerModule` | `src/modules/trace-explorer/index.ts` | Substrate `E4.6` trajectory turns, `Related Cross-Harness Activity`, `@ Mention` `ComposerNote` simulator, `2:Map` nodes/edges, and 4-tool MCP samples. |
-| `MediaCatalogModule` | `src/modules/media-catalog/index.ts` | Typed manifest of `public/media/{infographics,substrate,brand}/` verified against disk by `test/media-catalog.test.ts`. |
+| `MediaCatalogModule` | `src/modules/media-catalog/index.ts` | Typed manifest of 17 assets in `public/media/{infographics,steward,substrate,brand}/`, including `v080-rpc-vault`. |
 
-Routes under `src/app/[locale]/` are thin Server Component composition shells. Interactive UI lives under `src/components/{home,steward,substrate,visuals}/`. Art direction: `.taste-skill/direction.json` (`precision-dark-control-plane`, Three.js constellation + 2D SVG fallback).
+Routes under `src/app/[locale]/` are thin Server Component composition shells. Interactive UI lives under `src/components/{home,steward,substrate,visuals}/`. Follow [ADR-002](.planning/architecture/ADR-002-architectural-daylight-and-obsidian-instrument.md), Architectural Daylight & Obsidian Instrument, and [the visual config](.taste-skill/direction.json). Keep the isometric ACP stack and its interactive CAD SVG fallback. Use no violet or purple.
 
-## Non-Negotiable Rules
+## Project Rules
 
+- **Release claims:** Show 3 runtime dependencies, 61 `PROTECTED_PERMISSION_ANCHORS` and 13 `PROTECTED_HOME_EXACT_TAILS`. Attribute `100/100` (0 findings) to HOL AI Plugin Scanner. Keep the multimodal input boundary text-only.
+- **Steward showcase:** Preserve `createStewardAcpPlugin`, `@opencode/plugin/rpc`, `ACP-V2-47` capability-gated TUI/GUI parity, `0o700` directories and `0o600` files per account, and the `"same-provider-auto"` loopback SSE MCP bridge option.
 - **Scope guard:** `Official Docs`, `Storybook`, `Community Discord`, and `Engineering Blog` remain post-completion roadmap items (`ROADMAP_ITEMS`) with zero stub routes or broken links.
 - **Deployment gate:** Never run `git push` or `vercel --prod` without explicit owner approval.
 - **Hygiene & quality:** Update `STRUCTURE.md` on file/dir add, move, or removal. Keep every file `< 1,000` LOC. Zero unnecessary comments. Test behavior at public module seams (`test/*.test.ts`) and keep `test/banned-claims.test.ts` green.

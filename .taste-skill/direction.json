@@ -1,38 +1,68 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-08",
-  "direction": "precision-dark-control-plane",
-  "supersedes": "one-motif-orange-0.4.0",
+  "version": 3,
+  "updatedAt": "2026-12-14",
+  "direction": "architectural-daylight-obsidian-instrument",
+  "supersedes": "precision-dark-control-plane-0.7.1",
+  "decision": "ADR-002",
+  "showcase": {
+    "steward": "hmoc-steward-acp@0.8.0",
+    "host": "OpenCode V2 2.5.1",
+    "substrate": "hivemind-substrate@0.2.0-beta.1",
+    "substratePreview": "Epic E4.6 Rev 2.1"
+  },
   "palette": {
-    "bgObsidian": "#07090D",
-    "bgElevated": "#0D1118",
-    "bgSurface": "#131924",
-    "borderHairline": "rgba(255, 255, 255, 0.09)",
-    "inkPrimary": "#F4F6FA",
-    "inkMuted": "#94A3B8",
-    "accentSteward": "#FF6B2B",
-    "accentSubstrate": "#38BDF8",
-    "accentVerified": "#10B981"
+    "canvas": "#F5F6F8",
+    "sheet": "#FFFFFF",
+    "ink": "#0A0D14",
+    "cobalt": "#2341E6",
+    "instrument": "#0B0E14",
+    "signalOk": "#0E8259",
+    "signalWarn": "#C93629"
   },
   "typography": {
-    "displayAndBody": {
-      "family": "Be Vietnam Pro",
+    "display": {
+      "family": "Bricolage Grotesque",
+      "weights": [500, 600, 700, 800],
+      "subsets": ["latin", "vietnamese"],
+      "usage": "Single-color display headlines and section headings"
+    },
+    "body": {
+      "family": "Plus Jakarta Sans",
       "weights": [400, 500, 600, 700],
       "subsets": ["latin", "vietnamese"],
-      "headlineLineHeight": ">=1.08",
-      "headlineTracking": "-0.025em"
+      "usage": "Body copy, controls and section labels"
     },
     "mono": {
-      "family": "JetBrains Mono",
-      "weights": [400, 500],
-      "subsets": ["latin", "vietnamese"]
+      "family": "IBM Plex Mono",
+      "weights": [400, 500, 600],
+      "subsets": ["latin", "vietnamese"],
+      "usage": "Code, commands and terminal frames"
     }
   },
   "visuals": {
-    "hero": "Three.js WebGL interactive ACP constellation with reduced-motion and non-WebGL 2D SVG fallback",
+    "hero": "Frameless Three.js three-tier isometric ACP stack with chamfered slabs, orthogonal buses and optical pulses. Probe WebGL first and use an interactive 2D CAD SVG for reduced motion or unavailable WebGL.",
+    "productHeroes": "Use the real OpenCode TUI picker for Steward and the Desktop trajectory capture for Substrate.",
+    "bands": "Alternate daylight canvas and pure white studio sheets. Reserve matte obsidian for captures, interactive consoles and the footer.",
+    "stewardBands": ["canvas", "sheet", "canvas", "sheet", "instrument", "sheet", "canvas"],
+    "plates": "Render technical blueprints on white paper with ink linework and cobalt accents. Reserve ok and warning colors for status signals.",
+    "avoid": ["violet", "purple", "lavender", "neon gradients", "glow blobs", "split-color headlines", "monospace eyebrows"],
     "media": [
-      "public/media/infographics/01..06-*.png",
-      "public/media/substrate/01..07-*.png",
+      "public/media/infographics/01-harness-as-model-overview.png",
+      "public/media/infographics/02-canonical-architecture-layers.png",
+      "public/media/infographics/03-zero-setup-quickstart-journey.png",
+      "public/media/infographics/04-root-and-subagent-execution-flow.png",
+      "public/media/infographics/05-security-and-permission-defense.png",
+      "public/media/infographics/06-operator-cheat-sheet-and-surfaces.png",
+      "public/media/substrate/01-trajectory-cross-harness.png",
+      "public/media/substrate/02-composer-single-mention-chip.png",
+      "public/media/substrate/03-composer-multi-mention-toast.png",
+      "public/media/substrate/04-map-canvas-and-fatigue-popover.png",
+      "public/media/substrate/05-setup-harnesses-embedder-skills.png",
+      "public/media/substrate/06-multi-project-control-center.png",
+      "public/media/substrate/07-extensions-dual-plugins.png",
+      "public/media/steward/tui-model-picker-5-harnesses.png",
+      "public/media/steward/tui-subagent-delegated-turn.png",
+      "public/media/steward/080-rpc-and-multi-account-vault.png",
       "public/media/brand/og-portal.png"
     ]
   },
