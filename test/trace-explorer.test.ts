@@ -72,4 +72,29 @@ describe("TraceExplorerModule seam (Substrate E4.6)", () => {
     );
     expect(en.mapNodes.map((n) => n.id)).toEqual(vi.mapNodes.map((n) => n.id));
   });
+
+  test("Steward 0.8.0 and 61 protected anchor narratives stay aligned across en and vi", () => {
+    for (const locale of LOCALES) {
+      const pkg = getSessionTrajectory(locale);
+      const turn1 = pkg.turns[0]!;
+      expect(turn1.promptSummary).toContain("0.8.0");
+      expect(
+        turn1.dispatches.some((d) => d.summary.includes("v0.8.0")),
+      ).toBe(true);
+      expect(turn1.dispatches.some((d) => d.summary.includes("61"))).toBe(true);
+
+      const agyActivity = pkg.relatedActivity.find((a) => a.id === "act-agy");
+      expect(agyActivity?.title).toContain("0.8.0");
+      const agyNode = pkg.mapNodes.find((n) => n.id === "node-agy");
+      expect(agyNode?.title).toContain("0.8.0");
+
+      const searchSample = getMcpToolSample("hivemind_search", locale);
+      expect(searchSample.call).toContain("61 anchors");
+      expect(
+        searchSample.responseLines.some((line) =>
+          line.includes("61 PROTECTED_PERMISSION_ANCHORS"),
+        ),
+      ).toBe(true);
+    }
+  });
 });

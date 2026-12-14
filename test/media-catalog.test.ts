@@ -5,20 +5,32 @@ import {
   ALL_MEDIA_ASSETS,
   BRAND_MEDIA,
   getInfographicById,
+  getStewardShotById,
   getSubstrateShotById,
   INFOGRAPHICS,
+  STEWARD_SCREENSHOTS,
   SUBSTRATE_SCREENSHOTS,
 } from "@/modules/media-catalog";
 
 const PUBLIC_ROOT = join(process.cwd(), "public");
 
 describe("MediaCatalogModule seam", () => {
-  test("exports 6 infographics, 7 Substrate screenshots, and brand OG preview", () => {
+  test("exports 6 infographics, 7 Substrate screenshots, 3 Steward screenshots, and brand OG preview", () => {
     expect(INFOGRAPHICS).toHaveLength(6);
     expect(SUBSTRATE_SCREENSHOTS).toHaveLength(7);
+    expect(STEWARD_SCREENSHOTS).toHaveLength(3);
+    expect(ALL_MEDIA_ASSETS).toHaveLength(17);
+
     expect(BRAND_MEDIA["og-portal"].path).toBe("/media/brand/og-portal.png");
     expect(getInfographicById("overview").width).toBe(1376);
     expect(getSubstrateShotById("trajectory").width).toBe(3248);
+    expect(getStewardShotById("v080-rpc-vault")).toEqual({
+      id: "v080-rpc-vault",
+      path: "/media/steward/080-rpc-and-multi-account-vault.png",
+      width: 1376,
+      height: 768,
+      aspectRatio: "1376 / 768",
+    });
   });
 
   test("every cataloged public/media asset exists on disk and is non-empty", () => {

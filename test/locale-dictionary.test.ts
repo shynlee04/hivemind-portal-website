@@ -6,6 +6,7 @@ import {
   getPortalDictionary,
   InfographicIdSchema,
   PortalDictionarySchema,
+  StewardShotIdSchema,
   SubstrateShotIdSchema,
   SUPPORTED_LOCALES,
   verifyDictionaryParity,
@@ -37,9 +38,10 @@ describe("LocaleDictionaryModule seam", () => {
     expect(() => getPortalDictionary("fr" as unknown as Locale)).toThrow();
   });
 
-  test("every infographic id and substrate shot id is captioned and referenced cleanly", () => {
+  test("every infographic, substrate shot, and steward shot id is captioned and referenced cleanly", () => {
     const validInfographics = new Set(InfographicIdSchema.options);
-    const validShots = new Set(SubstrateShotIdSchema.options);
+    const validSubstrateShots = new Set(SubstrateShotIdSchema.options);
+    const validStewardShots = new Set(StewardShotIdSchema.options);
 
     for (const locale of SUPPORTED_LOCALES) {
       const dict = getPortalDictionary(locale);
@@ -47,10 +49,31 @@ describe("LocaleDictionaryModule seam", () => {
         [...validInfographics].sort(),
       );
       expect(Object.keys(dict.common.substrateShots).sort()).toEqual(
-        [...validShots].sort(),
+        [...validSubstrateShots].sort(),
+      );
+      expect(Object.keys(dict.common.stewardShots).sort()).toEqual(
+        [...validStewardShots].sort(),
       );
       expect(new Set(dict.home.infographics.items)).toEqual(validInfographics);
-      expect(new Set(dict.substrate.gallery.items)).toEqual(validShots);
+      expect(new Set(dict.substrate.gallery.items)).toEqual(
+        validSubstrateShots,
+      );
+    }
+  });
+
+  test("steward.showcase exposes all 3 architectural tabs (rpc, isolation, bridge) in both locales", () => {
+    for (const locale of SUPPORTED_LOCALES) {
+      const dict = getPortalDictionary(locale);
+      expect(dict.steward.showcase.tabs.map((tab) => tab.id)).toEqual([
+        "rpc",
+        "isolation",
+        "bridge",
+      ]);
+      for (const tab of dict.steward.showcase.tabs) {
+        expect(tab.label.length).toBeGreaterThan(0);
+        expect(tab.bullets.length).toBeGreaterThanOrEqual(3);
+        expect(tab.codeSample.length).toBeGreaterThan(0);
+      }
     }
   });
 

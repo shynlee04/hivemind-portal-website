@@ -15,7 +15,7 @@ import {
   SUPPORTED_LOCALES,
 } from "@/modules/locale-dictionary";
 
-const STEWARD_REF = "hmoc-steward-acp@0.7.1";
+const STEWARD_REF = "hmoc-steward-acp@0.8.0";
 const STEWARD_PKG = "hmoc-steward-acp";
 const SUBSTRATE_PKG = "hivemind-substrate";
 const SUBSTRATE_PROJECT_JSON = `{
@@ -27,16 +27,20 @@ const SUBSTRATE_PROJECT_JSON = `{
 }`;
 
 describe("EcosystemModule products, harnesses, and links", () => {
-  test("PRODUCTS carries exact 0.7.1 and Substrate metadata", () => {
+  test("PRODUCTS carries exact 0.8.0 and Substrate metadata", () => {
     expect(PRODUCTS.steward).toEqual({
       name: "Steward",
       pkg: "hmoc-steward-acp",
-      version: "0.7.1",
+      version: "0.8.0",
       channel: "latest",
       runtimeDeps: 3,
-      protectedAnchors: 48,
+      protectedAnchors: 61,
+      homeExactTails: 13,
       hostRange: ">=2.1.4 <3",
-      hostBaseline: "2.4.5",
+      hostBaseline: "2.5.1",
+      holScanScore: "100/100",
+      pluginId: "hivemind-steward-oc-devin",
+      serverFactory: "createStewardAcpPlugin",
       npmUrl: "https://www.npmjs.com/package/hmoc-steward-acp",
       repoUrl: "https://github.com/shynlee04/hmoc-steward-acp",
       issuesUrl: "https://github.com/shynlee04/hmoc-steward-acp/issues",
@@ -57,7 +61,7 @@ describe("EcosystemModule products, harnesses, and links", () => {
     });
   });
 
-  test("HARNESSES exposes all 5 active 0.7.1 harnesses and excludes Freebuff", () => {
+  test("HARNESSES exposes all 5 active 0.8.0 harnesses with baselines, isolation layouts, and sign-in contracts", () => {
     expect(HARNESSES.map((h) => h.id)).toEqual([
       "devin",
       "antigravity",
@@ -65,13 +69,53 @@ describe("EcosystemModule products, harnesses, and links", () => {
       "cursor",
       "github-copilot-acp",
     ]);
+
+    expect(
+      HARNESSES.map((h) => ({
+        id: h.id,
+        baseline: h.baseline,
+        isolationLayout: h.isolationLayout,
+      })),
+    ).toEqual([
+      { id: "devin", baseline: "3000.16.16", isolationLayout: "xdg-all" },
+      { id: "antigravity", baseline: "agy 1.5.30", isolationLayout: "agy-dual" },
+      {
+        id: "claude-acp",
+        baseline: "0.117.1",
+        isolationLayout: "claude-config-dir",
+      },
+      {
+        id: "cursor",
+        baseline: "2026.12.10 / Grok Build",
+        isolationLayout: "cursor-grok-xdg",
+      },
+      {
+        id: "github-copilot-acp",
+        baseline: "1.0.125 / 1.580.1",
+        isolationLayout: "copilot-home-xdg",
+      },
+    ]);
+
+    expect(getHarnessById("devin").vendorSignIn).toBe("devin auth login");
+    expect(getHarnessById("antigravity").vendorSignIn).toContain(
+      "Google account (Personal or Enterprise)",
+    );
+    expect(getHarnessById("claude-acp").vendorSignIn).toBe(
+      "claude auth login / ANTHROPIC_API_KEY",
+    );
     expect(getHarnessById("cursor").configAliases).toEqual([
       "cursor",
       "grok-build",
       "grok",
     ]);
-    expect(getHarnessById("github-copilot-acp").baseline).toBe(
-      "1.0.121 / 1.577.0",
+    expect(getHarnessById("cursor").vendorSignIn).toBe(
+      "grok login / cursor-agent login / XAI_API_KEY / CURSOR_API_KEY",
+    );
+    expect(getHarnessById("github-copilot-acp").vendorSignIn).toBe(
+      "copilot login / COPILOT_GITHUB_TOKEN / GITHUB_TOKEN",
+    );
+    expect(getHarnessById("github-copilot-acp").sampleRef).toBe(
+      "nd-delegate (Auto / Account default)",
     );
   });
 
@@ -224,7 +268,7 @@ describe("EcosystemModule install plans", () => {
 
   for (const plugin of ["steward", "substrate", "both"] as const) {
     for (const scope of ["global", "project"] as const) {
-      test(`${plugin} × ${scope} produces the exact 0.7.1 step sequence`, () => {
+      test(`${plugin} × ${scope} produces the exact 0.8.0 step sequence`, () => {
         expect(buildInstallPlan(plugin, scope)).toEqual(
           expected[plugin][scope],
         );

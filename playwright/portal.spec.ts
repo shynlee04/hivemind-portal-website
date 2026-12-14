@@ -1,8 +1,10 @@
 import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 const SCREENSHOT_DIR =
-  "/Users/MAC/.gemini/antigravity/brain/c414a7f9-2f1f-47d5-99b6-89ad41d8f2eb/scratch/portal-redesign-shots";
+  process.env.PLAYWRIGHT_SHOT_DIR ??
+  join(process.cwd(), "test-results/portal-0.8.0-shots");
 
 const RENDERED_ROUTES = [
   { name: "en-home", path: "/en" },
@@ -164,14 +166,18 @@ test.describe("Navigation, locale parity, and mobile drawer", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
     await page.goto("/en", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
     await page.getByTestId("locale-switcher").click();
     await expect(page).toHaveURL(/\/vi$/);
     await expect(page.locator("#top")).toHaveAttribute("lang", "vi");
+    await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
 
     await page.goto("/vi/steward", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
     await page.getByTestId("locale-switcher").click();
     await expect(page).toHaveURL(/\/en\/steward$/);
     await expect(page.locator("#top")).toHaveAttribute("lang", "en");
+    await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
 
     await page.goto("/en/substrate", { waitUntil: "networkidle" });
     await page.getByTestId("locale-switcher").click();
@@ -235,7 +241,7 @@ test.describe("Home interactive experiences", () => {
     await page.getByTestId("topology-node-antigravity").click();
     await expect(detail).toContainText("Antigravity");
     await expect(detail).toContainText("gemini-4-neon#xhigh");
-    await expect(detail).toContainText("ToS Section 6");
+    await expect(detail).toContainText("agy-dual");
 
     await page.getByTestId("topology-node-substrate").click();
     await expect(detail).toContainText("Substrate");
@@ -243,6 +249,15 @@ test.describe("Home interactive experiences", () => {
 
     await page.getByTestId("topology-node-devin").click();
     await expect(detail).toContainText("Devin");
+
+    await expect(page.getByTestId("tos-compliance-banner")).toContainText(
+      "ToS Section 6",
+    );
+    await expect(page.getByTestId("hol-trust-sheet")).toContainText("100/100");
+
+    await page.goto("/vi", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
+    await expect(page.getByTestId("hol-trust-sheet")).toContainText("100/100");
 
     await assertNoErrors(collectors);
   });
@@ -260,11 +275,14 @@ test.describe("Home interactive experiences", () => {
 
     await page.getByTestId("harness-tab-cursor").click();
     await expect(detail).toContainText("cursor-delegate");
-    await expect(detail).toContainText("Grok Build 2.x");
+    await expect(detail).toContainText("2026.12.10");
+    await expect(detail).toContainText("Grok Build");
+    await expect(detail).toContainText("cursor-grok-xdg");
 
     await page.getByTestId("harness-tab-github-copilot-acp").click();
     await expect(detail).toContainText("github-copilot-acp");
     await expect(detail).toContainText("github-copilot-delegate");
+    await expect(detail).toContainText("copilot-home-xdg");
 
     await page.getByTestId("orchestration-tab-team").click();
     const teamPanel = page.getByTestId("team-mode-panel");
@@ -348,7 +366,7 @@ test.describe("Home interactive experiences", () => {
     await page.goto("/en", { waitUntil: "networkidle" });
 
     const steps = page.getByTestId("install-steps-list");
-    await expect(steps).toContainText("opencode plugin add hmoc-steward-acp@0.7.1");
+    await expect(steps).toContainText("opencode plugin add hmoc-steward-acp@0.8.0");
     await expect(steps).toContainText("npx hivemind-substrate");
 
     await page.getByTestId("install-plugin-steward").click();
@@ -362,7 +380,7 @@ test.describe("Home interactive experiences", () => {
     await page.getByTestId("install-scope-global").click();
     await expect(steps).toContainText("opencode plugin add hivemind-substrate");
     await expect(steps).toContainText("npx hivemind-substrate");
-    await expect(steps).not.toContainText("hmoc-steward-acp@0.7.1");
+    await expect(steps).not.toContainText("hmoc-steward-acp@0.8.0");
 
     await assertNoErrors(collectors);
   });
@@ -396,22 +414,107 @@ test.describe("Reduced-motion HeroTopology SVG fallback", () => {
 });
 
 test.describe("Steward page interactions (/en/steward & /vi/steward)", () => {
-  test("harness matrix, permission mediator, and 0.7.1 + retired command console work", async ({
+  test("0.8.0 hero metrics, showcase workbench + lightbox, matrix isolation badges, mediator, config, and console work", async ({
     page,
   }) => {
     const collectors = attachErrorCollectors(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/steward", { waitUntil: "networkidle" });
 
-    for (const id of [
-      "devin",
-      "antigravity",
-      "claude-acp",
-      "cursor",
-      "github-copilot-acp",
-    ]) {
+    await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
+    await expect(page.getByTestId("steward-hero")).toContainText(
+      "opencode plugin add hmoc-steward-acp@0.8.0",
+    );
+
+    const heroMetrics = page.getByTestId("steward-hero-metrics");
+    await expect(heroMetrics.locator("dt")).toHaveText([
+      "Active Harnesses",
+      "Runtime Deps",
+      "Protected Anchors",
+      "HOL Security Scan",
+    ]);
+    await expect(heroMetrics.locator("dd")).toHaveText([
+      "5",
+      "3",
+      "61",
+      "100/100",
+    ]);
+
+    const showcase = page.getByTestId("steward-v080-showcase");
+    await expect(showcase).toBeVisible();
+    const showcasePanel = page.getByTestId("steward-showcase-panel");
+    await expect(showcasePanel).toContainText("@opencode/plugin/rpc");
+    await expect(showcasePanel).toContainText("STEWARD_PROVIDER_RPC");
+
+    await page.getByTestId("steward-showcase-tab-isolation").click();
+    await expect(showcasePanel).toContainText("0o700");
+    await expect(showcasePanel).toContainText("WorkspaceEnginePool");
+
+    await page.getByTestId("steward-showcase-tab-bridge").click();
+    await expect(showcasePanel).toContainText("same-provider-auto");
+    await expect(showcasePanel).toContainText("127.0.0.1");
+
+    await page.getByTestId("steward-showcase-tab-rpc").click();
+    await expect(showcasePanel).toContainText("createStewardAcpPlugin");
+
+    const showcasePlate = page.getByTestId("steward-showcase-plate");
+    await expect(showcasePlate).toHaveAttribute(
+      "src",
+      /080-rpc-and-multi-account-vault\.png$/,
+    );
+    const plateLoaded = await showcasePlate.evaluate(
+      (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+    );
+    expect(plateLoaded).toBe(true);
+
+    await page.getByTestId("steward-showcase-expand-btn").click();
+    const lightbox = page.getByTestId("media-lightbox");
+    await expect(lightbox).toBeVisible();
+    const lightboxLoaded = await lightbox
+      .locator("img")
+      .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0);
+    expect(lightboxLoaded).toBe(true);
+    const lightboxHeadDisplay = await page
+      .getByTestId("media-lightbox-head")
+      .evaluate((el) => getComputedStyle(el).display);
+    expect(lightboxHeadDisplay).toBe("flex");
+    const lightboxDialogBox = await page
+      .getByTestId("media-lightbox-dialog")
+      .boundingBox();
+    const lightboxImgBox = await lightbox.locator("img").boundingBox();
+    expect(lightboxDialogBox).not.toBeNull();
+    expect(lightboxImgBox).not.toBeNull();
+    expect(
+      (lightboxImgBox?.y ?? 0) + (lightboxImgBox?.height ?? 0),
+    ).toBeLessThanOrEqual(
+      (lightboxDialogBox?.y ?? 0) + (lightboxDialogBox?.height ?? 0),
+    );
+    await page.keyboard.press("Tab");
+    await expect(page.getByTestId("media-lightbox-close")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(lightbox).toHaveCount(0);
+
+    const expectedIsolations = [
+      { id: "devin", layout: "xdg-all" },
+      { id: "antigravity", layout: "agy-dual" },
+      { id: "claude-acp", layout: "claude-config-dir" },
+      { id: "cursor", layout: "cursor-grok-xdg" },
+      { id: "github-copilot-acp", layout: "copilot-home-xdg" },
+    ] as const;
+
+    for (const { id, layout } of expectedIsolations) {
       await expect(page.getByTestId(`matrix-row-${id}`)).toBeVisible();
+      await expect(page.getByTestId(`matrix-isolation-${id}`)).toHaveText(
+        layout,
+      );
     }
+
+    const mediator = page.getByTestId("foreign-permission-mediator");
+    await expect(mediator).toContainText("61");
+    await expect(mediator).toContainText("13");
+    await expect(page.getByTestId("security-hol-badge")).toContainText(
+      "100/100",
+    );
 
     await page.getByTestId("anchor-chip-.aws/credentials").click();
     await expect(page.getByTestId("anchor-probe-readout")).toContainText(
@@ -427,23 +530,112 @@ test.describe("Steward page interactions (/en/steward & /vi/steward)", () => {
     const runBtn = page.getByTestId("command-console-run");
     const output = page.getByTestId("command-console-output");
 
-    await input.fill("npx hmoc-steward-acp --diagnostics");
+    await input.fill("npx hmoc-steward-acp --diagnostics --json");
     await runBtn.click();
     await expect(output).toHaveAttribute("data-kind", "cli-diagnostics");
-    await expect(output).toContainText("0.7.1");
+    await expect(output).toContainText("0.8.0");
+    await expect(output).toContainText("100/100");
 
     await input.fill("/devin");
     await runBtn.click();
     await expect(output).toHaveAttribute("data-kind", "retired-migration");
     await expect(output).toContainText("/acp-harnesses");
 
+    await input.fill("createDevinPlugin");
+    await runBtn.click();
+    await expect(output).toHaveAttribute("data-kind", "retired-migration");
+    await expect(output).toContainText("createStewardAcpPlugin");
+
+    await expect(page.getByTestId("credential-guard-callout")).toBeVisible();
+    await expect(page.getByTestId("credential-guard-callout")).toContainText(
+      "opencode.json",
+    );
+
     await page.goto("/vi/steward", { waitUntil: "networkidle" });
-    await page.getByTestId("command-console-input").fill("/devin");
+    await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
+    await expect(
+      page.getByTestId("steward-hero-metrics").locator("dt"),
+    ).toHaveText([
+      "Harness hoạt động",
+      "Runtime Deps",
+      "Neo quyền bảo vệ",
+      "Điểm quét HOL",
+    ]);
+    await expect(
+      page.getByTestId("steward-hero-metrics").locator("dd"),
+    ).toHaveText(["5", "3", "61", "100/100"]);
+
+    await expect(page.getByTestId("foreign-permission-mediator")).toContainText(
+      "61",
+    );
+    await expect(page.getByTestId("foreign-permission-mediator")).toContainText(
+      "13",
+    );
+    await expect(page.getByTestId("security-hol-badge")).toContainText(
+      "100/100",
+    );
+    const viProbe = page.getByTestId("anchor-probe-readout");
+    await expect(viProbe).toContainText("VÀO");
+    await expect(viProbe).toContainText("LUẬT HOST");
+    await expect(viProbe).toContainText("Từ chối luôn thắng *:* allow");
+
+    await expect(page.getByTestId("credential-guard-callout")).toBeVisible();
+
+    await page.getByTestId("command-console-input").fill("createDevinPlugin");
     await page.getByTestId("command-console-run").click();
     await expect(page.getByTestId("command-console-output")).toHaveAttribute(
       "data-kind",
       "retired-migration",
     );
+    await expect(page.getByTestId("command-console-output")).toContainText(
+      "createStewardAcpPlugin",
+    );
+
+    await assertNoErrors(collectors);
+  });
+
+  test("StewardHero 4 localized metrics fit with zero overflow at 390x844 in en and vi", async ({
+    page,
+  }) => {
+    const collectors = attachErrorCollectors(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    for (const path of ["/en/steward", "/vi/steward"] as const) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      await expect(page.getByTestId("header-version-tag")).toHaveText("0.8.0");
+      const metrics = page.getByTestId("steward-hero-metrics");
+      await expect(metrics.locator("dd")).toHaveText([
+        "5",
+        "3",
+        "61",
+        "100/100",
+      ]);
+      const metricsBox = await metrics.boundingBox();
+      expect(metricsBox).not.toBeNull();
+      expect(
+        (metricsBox?.x ?? 0) + (metricsBox?.width ?? 0),
+      ).toBeLessThanOrEqual(390);
+      const holBadgeBox = await page
+        .getByTestId("security-hol-badge")
+        .boundingBox();
+      expect(holBadgeBox).not.toBeNull();
+      expect(
+        (holBadgeBox?.x ?? 0) + (holBadgeBox?.width ?? 0),
+      ).toBeLessThanOrEqual(390);
+      const mediatorBoxes = await page
+        .getByTestId("foreign-permission-mediator")
+        .locator('[data-testid="anchor-probe-readout"], [data-testid="security-rule-detail"]')
+        .evaluateAll((els) =>
+          els.map((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.right;
+          }),
+        );
+      for (const right of mediatorBoxes) {
+        expect(right).toBeLessThanOrEqual(390);
+      }
+      await assertLoadedImagesAndNoOverflow(page, 390);
+    }
 
     await assertNoErrors(collectors);
   });
