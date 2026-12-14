@@ -25,15 +25,26 @@ export function MediaLightbox({
 
   useEffect(() => {
     if (!open) return;
+    const previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
     };
   }, [open, onClose]);
 
@@ -52,12 +63,9 @@ export function MediaLightbox({
         }
       }}
     >
-      <div className={styles.dialog}>
-        <div className={styles.header}>
-          <div>
-            <h3 className={styles.title}>{title}</h3>
-            <p className={styles.caption}>{caption}</p>
-          </div>
+      <div className={styles.dialog} data-testid="media-lightbox-dialog">
+        <div className={styles.head} data-testid="media-lightbox-head">
+          <h3 className={styles.title}>{title}</h3>
           <button
             ref={closeButtonRef}
             type="button"
@@ -70,10 +78,11 @@ export function MediaLightbox({
             <span>{closeLabel}</span>
           </button>
         </div>
-        <div className={styles.imageWrap}>
+        <div className={styles.body}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} className={styles.image} />
+          <img src={src} alt={alt} className={styles.img} />
         </div>
+        <p className={styles.caption}>{caption}</p>
       </div>
     </div>
   );

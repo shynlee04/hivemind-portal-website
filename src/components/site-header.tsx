@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { PRODUCTS } from "@/modules/ecosystem";
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./site-header.module.css";
 
@@ -17,7 +18,6 @@ function HivemindMark() {
       aria-hidden="true"
       focusable="false"
     >
-      {/* Architectural three-tier bus mark: obsidian crown + cobalt bus + open substrate base */}
       <rect x="3" y="4" width="22" height="6" rx="1.5" fill="#0A0D14" />
       <path
         d="M8 10 V14 H20 V10 M14 10 V22"
@@ -73,7 +73,9 @@ export function SiteHeader({
         <Link href={homeHref} className={styles.brand} data-testid="nav-brand">
           <HivemindMark />
           <span className={styles.brandText}>{nav.brand}</span>
-          <span className={styles.versionTag}>0.7.1</span>
+          <span className={styles.versionTag} data-testid="header-version-tag">
+            {PRODUCTS.steward.version}
+          </span>
         </Link>
 
         <nav className={styles.nav} aria-label={nav.menu} data-testid="desktop-nav">

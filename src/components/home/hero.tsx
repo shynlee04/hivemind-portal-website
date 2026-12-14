@@ -4,7 +4,7 @@ import { CopyButton } from "@/components/copy-button";
 import { HeroTopology } from "@/components/visuals/hero-topology";
 import { buildInstallPlan, LINKS, PRODUCTS } from "@/modules/ecosystem";
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
-import styles from "./home.module.css";
+import styles from "./home-hero-orchestration.module.css";
 
 export function HomeHero({
   dict,

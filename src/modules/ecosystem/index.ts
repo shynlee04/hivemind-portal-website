@@ -2,12 +2,16 @@ export const PRODUCTS = {
   steward: {
     name: "Steward",
     pkg: "hmoc-steward-acp",
-    version: "0.7.1",
+    version: "0.8.0",
     channel: "latest",
     runtimeDeps: 3,
-    protectedAnchors: 48,
+    protectedAnchors: 61,
+    homeExactTails: 13,
     hostRange: ">=2.1.4 <3",
-    hostBaseline: "2.4.5",
+    hostBaseline: "2.5.1",
+    holScanScore: "100/100",
+    pluginId: "hivemind-steward-oc-devin",
+    serverFactory: "createStewardAcpPlugin",
     npmUrl: "https://www.npmjs.com/package/hmoc-steward-acp",
     repoUrl: "https://github.com/shynlee04/hmoc-steward-acp",
     issuesUrl: "https://github.com/shynlee04/hmoc-steward-acp/issues",
@@ -42,6 +46,7 @@ export interface HarnessSpec {
   readonly providerId: HarnessId;
   readonly delegateAgent: string;
   readonly configAliases: ReadonlyArray<string>;
+  readonly isolationLayout: string;
   readonly resolutionOrder: ReadonlyArray<string>;
   readonly baseline: string;
   readonly vendorSignIn: string;
@@ -55,7 +60,12 @@ export const HARNESSES: ReadonlyArray<HarnessSpec> = [
     providerId: "devin",
     delegateAgent: "devin-delegate",
     configAliases: ["devin"],
-    resolutionOrder: ["harnesses.devin.bin", "DEVIN_BIN", "devin acp"],
+    isolationLayout: "xdg-all",
+    resolutionOrder: [
+      "harnesses.devin.bin",
+      "DEVIN_BIN",
+      "devin acp (--process-model in-process)",
+    ],
     baseline: "3000.16.16",
     vendorSignIn: "devin auth login",
     sampleRef: "devin/swe-2-high#max",
@@ -66,14 +76,16 @@ export const HARNESSES: ReadonlyArray<HarnessSpec> = [
     providerId: "antigravity",
     delegateAgent: "antigravity-delegate",
     configAliases: ["antigravity"],
+    isolationLayout: "agy-dual",
     resolutionOrder: [
       "AGY_ACP_BIN",
       "harnesses.antigravity.bin",
       "agy acp",
-      "managed 1.4.3 agy_acp_server.{par,exe}",
+      "managed 1.4.3 (macOS/Win) / 1.5.2 archive (Linux)",
     ],
-    baseline: "agy 1.5.25",
-    vendorSignIn: "agy sign-in / ACP authenticate / /connect / GEMINI_API_KEY",
+    baseline: "agy 1.5.30",
+    vendorSignIn:
+      "Google account (Personal or Enterprise) / /connect / GEMINI_API_KEY",
     sampleRef: "antigravity/gemini-4-neon#xhigh",
   },
   {
@@ -82,14 +94,15 @@ export const HARNESSES: ReadonlyArray<HarnessSpec> = [
     providerId: "claude-acp",
     delegateAgent: "claude-acp-delegate",
     configAliases: ["claude-acp", "claude"],
+    isolationLayout: "claude-config-dir",
     resolutionOrder: [
       "CLAUDE_ACP_BIN",
       "CLAUDE_CODE_ACP",
       'harnesses["claude-acp"].bin',
       "claude-agent-acp",
-      "npx @agentclientprotocol/claude-agent-acp@0.115.0",
+      "npx -y @agentclientprotocol/claude-agent-acp@0.117.1",
     ],
-    baseline: "0.115.0",
+    baseline: "0.117.1",
     vendorSignIn: "claude auth login / ANTHROPIC_API_KEY",
     sampleRef: "claude-acp/* (live catalog)",
   },
@@ -99,6 +112,7 @@ export const HARNESSES: ReadonlyArray<HarnessSpec> = [
     providerId: "cursor",
     delegateAgent: "cursor-delegate",
     configAliases: ["cursor", "grok-build", "grok"],
+    isolationLayout: "cursor-grok-xdg",
     resolutionOrder: [
       "CURSOR_AGENT_BIN",
       "GROK_AGENT_BIN",
@@ -108,8 +122,9 @@ export const HARNESSES: ReadonlyArray<HarnessSpec> = [
       "grok",
       "~/.grok/bin/agent-host",
     ],
-    baseline: "2026.12.04 / Grok Build 2.x",
-    vendorSignIn: "grok login / cursor-agent login / XAI_API_KEY / CURSOR_API_KEY",
+    baseline: "2026.12.10 / Grok Build",
+    vendorSignIn:
+      "grok login / cursor-agent login / XAI_API_KEY / CURSOR_API_KEY",
     sampleRef: "cursor/* (live catalog)",
   },
   {
@@ -118,15 +133,16 @@ export const HARNESSES: ReadonlyArray<HarnessSpec> = [
     providerId: "github-copilot-acp",
     delegateAgent: "github-copilot-delegate",
     configAliases: ["github-copilot", "github-copilot-acp"],
+    isolationLayout: "copilot-home-xdg",
     resolutionOrder: [
       "COPILOT_ACP_BIN",
       'harnesses["github-copilot"].bin',
       "copilot --acp",
       "copilot-language-server --acp",
-      "npx 1.0.121 / 1.577.0",
+      "npx 1.0.125 / 1.580.1",
     ],
-    baseline: "1.0.121 / 1.577.0",
-    vendorSignIn: "GitHub Copilot OAuth / COPILOT_GITHUB_TOKEN / GITHUB_TOKEN",
+    baseline: "1.0.125 / 1.580.1",
+    vendorSignIn: "copilot login / COPILOT_GITHUB_TOKEN / GITHUB_TOKEN",
     sampleRef: "nd-delegate (Auto / Account default)",
   },
 ];

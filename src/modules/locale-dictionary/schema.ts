@@ -25,6 +25,13 @@ export const SubstrateShotIdSchema = z.enum([
 ]);
 export type SubstrateShotId = z.infer<typeof SubstrateShotIdSchema>;
 
+export const StewardShotIdSchema = z.enum([
+  "tui-picker",
+  "tui-delegation",
+  "v080-rpc-vault",
+]);
+export type StewardShotId = z.infer<typeof StewardShotIdSchema>;
+
 export const HarnessIdSchema = z.enum([
   "devin",
   "antigravity",
@@ -121,6 +128,11 @@ export const PortalDictionarySchema = z.strictObject({
       "control-center": MediaCaptionSchema,
       extensions: MediaCaptionSchema,
     }),
+    stewardShots: z.strictObject({
+      "tui-picker": MediaCaptionSchema,
+      "tui-delegation": MediaCaptionSchema,
+      "v080-rpc-vault": MediaCaptionSchema,
+    }),
   }),
   home: z.strictObject({
     hero: z.strictObject({
@@ -153,12 +165,18 @@ export const PortalDictionarySchema = z.strictObject({
       comparison: z.strictObject({
         legacyTitle: z.string(),
         legacyVersion: z.string(),
+        legacyMetric: z.string(),
         legacyPoints: z.array(z.string()),
         currentTitle: z.string(),
         currentVersion: z.string(),
         currentPoints: z.array(z.string()),
       }),
       tosBanner: z.strictObject({
+        badge: z.string(),
+        title: z.string(),
+        body: z.string(),
+      }),
+      holTrust: z.strictObject({
         badge: z.string(),
         title: z.string(),
         body: z.string(),
@@ -170,6 +188,12 @@ export const PortalDictionarySchema = z.strictObject({
       body: z.string(),
       harnessesTabLabel: z.string(),
       teamModeTabLabel: z.string(),
+      specLabels: z.strictObject({
+        providerId: z.string(),
+        subagent: z.string(),
+        sampleRef: z.string(),
+        isolation: z.string(),
+      }),
       harnesses: z.array(
         z.strictObject({
           id: HarnessIdSchema,
@@ -295,6 +319,30 @@ export const PortalDictionarySchema = z.strictObject({
     hero: HeadlineSchema.extend({
       installCommand: z.string(),
       installNote: z.string(),
+      metrics: z.strictObject({
+        harnesses: z.string(),
+        runtimeDeps: z.string(),
+        protectedAnchors: z.string(),
+        holScan: z.string(),
+      }),
+    }),
+    showcase: z.strictObject({
+      eyebrow: z.string(),
+      heading: z.string(),
+      body: z.string(),
+      expandPlate: z.string(),
+      tabs: z.array(
+        z.strictObject({
+          id: z.enum(["rpc", "isolation", "bridge"]),
+          label: z.string(),
+          badge: z.string(),
+          title: z.string(),
+          summary: z.string(),
+          bullets: z.array(z.string()),
+          codeLabel: z.string(),
+          codeSample: z.string(),
+        }),
+      ),
     }),
     matrix: z.strictObject({
       eyebrow: z.string(),
@@ -304,6 +352,7 @@ export const PortalDictionarySchema = z.strictObject({
         provider: z.string(),
         delegate: z.string(),
         aliases: z.string(),
+        isolation: z.string(),
         resolution: z.string(),
         baseline: z.string(),
         signIn: z.string(),
@@ -314,6 +363,13 @@ export const PortalDictionarySchema = z.strictObject({
       heading: z.string(),
       body: z.string(),
       anchorsCountLabel: z.string(),
+      homeTailsLabel: z.string(),
+      holBadge: z.string(),
+      probe: z.strictObject({
+        inLabel: z.string(),
+        ruleLabel: z.string(),
+        decision: z.string(),
+      }),
       anchorsSample: z.array(z.string()),
       rules: z.array(
         z.strictObject({
@@ -338,6 +394,8 @@ export const PortalDictionarySchema = z.strictObject({
       body: z.string(),
       snippetTitle: z.string(),
       snippetJson: z.string(),
+      credentialGuardTitle: z.string(),
+      credentialGuardBody: z.string(),
       disableTitle: z.string(),
       disableBody: z.string(),
       disableJson: z.string(),

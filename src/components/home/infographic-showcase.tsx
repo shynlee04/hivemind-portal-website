@@ -5,7 +5,7 @@ import { useState } from "react";
 import { MediaLightbox } from "@/components/media-lightbox";
 import type { InfographicId, PortalDictionary } from "@/modules/locale-dictionary";
 import { getInfographicById } from "@/modules/media-catalog";
-import styles from "./home.module.css";
+import styles from "./home-media-compliance.module.css";
 
 export function InfographicShowcase({
   infographics,
@@ -25,7 +25,7 @@ export function InfographicShowcase({
   return (
     <section className="band band-sheet" data-testid="infographic-showcase">
       <div className="container">
-        <div className={styles.bandHeadRow}>
+        <div className="band-head-row">
           <div>
             <p className="section-kicker">{infographics.eyebrow}</p>
             <h2 className="section-heading">{infographics.heading}</h2>
@@ -42,7 +42,6 @@ export function InfographicShowcase({
           </button>
         </div>
 
-        {/* Clean horizontal architectural plate index */}
         <div
           className={styles.plateTabs}
           role="tablist"
@@ -68,7 +67,6 @@ export function InfographicShowcase({
           })}
         </div>
 
-        {/* Light-ground technical blueprints sitting naturally on crisp studio paper */}
         <figure className={styles.plateStage} data-testid="infographic-stage">
           <div className={styles.plateFrame}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

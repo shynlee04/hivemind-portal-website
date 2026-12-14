@@ -120,7 +120,7 @@ function configSnippetAnswer(
       '"harnesses": { "claude-acp": { "bridge": "same-provider" } }',
     ],
     cursor: [
-      '"harnesses": { "cursor": { "bin": "grok", "bridge": true } }',
+      '"harnesses": { "cursor": { "bin": "grok", "bridge": "same-provider-auto" } }',
     ],
     "github-copilot-acp": [
       '"harnesses": { "github-copilot": { "runtimeVariant": "cli" } }',
@@ -149,37 +149,23 @@ function configSnippetAnswer(
 function retiredMigrationAnswer(
   copy: ConsoleCopy,
   retiredCommand: string,
-  category: "hosted" | "quarantined" | "delegate" | "setup",
+  ...[category, cli]:
+    | ["hosted" | "quarantined" | "delegate" | "setup" | "factory" | "oauthLegacy"]
+    | ["cliArgs", "steward" | "copilot"]
 ): CommandAnswer {
   const m = copy.retiredMigration;
-  const summaryMap = {
-    hosted: m.hostedSummary,
-    quarantined: m.quarantinedSummary,
-    delegate: m.delegateSummary,
-    setup: m.setupSummary,
-  } as const;
-  const replaceMap = {
-    hosted: m.hostedReplace,
-    quarantined: m.quarantinedReplace,
-    delegate: m.delegateReplace,
-    setup: m.setupReplace,
-  } as const;
-  const whyMap = {
-    hosted: m.hostedWhy,
-    quarantined: m.quarantinedWhy,
-    delegate: m.delegateWhy,
-    setup: m.setupWhy,
-  } as const;
+  const { summary, replace, why } =
+    category === "cliArgs" ? m[category][cli] : m[category];
 
   return {
     kind: "retired-migration",
     retiredCommand,
     title: `${m.titlePrefix}${retiredCommand}`,
-    summary: summaryMap[category],
+    summary,
     lines: [
       { tone: "muted", label: m.labels.retired, text: retiredCommand },
-      { tone: "ok", label: m.labels.replaceWith, text: replaceMap[category] },
-      { tone: "plan", label: m.labels.why, text: whyMap[category] },
+      { tone: "ok", label: m.labels.replaceWith, text: replace },
+      { tone: "plan", label: m.labels.why, text: why },
     ],
   };
 }
@@ -198,6 +184,19 @@ export function interpretCommand(input: string, locale: Locale): CommandAnswer {
   }
 
   const lower = trimmed.toLowerCase();
+
+  if (/^create[D]evinPlugin$/i.test(trimmed)) {
+    return retiredMigrationAnswer(copy, trimmed, "factory");
+  }
+  if (/^(?:npx\s+hmoc-steward-acp\s+)?(preview|apply)$/i.test(trimmed)) {
+    return retiredMigrationAnswer(copy, trimmed, "cliArgs", "steward");
+  }
+  if (/copilot\s+a[u]th\s+login/i.test(trimmed)) {
+    return retiredMigrationAnswer(copy, trimmed, "cliArgs", "copilot");
+  }
+  if (/oauth-[e]nterprise/i.test(trimmed)) {
+    return retiredMigrationAnswer(copy, trimmed, "oauthLegacy");
+  }
 
   // CLI commands
   if (lower.includes("hmoc-steward-acp") && lower.includes("--diagnostics")) {

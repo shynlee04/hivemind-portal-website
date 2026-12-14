@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock } from "lucide-react";
+import { Lock, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./steward.module.css";
@@ -18,7 +18,7 @@ export function PermissionMediator({
   const activeRule = security.rules[selectedRuleIndex] ?? security.rules[0]!;
 
   return (
-    <section className="band band-canvas" data-testid="foreign-permission-mediator">
+    <section className="band band-sheet" data-testid="foreign-permission-mediator">
       <div className="container">
         <p className="section-kicker">{security.eyebrow}</p>
         <h2 className="section-heading">{security.heading}</h2>
@@ -29,6 +29,17 @@ export function PermissionMediator({
             <div className={styles.anchorHead}>
               <Lock size={16} aria-hidden="true" className={styles.lockIcon} />
               <span className={styles.anchorCount}>{security.anchorsCountLabel}</span>
+            </div>
+
+            <div className={styles.securityMetaRow}>
+              <code className={styles.homeTailsTag}>{security.homeTailsLabel}</code>
+              <span
+                className={styles.holVerifiedPill}
+                data-testid="security-hol-badge"
+              >
+                <ShieldCheck size={14} aria-hidden="true" />
+                <span>{security.holBadge}</span>
+              </span>
             </div>
 
             <div
@@ -56,12 +67,12 @@ export function PermissionMediator({
 
             <div className={styles.anchorReadout} data-testid="anchor-probe-readout">
               <div className={styles.probeLine}>
-                <span className={styles.probeDir}>IN</span>
+                <span className={styles.probeDir}>{security.probe.inLabel}</span>
                 <code>session/request_permission({selectedAnchor})</code>
               </div>
               <div className={styles.probeDecision}>
-                <span className={styles.probeAllow}>HOST RULE</span>
-                <span>OpenCode PermissionTable — Deny beats *:* allow</span>
+                <span className={styles.probeAllow}>{security.probe.ruleLabel}</span>
+                <span>{security.probe.decision}</span>
               </div>
             </div>
           </div>

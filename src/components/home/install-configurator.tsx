@@ -8,7 +8,7 @@ import {
   type PluginChoice,
 } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
-import styles from "./home.module.css";
+import styles from "./home-install-ledger.module.css";
 
 const PLUGIN_CHOICES: ReadonlyArray<PluginChoice> = [
   "steward",
@@ -46,7 +46,6 @@ export function InstallConfigurator({
           <p className="section-body">{install.body}</p>
         </div>
 
-        {/* Physical obsidian terminal instrument floating over studio daylight */}
         <div className={styles.installConsole} data-testid="install-builder-panel">
           <div className={styles.installConsoleHead}>
             <h3 className={styles.installConsoleTitle}>{install.dialogTitle}</h3>

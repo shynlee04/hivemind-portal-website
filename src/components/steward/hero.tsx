@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
-import { PRODUCTS } from "@/modules/ecosystem";
+import { HARNESSES, PRODUCTS } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
 import { getStewardShotById } from "@/modules/media-catalog";
 import styles from "./steward.module.css";
@@ -72,25 +72,29 @@ export function StewardHero({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={tuiPicker.path}
-              alt="OpenCode V2 TUI model picker showing all five native ACP harnesses registered by Steward 0.7.1"
+              alt={dict.common.stewardShots["tui-picker"].alt}
               width={tuiPicker.width}
               height={tuiPicker.height}
               className={styles.windowImg}
             />
           </div>
 
-          <dl className={styles.heroMetrics}>
+          <dl className={styles.heroMetrics} data-testid="steward-hero-metrics">
             <div className={styles.heroMetric}>
-              <dt>Active Harnesses</dt>
-              <dd>5</dd>
+              <dt>{hero.metrics.harnesses}</dt>
+              <dd>{HARNESSES.length}</dd>
             </div>
             <div className={styles.heroMetric}>
-              <dt>Runtime Deps</dt>
+              <dt>{hero.metrics.runtimeDeps}</dt>
               <dd>{PRODUCTS.steward.runtimeDeps}</dd>
             </div>
             <div className={styles.heroMetric}>
-              <dt>Protected Anchors</dt>
+              <dt>{hero.metrics.protectedAnchors}</dt>
               <dd>{PRODUCTS.steward.protectedAnchors}</dd>
+            </div>
+            <div className={styles.heroMetric}>
+              <dt>{hero.metrics.holScan}</dt>
+              <dd>{PRODUCTS.steward.holScanScore}</dd>
             </div>
           </dl>
         </div>

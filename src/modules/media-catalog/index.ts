@@ -15,7 +15,7 @@ export type SubstrateShotId =
   | "control-center"
   | "extensions";
 
-export type StewardShotId = "tui-picker" | "tui-delegation";
+export type StewardShotId = "tui-picker" | "tui-delegation" | "v080-rpc-vault";
 
 export type BrandMediaId = "og-portal";
 
@@ -138,6 +138,13 @@ export const STEWARD_SCREENSHOTS: ReadonlyArray<MediaAsset<StewardShotId>> = [
     width: 2560,
     height: 1440,
     aspectRatio: "2560 / 1440",
+  },
+  {
+    id: "v080-rpc-vault",
+    path: "/media/steward/080-rpc-and-multi-account-vault.png",
+    width: 1376,
+    height: 768,
+    aspectRatio: "1376 / 768",
   },
 ];
 

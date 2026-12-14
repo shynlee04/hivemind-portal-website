@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
 import { getSubstrateShotById } from "@/modules/media-catalog";
-import styles from "./home.module.css";
+import styles from "./home-media-compliance.module.css";
 
 export function SubstratePreview({
   substratePreview,
@@ -28,7 +28,7 @@ export function SubstratePreview({
   return (
     <section className="band band-instrument" data-testid="substrate-preview">
       <div className="container">
-        <div className={styles.bandHeadRow}>
+        <div className="band-head-row">
           <div>
             <p className="section-kicker">{substratePreview.eyebrow}</p>
             <h2 className="section-heading">{substratePreview.heading}</h2>

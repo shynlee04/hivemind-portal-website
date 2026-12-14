@@ -6,11 +6,11 @@
     "pages": {
       "home": {
         "title": "Hivemind — Năm coding agent ACP ngay trong OpenCode V2",
-        "description": "Steward 0.7.1 đưa Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot vào OpenCode V2 chỉ với 3 runtime dependency. Substrate bổ sung bộ nhớ cục bộ ~/.hivemind/ ngoài git."
+        "description": "Steward 0.8.0 đưa Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot vào thẳng OpenCode V2 (2.5.1) qua @opencode/plugin/rpc với 3 runtime dependency và kho tài khoản cô lập. Substrate bổ sung mặt phẳng bộ nhớ cục bộ ~/.hivemind/."
       },
       "steward": {
-        "title": "Steward 0.7.1 — Harness-as-Model cho OpenCode V2",
-        "description": "Năm CLI chính thức nguyên bản qua ACP, tự động nhận diện không cần setup, đồng bộ đa tài khoản /connect và 48 neo quyền được bảo vệ."
+        "title": "Steward 0.8.0 — Harness-as-Model cho OpenCode V2",
+        "description": "Năm CLI chính thức nguyên bản qua ACP, đồng nhất TUI/GUI trên @opencode/plugin/rpc, kho tài khoản cô lập 0o700, 61 neo quyền được bảo vệ và điểm quét HOL 100/100."
       },
       "substrate": {
         "title": "Substrate — Bộ nhớ đa harness cục bộ cho OpenCode V2",
@@ -44,33 +44,33 @@
     "infographics": {
       "overview": {
         "title": "Tổng quan Harness-as-Model",
-        "caption": "Năm CLI ACP chính thức đăng ký thành provider gốc trong OpenCode V2 với cơ chế tự nhận diện 0 prompt frame.",
-        "alt": "Sơ đồ kiến trúc minh họa OpenCode V2 Host kết nối qua hmoc-steward-acp tới Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot."
+        "caption": "Năm CLI ACP chính thức đăng ký thành provider gốc trong OpenCode V2 (2.5.1) qua @opencode/plugin/rpc với cơ chế tự nhận diện 0 prompt frame và ranh giới đầu vào chỉ nhận văn bản.",
+        "alt": "Sơ đồ kiến trúc minh họa OpenCode V2 2.5.1 Host kết nối qua hmoc-steward-acp@0.8.0 và @opencode/plugin/rpc tới Devin 3000.16.16, Antigravity agy 1.5.30, Claude Agent ACP 0.117.1, Cursor 2026.12.10 / Grok Build và GitHub Copilot 1.0.125 / 1.580.1."
       },
       "architecture": {
         "title": "Trục ACP Chuẩn 4 Tầng",
-        "caption": "Ranh giới import hướng vào tách biệt adapter ACP v1 stdio khỏi OpenCode runtime và mã legacy cách ly.",
-        "alt": "Sơ đồ 4 tầng Canonical ACP Spine minh họa luồng import hướng vào giữa UI Surfaces, Harness Wire Adapters, Neutral Core Domain và Canonical ACP v2 Preview Contract."
+        "caption": "Ranh giới import hướng vào tách biệt bề mặt UI @opencode/plugin/rpc cô lập phía client, năm adapter dùng kho tài khoản riêng, lõi telemetry/phân quyền trung lập và createStewardAcpPlugin.",
+        "alt": "Sơ đồ 4 tầng Canonical ACP Spine minh họa luồng import hướng vào giữa bề mặt TUI và Desktop cô lập phía client, 5 harness adapter dùng WorkspaceEnginePool, lõi ForeignPermissionMediator và createStewardAcpPlugin với thư mục legacy/ được cách ly."
       },
       "quickstart": {
         "title": "Bắt đầu nhanh không cần setup",
-        "caption": "Quét điều kiện đọc-chỉ, gắn cấu hình toàn cục hoặc dự án, giữ nguyên đăng nhập vendor và chọn model trong OpenCode.",
-        "alt": "Hướng dẫn nhanh 4 bước: Check Prerequisites, Install Plugin, Vendor Sign-In và Auto-Discover and Run."
+        "caption": "Quét đọc-chỉ OpenCode 2.5.1 cùng cả năm CLI, gắn cấu hình toàn cục hoặc dự án, xác minh đăng nhập hãng không tốn prompt frame và chạy ngay trong OpenCode.",
+        "alt": "Hướng dẫn nhanh 4 bước cho Steward 0.8.0: Check Prerequisites, Wire Plugin, Vendor Sign-In với verifyManualAuth và Auto-Discover and Run."
       },
       "execution": {
-        "title": "Phiên gốc, Subagent & Tính liên tục",
-        "caption": "Provider toàn phiên, builtin subagent delegate (ánh xạ ses_fsub*), cầu nối MCP opencode_subagent và /compact nhận thức barrier.",
-        "alt": "Sơ đồ thực thi đối chiếu Mode A toàn phiên và Mode B builtin subagent phía trên OpenCode Continuity and Compaction Engine."
+        "title": "Phiên gốc, Subagent & Cầu nối SSE",
+        "caption": "Provider toàn phiên dùng LanguageModelV3Usage và khởi tạo nguội 120k ký tự, kết hợp phiên con ses_fsub* và cầu nối loopback SSE MCP chế độ same-provider-auto đã gia cố.",
+        "alt": "Sơ đồ thực thi đối chiếu phiên gốc Mode A với LanguageModelV3Usage và /compact nhận thức barrier với subagent ses_fsub* Mode B cùng cầu nối SSE MCP 127.0.0.1 đã gia cố."
       },
       "security": {
         "title": "Quyền do Host kiểm soát & Phòng thủ",
-        "caption": "ForeignPermissionMediator giữ 48 neo quyền trên *:* allow, lưu lệnh shell khớp nguyên văn, khóa đường dẫn realpath và lọc biến môi trường.",
-        "alt": "Sơ đồ bảo mật trình bày Foreign Ask Routing, Action Normalization, ForeignPermissionMediator, Host Policy và khóa vùng workspace."
+        "caption": "ForeignPermissionMediator giữ 61 neo quyền cùng 13 đuôi đường dẫn home chính xác trên *:* allow, khóa đường dẫn realpath nghiêm ngặt, lọc biến môi trường cô lập và đạt điểm HOL 100/100.",
+        "alt": "Sơ đồ kiến trúc bảo mật minh họa ForeignPermissionMediator thực thi 61 PROTECTED_PERMISSION_ANCHORS, 13 PROTECTED_HOME_EXACT_TAILS, giới hạn realpath 40 bước, kiểm tra khóa bí mật fail-closed và điểm HOL AI Plugin Scanner 100/100 với 0 phát hiện."
       },
       "cheatsheet": {
-        "title": "Bảng tra nhanh cho người vận hành",
-        "caption": "Đủ 5 provider ID, delegate agent, cờ CLI chẩn đoán, giao diện /acp-harnesses, tùy chọn opencode.json và cách tắt bằng dấu gạch ngang.",
-        "alt": "Bảng tra nhanh liệt kê 5 provider đang hoạt động, các lệnh CLI và slash command, tùy chọn opencode.json và cách tắt plugin an toàn."
+        "title": "Bảng tra nhanh & Bề mặt vận hành",
+        "caption": "Đủ 5 chuẩn phiên bản provider 0.8.0, sơ đồ kho cô lập theo tài khoản, lệnh CLI chẩn đoán, /acp-harnesses kiểm soát theo năng lực, cầu nối same-provider-auto và cú pháp tắt an toàn.",
+        "alt": "Bảng tra nhanh liệt kê đủ 5 provider Steward 0.8.0, sơ đồ cô lập, các lệnh CLI và slash command, tùy chọn cầu nối trong opencode.json và cách tắt plugin bằng dấu gạch ngang."
       }
     },
     "substrateShots": {
@@ -109,71 +109,88 @@
         "caption": "Steward và Substrate hoạt động cùng nhau trong mục Settings > Extensions > Plugins của OpenCode V2.",
         "alt": "Ảnh chụp Settings Extensions của OpenCode V2 cho thấy hivemind-steward-oc-devin và hivemind-substrate đang bật cùng lúc."
       }
+    },
+    "stewardShots": {
+      "tui-picker": {
+        "title": "Bộ chọn Model TUI của OpenCode V2",
+        "caption": "Cả năm ACP harness đang hoạt động của Steward 0.8.0 được đăng ký trực tiếp trong bộ chọn model gốc của OpenCode V2.",
+        "alt": "Bộ chọn model TUI của OpenCode V2 hiển thị đủ năm ACP harness gốc do Steward 0.8.0 đăng ký"
+      },
+      "tui-delegation": {
+        "title": "Lượt ủy quyền Subagent gốc",
+        "caption": "Các lượt phiên con từ harness ngoài được chiếu thẳng lên transcript ses_fsub* gốc của OpenCode dưới luật phân quyền của host.",
+        "alt": "OpenCode V2 TUI hiển thị một lượt ủy quyền ACP subagent được chiếu gọn vào transcript gốc"
+      },
+      "v080-rpc-vault": {
+        "title": "@opencode/plugin/rpc & Kho tài khoản cô lập 0.8.0",
+        "caption": "STEWARD_PROVIDER_RPC (19 phương thức) kết nối bề mặt TUI và Desktop cô lập phía client với kho harness theo tài khoản chuẩn quyền 0o700/0o600.",
+        "alt": "Bản vẽ kiến trúc hai cột minh họa @opencode/plugin/rpc với các thao tác UI khóa theo ACP-V2-47 đặt cạnh kho tài khoản 0o700 và WorkspaceEnginePool trên cả năm harness."
+      }
     }
   },
   "home": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 — OpenCode V2",
-      "accessibleHeadline": "Năm coding agent ACP trong một terminal gốc kèm bộ nhớ cục bộ ngoài repo",
+      "eyebrow": "hmoc-steward-acp@0.8.0 — OpenCode V2 (2.5.1)",
+      "accessibleHeadline": "Năm coding agent ACP trong một terminal gốc kèm bộ nhớ đa harness cục bộ",
       "line1": "Năm coding agent.",
       "line2": "Một terminal gốc.",
-      "support": "Steward 0.7.1 đưa Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot vào thẳng OpenCode V2 với đúng ba runtime dependency. Substrate bổ sung bộ nhớ cục bộ ~/.hivemind/ xuyên suốt mọi nhánh code.",
+      "support": "Steward 0.8.0 đưa Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build và GitHub Copilot vào OpenCode V2 (2.5.1) qua @opencode/plugin/rpc với ba runtime dependency, kho tài khoản cô lập 0o700 và cầu nối SSE MCP chế độ same-provider-auto đã gia cố. Substrate bổ sung bộ nhớ cục bộ ~/.hivemind/ xuyên suốt mọi nhánh code.",
       "primary": "Cấu hình cài đặt",
-      "watchDemo": "Xem video demo 0.7.1",
+      "watchDemo": "Xem video demo thực tế",
       "github": "Mã nguồn GitHub",
       "stewardLink": "Khám phá Steward",
       "substrateLink": "Khám phá Substrate",
-      "topologyLabel": "Kiến trúc tầng ACP & Bộ nhớ",
-      "topologyHint": "Chọn từng tầng hoặc harness để xem luồng định tuyến, xác thực và cô lập",
+      "topologyLabel": "Kiến trúc tầng ACP & Control Plane",
+      "topologyHint": "Chọn từng tầng hoặc module harness để xem luồng định tuyến, xác thực và cô lập",
       "topologyNodes": [
         {
           "id": "opencode",
           "label": "OpenCode V2",
-          "sublabel": "Nhân Host v2.4.5",
+          "sublabel": "2.5.1 Host · @opencode/plugin/rpc",
           "group": "host",
-          "detail": "Nắm giữ toàn bộ phiên gốc và phiên con, diff, đăng nhập đa tài khoản /connect, nén /compact và bảng PermissionTable tối cao."
+          "detail": "Nắm giữ toàn bộ phiên gốc và phiên con, diff, đồng bộ đa tài khoản /connect, liên tục /compact, STEWARD_PROVIDER_RPC (19 phương thức) và bảng PermissionTable tối cao."
         },
         {
           "id": "devin",
           "label": "Devin",
-          "sublabel": "devin acp (3000.16.16)",
+          "sublabel": "devin 3000.16.16 · xdg-all",
           "group": "harness",
-          "detail": "Chạy toàn phiên hoặc subagent devin-delegate có thể nối tiếp nhờ devin auth login gốc và session/load."
+          "detail": "Chạy toàn phiên hoặc subagent devin-delegate có thể nối tiếp nhờ devin auth login gốc, ACP in-process và kho tài khoản cô lập xdg-all chuẩn 0o700."
         },
         {
           "id": "antigravity",
           "label": "Antigravity",
-          "sublabel": "agy 1.5.25 + bản 1.4.3",
+          "sublabel": "agy 1.5.30 · agy-dual",
           "group": "harness",
-          "detail": "Vận hành gemini-4-neon#xhigh và gemini-4-hydrogen#xhigh qua ACP chính thức, không OAuth shim, an toàn theo ToS Section 6."
+          "detail": "Vận hành gemini-4-neon#xhigh và gemini-4-hydrogen#xhigh qua ACP chính thức (kèm bản dự phòng 1.4.3 được quản lý trên macOS/Win), đăng nhập Google hợp nhất và kho cô lập agy-dual."
         },
         {
           "id": "claude-acp",
           "label": "Claude Agent ACP",
-          "sublabel": "claude-agent-acp 0.115.0",
+          "sublabel": "claude-acp 0.117.1 · claude-config-dir",
           "group": "harness",
-          "detail": "Tự tìm CLAUDE_ACP_BIN, claude-agent-acp cục bộ hoặc chạy dự phòng npx @agentclientprotocol/claude-agent-acp@0.115.0 ghim sẵn."
+          "detail": "Tự tìm CLAUDE_ACP_BIN, claude-agent-acp cục bộ hoặc chạy dự phòng npx @agentclientprotocol/claude-agent-acp@0.117.1 ghim sẵn trong kho claude-config-dir chuẩn 0o700."
         },
         {
           "id": "cursor",
           "label": "Cursor / Grok Build",
-          "sublabel": "Grok Build 2.x",
+          "sublabel": "cursor 2026.12.10 · cursor-grok-xdg",
           "group": "harness",
-          "detail": "Gộp các alias cursor, grok-build và grok về cùng một provider kèm tách tài khoản bằng GROK_HOME."
+          "detail": "Hợp nhất các alias cấu hình cursor, grok-build và grok cho Cursor Agent 2026.12.10 và Grok Build cùng kho tài khoản cô lập cursor-grok-xdg."
         },
         {
           "id": "copilot",
           "label": "GitHub Copilot",
-          "sublabel": "github-copilot-acp 1.0.121",
+          "sublabel": "copilot 1.0.125 / 1.580.1 · copilot-home-xdg",
           "group": "harness",
-          "detail": "Giữ nguyên github-copilot sẵn có của OpenCode và hiển thị trung thực Auto / Account default trên gói Free 0-model."
+          "detail": "Giữ nguyên provider github-copilot sẵn có của OpenCode, dùng copilot login gốc trong kho copilot-home-xdg và hiển thị trung thực Auto / Account default với tài khoản Free 0-model."
         },
         {
           "id": "agents",
           "label": ".opencode/agents",
-          "sublabel": "Cầu nối opencode_subagent",
+          "sublabel": "SSE MCP same-provider-auto",
           "group": "agent",
-          "detail": "Cầu nối MCP loopback cho phép harness ngoài gọi ngược các agent .opencode/agents/*.md và worker tạo ảnh song song."
+          "detail": "Cầu nối SSE MCP 127.0.0.1 đã gia cố (Bearer 256-bit, trần 1 MiB, độ sâu tối đa 2) giúp harness ngoài gọi an toàn các chuyên gia .opencode/agents/*.md gốc."
         },
         {
           "id": "substrate",
@@ -185,101 +202,113 @@
       ]
     },
     "compliance": {
-      "eyebrow": "Từ 0.6.x sang 0.7.1",
+      "eyebrow": "Từ 0.6.x sang 0.8.0",
       "heading": "Chúng tôi xóa sạch lớp bọc TUI tự chế, chỉ giữ lại đường truyền.",
-      "body": "Bản 0.6.x từng phải gồng gánh các phiên hosted tự chế cùng 11 runtime dependency. Sang 0.7.1, Steward rút gọn còn đúng 3 dependency, trả toàn bộ phiên về tay OpenCode và mở 100% mã nguồn MIT.",
+      "body": "Steward 0.6.x từng phải gồng gánh các phiên hosted tự chế cùng 11 runtime dependency. Bản 0.8.0 giữ nguyên đúng ba runtime dependency nhưng bổ sung đồng nhất UI qua @opencode/plugin/rpc, kho tài khoản cô lập 0o700, 61 neo quyền bảo vệ và điểm quét bảo mật HOL 100/100.",
       "comparison": {
         "legacyTitle": "Mô hình 0.6.x cũ",
         "legacyVersion": "Đã nghỉ hưu",
+        "legacyMetric": "11",
         "legacyPoints": [
-          "11 runtime dependency cùng hàng loạt slash command tự chế",
+          "11 runtime dependency cùng hàng loạt slash command phiên hosted tự chế",
           "Giao diện song song xung đột với transcript và phím tắt gốc của OpenCode",
-          "Cần wizard cài đặt thủ công và bộ tool doctor/delegate rời rạc"
+          "Cần wizard cài đặt thủ công, dùng chung credential môi trường và lớp doctor/delegate rời rạc"
         ],
-        "currentTitle": "0.7.1 Harness-as-Model",
+        "currentTitle": "0.8.0 Harness-as-Model",
         "currentVersion": "Đang chạy trên npm (MIT)",
         "currentPoints": [
           "Đúng 3 runtime dependency (@opencode/client, diff, jsonc-parser), 0 effect khi chạy",
-          "Tự nhận diện lúc khởi động qua session/new giới hạn với 0 prompt frame",
-          "Công khai toàn bộ mã nguồn MIT tại github.com/shynlee04/hmoc-steward-acp"
+          "@opencode/plugin/rpc (19 phương thức) với đồng nhất TUI/GUI khóa theo ACP-V2-47 và kho tài khoản 0o700",
+          "61 neo quyền bảo vệ + 13 đuôi home chính xác, bộ test công khai 159/159 trên 3 hệ điều hành, mã nguồn MIT trên GitHub"
         ]
       },
       "tosBanner": {
         "badge": "Antigravity ToS Mục 6 (02/12/2026)",
         "title": "Chỉ chạy CLI chính thức nguyên bản. Không OAuth shim, không lo khóa tài khoản.",
-        "body": "Các trình rút trích OAuth lậu, proxy API thô và công cụ xoay vòng quota pool đã liên tục dính lệnh khóa 403 PERMISSION_DENIED trên cả tài khoản chính. Steward chỉ chạy CLI chính thức của từng hãng qua chuẩn ACP, MCP, skills và hooks."
+        "body": "Các trình rút trích OAuth lậu, proxy API thô và công cụ xoay vòng quota pool đã liên tục dính lệnh khóa 403 PERMISSION_DENIED trên cả tài khoản chính. Steward chỉ chạy CLI chính thức nguyên bản của từng hãng qua chuẩn ACP, MCP, skills và hooks."
+      },
+      "holTrust": {
+        "badge": "HOL AI Plugin Scanner · 100/100",
+        "title": "Không có phát hiện bảo mật nào trên plugin 0.8.0 phát hành.",
+        "body": "Đạt 100/100 trên HOL AI Plugin Scanner (0 phát hiện), được hậu thuẫn bởi 61 PROTECTED_PERMISSION_ANCHORS, 13 PROTECTED_HOME_EXACT_TAILS, kiểm tra khóa bí mật fail-closed và CI 3 hệ điều hành ghim SHA 40 ký tự."
       }
     },
     "orchestration": {
       "eyebrow": "Harness và Điều phối đa hãng",
       "heading": "Chọn bất kỳ hãng nào làm phiên chính, gọi chéo phần còn lại.",
-      "body": "Đổi model ngay giữa phiên OpenCode hoặc gán từng file .opencode/agents/*.md sang vendor khác mà không làm gãy transcript, diff hay nén /compact.",
+      "body": "Đổi model ngay giữa phiên OpenCode 2.5.1 hoặc gán từng chuyên gia .opencode/agents/*.md sang hãng khác mà không làm gãy transcript, diff, kho cô lập hay nén /compact.",
       "harnessesTabLabel": "Năm harness chính thức",
       "teamModeTabLabel": "Chế độ đội đa hãng",
+      "specLabels": {
+        "providerId": "Provider ID",
+        "subagent": "Subagent",
+        "sampleRef": "Mẫu tham chiếu",
+        "isolation": "Kho cô lập"
+      },
       "harnesses": [
         {
           "id": "devin",
-          "summary": "Devin CLI chính thức (devin acp, chuẩn 3000.16.16) hoạt động cả ở phiên gốc lẫn subagent devin-delegate có thể nối tiếp.",
+          "summary": "Devin CLI chính thức (devin 3000.16.16) hoạt động cả ở phiên gốc lẫn subagent devin-delegate nối tiếp được, với kho cô lập xdg-all.",
           "highlights": [
-            "Thứ tự tìm: harnesses.devin.bin -> DEVIN_BIN -> devin acp",
-            "Đăng nhập: devin auth login gốc, không lưu bí mật vào opencode.json",
-            "Liên tục: lưu SessionBindingDocument và khôi phục qua session/load"
+            "Thứ tự tìm: harnesses.devin.bin -> DEVIN_BIN -> devin acp (--process-model in-process)",
+            "Đăng nhập & kho: devin auth login gốc trong kho xdg-all chuẩn 0o700, không lưu bí mật vào opencode.json",
+            "Liên tục: lưu bền vững SessionBindingDocument, khôi phục session/load và khởi tạo nguội 120k ký tự"
           ]
         },
         {
           "id": "antigravity",
-          "summary": "Antigravity CLI chính thức (agy 1.5.25) kèm server dự phòng 1.4.3 đã kiểm chứng cho cả macOS và Windows.",
+          "summary": "Antigravity CLI chính thức (agy 1.5.30) kèm bản dự phòng 1.4.3 được quản lý đã kiểm chứng (macOS/Win) và gói lưu trữ Linux 1.5.2 dưới kho cô lập agy-dual.",
           "highlights": [
-            "Thứ tự tìm: AGY_ACP_BIN -> harnesses.antigravity.bin -> agy acp -> bản 1.4.3 sẵn có",
-            "Đăng nhập: agy sign-in, ACP authenticate, /connect hoặc GEMINI_API_KEY",
-            "Subagent: phiên con nội bộ ánh xạ gọn lên lượt chạy ses_fsub* gốc"
+            "Thứ tự tìm: AGY_ACP_BIN -> harnesses.antigravity.bin -> agy acp -> gói dự phòng 1.4.3 / 1.5.2",
+            "Đăng nhập & dự phòng: tài khoản Google hợp nhất (Personal hoặc Enterprise), /connect hoặc GEMINI_API_KEY kèm dự phòng gemini-4-hydrogen#xhigh",
+            "Subagent: phiên con nội bộ ánh xạ gọn lên lượt chạy ses_fsub* gốc dưới luật phân quyền của host"
           ]
         },
         {
           "id": "claude-acp",
-          "summary": "Claude Agent ACP (chuẩn 0.115.0) tự dự phòng bằng npx ghim phiên bản khi máy chưa cài sẵn binary.",
+          "summary": "Claude Agent ACP (chuẩn 0.117.1) tự dự phòng bằng npx ghim phiên bản cùng kho cô lập claude-config-dir cho từng tài khoản.",
           "highlights": [
-            "Thứ tự tìm: CLAUDE_ACP_BIN / CLAUDE_CODE_ACP -> claude-agent-acp -> npx @0.115.0",
+            "Thứ tự tìm: CLAUDE_ACP_BIN / CLAUDE_CODE_ACP -> claude-agent-acp -> npx @agentclientprotocol/claude-agent-acp@0.117.1",
             "Alias cấu hình: hỗ trợ cả claude-acp và claude trong opencode.json",
-            "Đăng nhập: claude auth login hoặc ANTHROPIC_API_KEY cô lập theo CLAUDE_CONFIG_DIR"
+            "Đăng nhập & kho: claude auth login hoặc ANTHROPIC_API_KEY trong kho claude-config-dir chuẩn 0o700"
           ]
         },
         {
           "id": "cursor",
-          "summary": "Hợp nhất Cursor Agent và Grok Build 2.x dưới provider cursor kèm cô lập đa tài khoản bằng GROK_HOME.",
+          "summary": "Hợp nhất Cursor Agent 2026.12.10 và Grok Build dưới provider cursor cùng kho đa tài khoản cô lập cursor-grok-xdg.",
           "highlights": [
             "Thứ tự tìm: CURSOR_AGENT_BIN / GROK_AGENT_BIN -> cursor-agent / agent / grok / ~/.grok/bin/agent-host",
-            "Alias cấu hình: cursor, grok-build và grok",
-            "Đăng nhập: grok login, cursor-agent login, XAI_API_KEY hoặc CURSOR_API_KEY"
+            "Alias cấu hình: cursor, grok-build và grok, tuyệt đối không tự tải về bản chưa kiểm chứng",
+            "Đăng nhập & kho: grok login, cursor-agent login, XAI_API_KEY hoặc CURSOR_API_KEY trong kho cursor-grok-xdg chuẩn 0o700"
           ]
         },
         {
           "id": "github-copilot-acp",
-          "summary": "GitHub Copilot ACP đăng ký dưới ID github-copilot-acp để không đụng provider github-copilot có sẵn của OpenCode.",
+          "summary": "GitHub Copilot ACP (1.0.125 / 1.580.1) đăng ký dưới ID github-copilot-acp để không đụng provider github-copilot sẵn có của OpenCode.",
           "highlights": [
-            "Thứ tự tìm: COPILOT_ACP_BIN -> copilot --acp -> copilot-language-server --acp -> npx ghim sẵn",
-            "Catalog trung thực: gói Free 1.0.121 hiện đúng nd-delegate (Auto / Account default)",
-            "Đăng nhập: GitHub Copilot OAuth, COPILOT_GITHUB_TOKEN hoặc GITHUB_TOKEN"
+            "Thứ tự tìm: COPILOT_ACP_BIN -> copilot --acp -> copilot-language-server --acp -> npx 1.0.125 / 1.580.1",
+            "Catalog trung thực: gói Free Copilot 1.0.125 hiển thị đúng nd-delegate (Auto / Account default) trong kho copilot-home-xdg",
+            "Đăng nhập: copilot login gốc, COPILOT_GITHUB_TOKEN hoặc GITHUB_TOKEN"
           ]
         }
       ],
       "teamMode": {
         "badge": "Ghi hình trực tiếp tháng 12/2026",
         "title": "Antigravity điều phối DeepSeek, OpenAI và dàn tạo ảnh song song trong một phiên OpenCode.",
-        "summary": "Qua cầu nối loopback opencode_subagent MCP của Steward, phiên chính Antigravity gọi thẳng các chuyên gia .opencode/agents/*.md và nhiều worker đồ họa trả kết quả về ngay transcript gốc.",
+        "summary": "Nhờ cầu nối loopback SSE MCP opencode_subagent đã gia cố của Steward (127.0.0.1, Bearer 256-bit, trần độ sâu 2), phiên chính Antigravity gọi thẳng các chuyên gia .opencode/agents/*.md gốc và nhiều worker đồ họa trả kết quả thẳng vào transcript của bạn.",
         "videoLabel": "Xem trọn vẹn video demo",
         "flow": [
           {
             "step": "Bước 1",
             "actor": "OpenCode build",
             "model": "antigravity/gemini-4-neon#xhigh",
-            "output": "Lên kế hoạch và giữ mạch điều phối ngay trong transcript gốc của OpenCode"
+            "output": "Lên kế hoạch và nắm giữ transcript gốc của OpenCode"
           },
           {
             "step": "Bước 2",
-            "actor": "opencode_subagent MCP",
+            "actor": "opencode_subagent SSE MCP",
             "model": "antigravity/gemini-4-hydrogen#xhigh (ses_fsub*)",
-            "output": "Ánh xạ subagent nội bộ của Antigravity vào OpenCode dưới sự kiểm soát quyền của host"
+            "output": "Ánh xạ subagent nội bộ của Antigravity vào OpenCode qua SSE 127.0.0.1 xác thực bằng Bearer"
           },
           {
             "step": "Bước 3",
@@ -291,15 +320,15 @@
             "step": "Bước 4",
             "actor": "image-generator song song",
             "model": "Subagent của Antigravity",
-            "output": "Xuất đồng loạt 6 bản vẽ kiến trúc 1376x768 ngay từ trong phiên làm việc"
+            "output": "Tạo bản vẽ kiến trúc trực tiếp từ phiên đang chạy trong giới hạn độ sâu 2"
           }
         ]
       }
     },
     "infographics": {
       "eyebrow": "Bản vẽ Kiến trúc",
-      "heading": "Sáu sơ đồ kỹ thuật từ mã nguồn 0.7.1.",
-      "body": "Được xuất trực tiếp trong buổi demo đa hãng và rà soát từng chi tiết theo đúng plugin đang phát hành.",
+      "heading": "Sáu sơ đồ kỹ thuật từ mã nguồn 0.8.0.",
+      "body": "Rà soát từng dòng theo đúng plugin 0.8.0 đang phát hành, bề mặt @opencode/plugin/rpc và mô hình phòng thủ 61 neo quyền.",
       "openFullRes": "Xem độ phân giải đầy đủ",
       "items": [
         "overview",
@@ -351,11 +380,11 @@
       "eyebrow": "Cài đặt nhanh",
       "line1": "Chọn plugin bạn cần,",
       "line2": "mở lại OpenCode.",
-      "body": "Lấy đúng chuỗi lệnh cho cấu hình toàn cục hoặc riêng từng dự án. Đăng nhập của hãng nằm gọn trong CLI gốc, không ghi khóa bí mật vào opencode.json.",
+      "body": "Chọn Steward, Substrate hoặc cả hai cho cấu hình toàn cục hay riêng từng dự án. Đăng nhập của hãng nằm gọn trong kho cô lập 0o700 và kho CLI chính thức, không ghi khóa bí mật vào opencode.json.",
       "dialogTitle": "Chuỗi lệnh cài đặt OpenCode V2",
       "pluginLabel": "Plugin",
       "plugins": {
-        "steward": "Steward 0.7.1",
+        "steward": "Steward 0.8.0",
         "substrate": "Substrate",
         "both": "Steward + Substrate"
       },
@@ -366,14 +395,14 @@
       },
       "stepsLabel": "Các lệnh cần chạy",
       "notes": {
-        "stewardGlobal": "Thêm hmoc-steward-acp@0.7.1 vào cấu hình plugin OpenCode toàn cục.",
-        "stewardProject": "Gắn Steward vào ./opencode.json an toàn và giữ nguyên comment JSONC.",
-        "stewardCheck": "Chạy kiểm tra đọc-chỉ cho OpenCode V2 và cả năm CLI của hãng.",
+        "stewardGlobal": "Thêm hmoc-steward-acp@0.8.0 vào cấu hình plugin OpenCode toàn cục.",
+        "stewardProject": "Gắn Steward 0.8.0 vào ./opencode.json an toàn và giữ nguyên comment JSONC.",
+        "stewardCheck": "Chạy kiểm tra đọc-chỉ cho OpenCode 2.5.1 và cả năm CLI của hãng.",
         "substrateGlobal": "Thêm hivemind-substrate vào danh sách plugin OpenCode toàn cục.",
         "substrateProject": "Dán mục này vào ./opencode.json để bật Substrate cho riêng repo hiện tại.",
         "substrateDaemon": "Khởi tạo daemon cục bộ ~/.hivemind/, máy chủ MCP 4 công cụ và tùy chọn bộ 4 kỹ năng.",
         "reload": "Mở lại OpenCode V2 để nạp các plugin vừa cấu hình.",
-        "harnesses": "Tùy chọn: xem lại danh sách harness đã nhận diện, alias và tài khoản /connect."
+        "harnesses": "Tùy chọn: mở /acp-harnesses để kiểm tra kho cô lập, tài khoản /connect và các thao tác kiểm soát theo năng lực."
       }
     },
     "ledger": {
@@ -386,18 +415,18 @@
           "rows": [
             {
               "kind": "Gói npm",
-              "what": "hmoc-steward-acp@0.7.1 (mã nguồn mở MIT)",
-              "value": "3 runtime deps, 0 effect"
+              "what": "hmoc-steward-acp@0.8.0 (mirror GitHub MIT đọc-chỉ)",
+              "value": "3 runtime deps · OpenCode 2.5.1"
             },
             {
-              "kind": "Harnesses",
-              "what": "devin, antigravity, claude-acp, cursor, github-copilot-acp",
-              "value": "5 đang chạy (Freebuff ở legacy/)"
+              "kind": "Kiến trúc",
+              "what": "@opencode/plugin/rpc (19 phương thức) + 5 kho cô lập 0o700 + ranh giới text-only",
+              "value": "createStewardAcpPlugin · Freebuff ở legacy/"
             },
             {
-              "kind": "Bảo mật",
-              "what": "ForeignPermissionMediator + khóa đường dẫn realpath",
-              "value": "48 neo quyền được bảo vệ"
+              "kind": "Bảo mật & CI",
+              "what": "61 neo quyền bảo vệ + 13 đuôi home chính xác · HOL 100/100 (0 phát hiện)",
+              "value": "CI 3-OS 4-shard · bộ test công khai 159/159"
             }
           ]
         },
@@ -432,7 +461,7 @@
       "referralsIntro": "Công cụ mình dùng kèm Hivemind:",
       "referralFreebuff": "Freebuff",
       "referralZai": "Z.ai GLM Coding Plan",
-      "referralDisclosure": "Liên kết giới thiệu cá nhân (mình nhận credit nếu bạn đăng ký). Freebuff là công cụ bên ngoài, không thuộc 5 ACP harness hoạt động của Steward 0.7.1."
+      "referralDisclosure": "Liên kết giới thiệu cá nhân (mình nhận credit nếu bạn đăng ký). Freebuff là công cụ bên ngoài, không thuộc 5 ACP harness hoạt động của Steward 0.8.0."
     },
     "roadmap": {
       "eyebrow": "Chặng tiếp theo",
@@ -456,7 +485,7 @@
         },
         "blog": {
           "title": "Blog kỹ thuật",
-          "description": "Chuỗi bài chuyên sâu về biên dịch ACP v1 sang v2, bảo vệ 48 neo và MemPalace.",
+          "description": "Chuỗi bài chuyên sâu về biên dịch trục ACP v1 sang v2, phòng thủ 61 neo quyền và MemPalace.",
           "badge": "Tiếp theo"
         }
       }
@@ -464,45 +493,109 @@
   },
   "steward": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 — MIT",
+      "eyebrow": "hmoc-steward-acp@0.8.0 — MIT",
       "accessibleHeadline": "Năm harness ACP chính thức làm model gốc trong OpenCode V2",
       "line1": "Harness-as-Model",
       "line2": "cho OpenCode V2.",
-      "support": "Mỗi harness đăng ký thẳng thành provider gốc và builtin subagent của OpenCode. Tự nhận diện không tốn prompt frame, đồng bộ đa tài khoản /connect, /compact nhận thức barrier và bảng quyền do host nắm giữ.",
-      "installCommand": "opencode plugin add hmoc-steward-acp@0.7.1",
-      "installNote": "Hỗ trợ OpenCode V2 (>=2.1.4 <3, chuẩn 2.4.5). Freebuff được cách ly trong legacy/."
+      "support": "Mỗi harness đang hoạt động đăng ký thẳng thành provider gốc và builtin subagent của OpenCode 2.5.1 qua @opencode/plugin/rpc. Tự nhận diện không tốn prompt frame, cô lập kho tài khoản 0o700, cầu nối SSE MCP same-provider-auto đã gia cố, xác thực đầu vào chỉ văn bản và phân quyền do host nắm giữ.",
+      "installCommand": "opencode plugin add hmoc-steward-acp@0.8.0",
+      "installNote": "Hỗ trợ OpenCode V2 (>=2.1.4 <3, chuẩn 2.5.1) qua createStewardAcpPlugin. Freebuff được cách ly trong legacy/.",
+      "metrics": {
+        "harnesses": "Harness hoạt động",
+        "runtimeDeps": "Runtime Deps",
+        "protectedAnchors": "Neo quyền bảo vệ",
+        "holScan": "Điểm quét HOL"
+      }
+    },
+    "showcase": {
+      "eyebrow": "Có gì mới ở 0.8.0",
+      "heading": "Đồng nhất RPC chính thức, kho tài khoản cô lập và cầu nối SSE đã gia cố.",
+      "body": "Steward 0.8.0 thay thế lớp ghép nối giao diện rời rạc bằng @opencode/plugin/rpc, tách riêng từng tài khoản harness vào kho 0o700 độc lập, đồng thời gia cố cầu nối subagent loopback và telemetry.",
+      "expandPlate": "Xem bản vẽ kiến trúc 0.8.0",
+      "tabs": [
+        {
+          "id": "rpc",
+          "label": "RPC & Đồng nhất UI",
+          "badge": "@opencode/plugin/rpc · ACP-V2-47",
+          "title": "Đồng nhất TUI và Desktop cô lập phía client, không có nút thừa",
+          "summary": "STEWARD_PROVIDER_RPC cung cấp 19 phương thức định kiểu chặt kèm sự kiện providers.changed để TUI /acp-harnesses và Desktop Settings > ACP Harnesses dùng chung một giao ước mà không lộ logic server.",
+          "bullets": [
+            "createStewardAcpPlugin xuất factory server chuẩn 0.8.0 gắn trực tiếp với @opencode/plugin/rpc",
+            "TUI (/acp-harnesses) và Desktop GUI gọi cùng bộ endpoint RPC với cơ chế cô lập tầng client nghiêm ngặt",
+            "Cổng năng lực ACP-V2-47 giữ các thao tác chưa đấu nối (Add harness [n], Apply update [U], Update from source [f]) ở trạng thái false trên môi trường thực tế"
+          ],
+          "codeLabel": "Giao ước STEWARD_PROVIDER_RPC",
+          "codeSample": "// 19 phương thức RPC + providers.changed\nexport { createStewardAcpPlugin } from \"hmoc-steward-acp\";\n// Cổng năng lực ACP-V2-47 (mặc định production)\n// addHarness: false | applyUpdate: false | updateFromSource: false"
+        },
+        {
+          "id": "isolation",
+          "label": "Kho tài khoản",
+          "badge": "0o700 / 0o600 · 5 sơ đồ",
+          "title": "Cô lập kho tài khoản độc lập trên cả năm harness vendor",
+          "summary": "Mỗi tài khoản /connect nằm trong thư mục 0o700 riêng với tệp credential 0o600, hồ engine phân vùng và biến môi trường đã lọc sạch để các phiên không bao giờ rò rỉ chéo giữa các tài khoản.",
+          "bullets": [
+            "Thư mục kho: <opencode-data>/hivemind-steward-oc-devin/accounts/<harness>/<account> (thư mục 0o700, tệp 0o600)",
+            "WorkspaceEnginePool đánh khóa các engine đang chạy theo ${cwd}\\0${accountKey} song song với trạng thái AccountPartitionedMap",
+            "Đồng bộ hai chiều /connect, verifyManualAuth không tốn prompt và stripIsolatedAccountEnv chặn rò rỉ token môi trường"
+          ],
+          "codeLabel": "Cây thư mục kho theo tài khoản",
+          "codeSample": "<opencode-data>/hivemind-steward-oc-devin/accounts/\n  devin/<acct>              # xdg-all (0o700)\n  antigravity/<acct>        # agy-dual (0o700)\n  claude-acp/<acct>         # claude-config-dir (0o700)\n  cursor/<acct>             # cursor-grok-xdg (0o700)\n  github-copilot-acp/<acct> # copilot-home-xdg (0o700)"
+        },
+        {
+          "id": "bridge",
+          "label": "Cầu nối SSE & Telemetry",
+          "badge": "same-provider-auto · text-only",
+          "title": "Cầu nối SSE MCP loopback đã gia cố và telemetry gốc trung thực",
+          "summary": "Harness ngoài gọi các chuyên gia .opencode/agents/*.md qua cầu nối Streamable HTTP SSE loopback có xác thực, đồng thời giữ minh bạch mức tiêu thụ gốc, lỗi quota và giới hạn chỉ nhận văn bản.",
+          "bullets": [
+            "http://127.0.0.1:<port>/mcp dùng Bearer 256-bit so sánh timingSafeEqual, trần body 1 MiB / 15 giây, giữ kết nối SSE 15 giây và hủy theo Esc phiên cha",
+            "bridge: true | \"same-provider\" | \"same-provider-auto\" | false với trần độ sâu 2, bảo toàn nhánh nối tiếp và chặn nâng rộng vai trò",
+            "LanguageModelV3Usage + UsageBoundTracker gốc, tách bạch mã lỗi quota và xác thực -32000, khởi tạo nguội 120k ký tự và ranh giới đầu vào chỉ văn bản"
+          ],
+          "codeLabel": "Cầu nối loopback đã gia cố",
+          "codeSample": "// Cầu nối SSE MCP loopback\nurl: \"http://127.0.0.1:<port>/mcp\"  // Bearer 256-bit (timingSafeEqual)\nlimits: { body: \"1 MiB\", timeout: \"15s\", maxDepth: 2 }\nmodalities: [\"text\"]  // ADVERTISED_INPUT_MODALITIES"
+        }
+      ]
     },
     "matrix": {
       "eyebrow": "Năm harness đang hoạt động",
-      "heading": "Thứ tự tìm nhị phân, chuẩn phiên bản và đăng nhập.",
-      "body": "Steward chỉ chạy CLI chính thức nguyên bản của vendor qua stdio ACP — không trích xuất OAuth hay dựng proxy HTTP thô.",
+      "heading": "Thứ tự tìm nhị phân, kho cô lập, chuẩn phiên bản và đăng nhập.",
+      "body": "Steward 0.8.0 chỉ chạy CLI chính thức nguyên bản của vendor qua stdio ACP bên trong kho tài khoản cô lập 0o700 — không trích xuất OAuth hay dựng proxy HTTP thô.",
       "columns": {
         "provider": "Provider",
         "delegate": "Subagent",
         "aliases": "Alias",
+        "isolation": "Cô lập",
         "resolution": "Thứ tự tìm kiếm",
-        "baseline": "Chuẩn 0.7.1",
+        "baseline": "Phiên bản chuẩn",
         "signIn": "Đăng nhập gốc"
       }
     },
     "security": {
       "eyebrow": "Phòng thủ do Host kiểm soát",
-      "heading": "48 neo quyền được bảo vệ. Luật của OpenCode luôn thắng.",
+      "heading": "61 neo quyền bảo vệ. 13 đuôi home chính xác. Luật của OpenCode luôn thắng.",
       "body": "ForeignPermissionMediator chuẩn hóa mọi yêu cầu session/request_permission từ agent ngoài trước khi OpenCode xét duyệt. Lệnh từ chối tường minh luôn thắng; quyền once không bao giờ leo thang thành always.",
-      "anchorsCountLabel": "48 PROTECTED_PERMISSION_ANCHORS chặn quy tắc *:* allow",
+      "anchorsCountLabel": "61 PROTECTED_PERMISSION_ANCHORS chặn quy tắc *:* allow",
+      "homeTailsLabel": "+ 13 PROTECTED_HOME_EXACT_TAILS",
+      "holBadge": "HOL AI Plugin Scanner: 100/100 (0 phát hiện)",
+      "probe": {
+        "inLabel": "VÀO",
+        "ruleLabel": "LUẬT HOST",
+        "decision": "OpenCode PermissionTable — Từ chối luôn thắng *:* allow"
+      },
       "anchorsSample": [
         ".env / .env.*",
         ".ssh/* & id_rsa",
         ".aws/credentials",
         ".git/config & hooks",
         "~/.local/share/opencode",
-        "kho auth của vendor CLI"
+        "%APPDATA% & kho auth của CLI"
       ],
       "rules": [
         {
-          "title": "Lưu Allow Always khớp nguyên văn",
-          "detail": "Chỉ ghi đúng chuỗi lệnh shell nguyên văn, không thêm ký tự đại diện *. Từ chối pipe, wrapper (sudo, env) và shell lồng (bash, python).",
-          "status": "Khớp nguyên văn"
+          "title": "Lệnh Shell khớp nguyên văn & Kho từ chối [d]",
+          "detail": "Chỉ lưu đúng chuỗi lệnh shell nguyên văn không kèm wildcard * ở cuối, từ chối pipe, wrapper (sudo, env) và shell lồng (bash, python), đồng thời lưu lệnh từ chối [d] chi tiết theo dự án, tài khoản hoặc provider.",
+          "status": "Nguyên văn + từ chối [d]"
         },
         {
           "title": "Khóa nguồn Webfetch",
@@ -510,32 +603,34 @@
           "status": "https://origin/*"
         },
         {
-          "title": "Khóa workspace bằng realpath",
-          "detail": "Xác minh giới hạn thư mục gốc với trần 40 bước symlink, giới hạn đọc 16 MiB và kiểm tra lại trước khi ghi.",
-          "status": "Trần 40 hop"
+          "title": "Khóa workspace bằng realpath chuẩn",
+          "detail": "Xác minh giới hạn thư mục gốc với trần 40 bước symlink, giới hạn đọc 16 MiB, không dùng fallback chuỗi đường dẫn và kiểm tra lại trước khi ghi.",
+          "status": "40 hop · 16 MiB"
         },
         {
-          "title": "Lọc môi trường & ẩn bí mật --diagnostics",
-          "detail": "Xóa LD_*, DYLD_*, NODE_OPTIONS, BUN_OPTIONS và token host khỏi tiến trình con; --diagnostics lọc sạch JWT, khóa PEM, email và $HOME.",
-          "status": "Đã lọc sạch"
+          "title": "Lọc môi trường, khóa Fail-Closed & HOL 100/100",
+          "detail": "stripIsolatedAccountEnv gỡ bỏ token môi trường và biến loader, opencode.json chặn khóa dạng credential theo cơ chế fail-closed, --diagnostics lọc sạch bí mật và HOL AI Plugin Scanner đạt 100/100 (0 phát hiện).",
+          "status": "HOL 100/100"
         }
       ]
     },
     "console": {
-      "eyebrow": "Terminal mô phỏng 0.7.1",
-      "heading": "Thử lệnh chẩn đoán CLI, slash command, subagent hoặc chuyển đổi từ 0.6.x.",
-      "body": "Chạy thử bộ lệnh Steward 0.7.1 ngay tại đây hoặc gõ một lệnh 0.6.x cũ như /devin để xem cách chuyển sang bề mặt gốc OpenCode V2.",
+      "eyebrow": "Terminal mô phỏng 0.8.0",
+      "heading": "Thử lệnh chẩn đoán CLI, slash command, subagent hoặc kiểm tra nâng cấp.",
+      "body": "Chạy thử bộ lệnh Steward 0.8.0 ngay tại đây hoặc gõ một lệnh 0.6.x hay 0.7.x cũ như /devin để xem cách chuyển sang bề mặt gốc OpenCode 2.5.1.",
       "inputLabel": "Lệnh",
       "runButton": "Chạy",
       "examplesLabel": "Chọn nhanh",
-      "migrationHint": "Các slash command 0.6.x cũ nay chuyển thẳng về giao diện gốc của OpenCode V2."
+      "migrationHint": "Các slash command 0.6.x và export 0.7.x cũ nay chuyển thẳng về Steward 0.8.0 cùng giao diện gốc của OpenCode V2."
     },
     "config": {
       "eyebrow": "Cấu hình theo dự án",
       "heading": "Ghi đè fail-closed rõ ràng và tắt nhanh bằng một dòng.",
-      "body": "Ghim đường dẫn binary cụ thể, chỉnh chế độ cầu nối opencode_subagent (true | \"same-provider\" | \"same-provider-auto\" | false) hoặc bỏ qua dò catalog theo từng tiến trình.",
+      "body": "Ghim đường dẫn binary cụ thể, cấu hình cầu nối loopback SSE opencode_subagent (true | \"same-provider\" | \"same-provider-auto\" | false) hoặc bỏ qua dò catalog theo từng tiến trình.",
       "snippetTitle": "opencode.json — harnesses.*",
-      "snippetJson": "{\n  \"harnesses\": {\n    \"antigravity\": { \"bin\": \"/path/to/agy\", \"bridge\": true },\n    \"cursor\": { \"bridge\": \"same-provider\" },\n    \"github-copilot\": { \"runtimeVariant\": \"cli\" }\n  }\n}",
+      "snippetJson": "{\n  \"harnesses\": {\n    \"antigravity\": { \"bin\": \"/path/to/agy\", \"bridge\": true },\n    \"cursor\": { \"bridge\": \"same-provider-auto\" },\n    \"github-copilot\": { \"runtimeVariant\": \"cli\" }\n  }\n}",
+      "credentialGuardTitle": "Chốt chặn khóa bí mật fail-closed",
+      "credentialGuardBody": "Steward từ chối các khóa có dạng credential bên trong opencode.json ngay lúc nạp cấu hình. Hãy giữ token trong kho CLI chính thức của hãng, kho /connect chuẩn 0o700 hoặc biến môi trường tiến trình.",
       "disableTitle": "Tắt plugin mà không cần gỡ",
       "disableBody": "Thêm dấu gạch ngang trước tên plugin trong opencode.json toàn cục hoặc dự án để bỏ qua Steward ở lần mở tiếp theo.",
       "disableJson": "{\n  \"plugins\": [\"-hivemind-steward-oc-devin\"]\n}",
@@ -545,7 +640,7 @@
     "closing": {
       "line1": "Mã nguồn MIT đầy đủ.",
       "line2": "Không khóa trói.",
-      "body": "Kiểm tra trực tiếp từng adapter, quy tắc phân quyền và test fixture trên GitHub, hoặc chạy npx hmoc-steward-acp --diagnostics --json ngay trên máy bạn.",
+      "body": "Kiểm tra trực tiếp từng adapter, quy tắc 61 neo quyền và test fixture trên mirror GitHub MIT đọc-chỉ, hoặc chạy npx hmoc-steward-acp --diagnostics --json ngay trên máy bạn.",
       "primary": "Cấu hình cài đặt",
       "secondary": "Mở GitHub"
     }
@@ -633,7 +728,7 @@
     "gallery": {
       "eyebrow": "Ảnh chụp Desktop thực tế",
       "heading": "Bảy ảnh chụp Retina từ Desktop Control Center E4.6.",
-      "body": "Chụp trực tiếp từ OpenCode V2 Desktop đang chạy song song cùng Steward 0.7.1. Nhấn vào từng ảnh để xem độ phân giải đầy đủ.",
+      "body": "Chụp trực tiếp từ OpenCode V2 Desktop đang chạy song song cùng Steward 0.8.0. Nhấn vào từng ảnh để xem độ phân giải đầy đủ.",
       "items": [
         "trajectory",
         "single-mention",
@@ -662,13 +757,13 @@
       "support": "Ủng hộ"
     },
     "links": {
-      "steward": "Steward 0.7.1",
+      "steward": "Steward 0.8.0",
       "substrate": "Substrate",
       "stewardNpm": "hmoc-steward-acp",
       "substrateNpm": "hivemind-substrate",
       "stewardGithub": "Steward trên GitHub",
       "substrateGithub": "Substrate trên GitHub",
-      "video": "Video 0.7.1 + E4.6",
+      "video": "Video Steward + E4.6",
       "channel": "YouTube @Elecosys",
       "kofi": "Ko-fi",
       "bmc": "Buy Me a Coffee"

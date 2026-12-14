@@ -6,11 +6,11 @@
     "pages": {
       "home": {
         "title": "Hivemind — Five ACP coding agents in OpenCode V2",
-        "description": "Steward 0.7.1 wires Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot directly into OpenCode V2 with 3 runtime dependencies. Substrate adds a local ~/.hivemind/ memory plane."
+        "description": "Steward 0.8.0 wires Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot directly into OpenCode V2 (2.5.1) over @opencode/plugin/rpc with 3 runtime dependencies and isolated account vaults. Substrate adds a local ~/.hivemind/ memory plane."
       },
       "steward": {
-        "title": "Steward 0.7.1 — Harness-as-Model for OpenCode V2",
-        "description": "Five unmodified vendor CLIs over official ACP, zero-setup catalog discovery, multi-account /connect sync, and 48 protected permission anchors."
+        "title": "Steward 0.8.0 — Harness-as-Model for OpenCode V2",
+        "description": "Five unmodified vendor CLIs over official ACP, @opencode/plugin/rpc TUI/GUI parity, 0o700 per-account vaults, 61 protected permission anchors, and HOL 100/100 scan hygiene."
       },
       "substrate": {
         "title": "Substrate — Local cross-harness memory for OpenCode V2",
@@ -44,33 +44,33 @@
     "infographics": {
       "overview": {
         "title": "Harness-as-Model Overview",
-        "caption": "Five official ACP CLIs register as first-class OpenCode V2 providers with zero prompt-frame discovery.",
-        "alt": "Architecture diagram showing OpenCode V2 Host connected via hmoc-steward-acp to Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot."
+        "caption": "Five official ACP CLIs register as native OpenCode V2 (2.5.1) providers over @opencode/plugin/rpc with zero prompt-frame discovery and a strict text-only input boundary.",
+        "alt": "Architecture diagram showing OpenCode V2 2.5.1 Host connected via hmoc-steward-acp@0.8.0 and @opencode/plugin/rpc to Devin 3000.16.16, Antigravity agy 1.5.30, Claude Agent ACP 0.117.1, Cursor 2026.12.10 / Grok Build, and GitHub Copilot 1.0.125 / 1.580.1."
       },
       "architecture": {
         "title": "4-Tier Canonical ACP Spine",
-        "caption": "Inward-only boundaries separate stdio ACP wire adapters from OpenCode runtime hooks and quarantined legacy code.",
-        "alt": "4-Tier Canonical ACP Spine diagram illustrating inward-only imports across UI Surfaces, Harness Wire Adapters, Neutral Core Domain, and Canonical ACP v2 Preview Contract."
+        "caption": "Inward-only boundaries separate client-isolated @opencode/plugin/rpc UI surfaces, five isolated vault adapters, neutral telemetry/permission core, and createStewardAcpPlugin.",
+        "alt": "4-Tier Canonical ACP Spine diagram illustrating inward-only imports across client-isolated TUI and Desktop UI surfaces, 5 harness adapters with WorkspaceEnginePool, ForeignPermissionMediator core, and createStewardAcpPlugin with legacy/ quarantined."
       },
       "quickstart": {
         "title": "Zero-Setup Quickstart",
-        "caption": "Scan prerequisites read-only, wire global or project config, keep vendor login intact, and pick any model in OpenCode.",
-        "alt": "Four-step quickstart guide: Check Prerequisites, Install Plugin, Vendor Sign-In, and Auto-Discover and Run."
+        "caption": "Scan OpenCode 2.5.1 and all five CLIs read-only, wire global or project config, verify vendor sign-in with zero prompt frames, and run inside OpenCode.",
+        "alt": "Four-step quickstart guide for Steward 0.8.0: Check Prerequisites, Wire Plugin, Vendor Sign-In with verifyManualAuth, and Auto-Discover and Run."
       },
       "execution": {
-        "title": "Root Sessions, Subagents & Continuity",
-        "caption": "Whole-session providers, builtin subagent delegates (ses_fsub* projection), opencode_subagent MCP bridge, and barrier-aware /compact.",
-        "alt": "Execution diagram contrasting Mode A whole-session providers and Mode B builtin subagent delegates above the OpenCode Continuity and Compaction Engine."
+        "title": "Root Sessions, Subagents & SSE Bridge",
+        "caption": "Whole-session providers with LanguageModelV3Usage and 120k-char cold seeding paired with ses_fsub* children and the hardened same-provider-auto loopback SSE MCP bridge.",
+        "alt": "Execution diagram contrasting Mode A root sessions with LanguageModelV3Usage and barrier-aware /compact against Mode B ses_fsub* subagents and the hardened 127.0.0.1 SSE MCP bridge."
       },
       "security": {
         "title": "Host-Governed Permissions & Defense",
-        "caption": "ForeignPermissionMediator enforces 48 protected anchors over *:* allow, exact-literal shell approvals, realpath containment, and env scrubbing.",
-        "alt": "Security architecture diagram showing Foreign Ask Routing, Action Normalization, ForeignPermissionMediator, Host Policy, and workspace containment."
+        "caption": "ForeignPermissionMediator enforces 61 protected anchors plus 13 home exact tails over *:* allow, strict realpath containment, isolated env scrubbing, and HOL 100/100 hygiene.",
+        "alt": "Security architecture diagram showing ForeignPermissionMediator enforcing 61 PROTECTED_PERMISSION_ANCHORS, 13 PROTECTED_HOME_EXACT_TAILS, 40-hop realpath containment, fail-closed credential checks, and HOL AI Plugin Scanner 100/100 with 0 findings."
       },
       "cheatsheet": {
         "title": "Operator Cheat Sheet & Surfaces",
-        "caption": "All five provider IDs, delegate agents, CLI diagnostics flags, /acp-harnesses controls, opencode.json keys, and hyphen disable syntax.",
-        "alt": "Operator cheat sheet table listing the 5 active providers, CLI and slash commands, per-project opencode.json options, and safe disable instructions."
+        "caption": "All five 0.8.0 provider baselines, per-account isolation layouts, CLI diagnostics, capability-gated /acp-harnesses, same-provider-auto bridge, and safe disable syntax.",
+        "alt": "Operator cheat sheet table listing all 5 Steward 0.8.0 providers, isolation layouts, CLI and slash commands, opencode.json bridge options, and hyphen disable instructions."
       }
     },
     "substrateShots": {
@@ -109,17 +109,34 @@
         "caption": "Steward and Substrate running side by side inside OpenCode V2 Settings > Extensions > Plugins.",
         "alt": "OpenCode V2 Settings Extensions screenshot showing hivemind-steward-oc-devin and hivemind-substrate enabled together."
       }
+    },
+    "stewardShots": {
+      "tui-picker": {
+        "title": "OpenCode V2 TUI Model Picker",
+        "caption": "All five active Steward 0.8.0 ACP harnesses registered directly inside OpenCode V2's native model picker.",
+        "alt": "OpenCode V2 TUI model picker showing all five native ACP harnesses registered by Steward 0.8.0"
+      },
+      "tui-delegation": {
+        "title": "Native Subagent Delegation Turn",
+        "caption": "Foreign child turns projected onto native OpenCode ses_fsub* transcripts under host permission rules.",
+        "alt": "OpenCode V2 TUI showing a delegated ACP subagent turn projected cleanly into the native transcript"
+      },
+      "v080-rpc-vault": {
+        "title": "0.8.0 @opencode/plugin/rpc & Isolated Account Vaults",
+        "caption": "STEWARD_PROVIDER_RPC (19 methods) connecting client-isolated TUI and Desktop surfaces with 0o700/0o600 per-account harness vaults.",
+        "alt": "Twin-column architectural plate illustrating @opencode/plugin/rpc with ACP-V2-47 gated UI actions alongside 0o700 per-account vaults and WorkspaceEnginePool across all five harnesses."
+      }
     }
   },
   "home": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 — OpenCode V2",
+      "eyebrow": "hmoc-steward-acp@0.8.0 — OpenCode V2 (2.5.1)",
       "accessibleHeadline": "Five coding agents in one native terminal with local cross-harness memory",
       "line1": "Five coding agents.",
       "line2": "One native terminal.",
-      "support": "Steward 0.7.1 brings Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot directly into OpenCode V2 with three runtime dependencies. Substrate adds local ~/.hivemind/ memory across every branch.",
+      "support": "Steward 0.8.0 wires Devin, Antigravity, Claude Agent ACP, Cursor / Grok Build, and GitHub Copilot into OpenCode V2 (2.5.1) over @opencode/plugin/rpc with three runtime dependencies, 0o700 per-account vaults, and a hardened same-provider-auto SSE MCP bridge. Substrate adds local ~/.hivemind/ memory across every branch.",
       "primary": "Configure install",
-      "watchDemo": "Watch 0.7.1 walkthrough",
+      "watchDemo": "Watch live walkthrough",
       "github": "Source on GitHub",
       "stewardLink": "Explore Steward",
       "substrateLink": "Explore Substrate",
@@ -129,51 +146,51 @@
         {
           "id": "opencode",
           "label": "OpenCode V2",
-          "sublabel": "v2.4.5 Host Core",
+          "sublabel": "2.5.1 Host · @opencode/plugin/rpc",
           "group": "host",
-          "detail": "Owns root and child transcripts, diffs, /connect multi-account auth, /compact continuity, and the authoritative PermissionTable."
+          "detail": "Owns root and child transcripts, diffs, /connect multi-account sync, /compact continuity, STEWARD_PROVIDER_RPC (19 methods), and the authoritative PermissionTable."
         },
         {
           "id": "devin",
           "label": "Devin",
-          "sublabel": "devin acp (3000.16.16)",
+          "sublabel": "devin 3000.16.16 · xdg-all",
           "group": "harness",
-          "detail": "Runs as a full-session provider or resumable devin-delegate subagent using native devin auth login and session/load."
+          "detail": "Runs as a full-session provider or resumable devin-delegate subagent using native devin auth login, in-process ACP, and 0o700 xdg-all account vault isolation."
         },
         {
           "id": "antigravity",
           "label": "Antigravity",
-          "sublabel": "agy 1.5.25 + managed 1.4.3",
+          "sublabel": "agy 1.5.30 · agy-dual",
           "group": "harness",
-          "detail": "Serves gemini-4-neon#xhigh and gemini-4-hydrogen#xhigh over official ACP with zero OAuth shims and ToS Section 6 compliance."
+          "detail": "Serves gemini-4-neon#xhigh and gemini-4-hydrogen#xhigh over official ACP (managed 1.4.3 fallback on macOS/Win) with unified Google login and agy-dual vault isolation."
         },
         {
           "id": "claude-acp",
           "label": "Claude Agent ACP",
-          "sublabel": "claude-agent-acp 0.115.0",
+          "sublabel": "claude-acp 0.117.1 · claude-config-dir",
           "group": "harness",
-          "detail": "Resolves CLAUDE_ACP_BIN, local claude-agent-acp, or pinned npx @agentclientprotocol/claude-agent-acp@0.115.0 automatically."
+          "detail": "Resolves CLAUDE_ACP_BIN, local claude-agent-acp, or pinned npx @agentclientprotocol/claude-agent-acp@0.117.1 inside 0o700 claude-config-dir vaults."
         },
         {
           "id": "cursor",
           "label": "Cursor / Grok Build",
-          "sublabel": "Grok Build 2.x",
+          "sublabel": "cursor 2026.12.10 · cursor-grok-xdg",
           "group": "harness",
-          "detail": "Unifies cursor, grok-build, and grok config aliases under one provider with isolated GROK_HOME accounts."
+          "detail": "Unifies cursor, grok-build, and grok config aliases across Cursor Agent 2026.12.10 and Grok Build with isolated cursor-grok-xdg account vaults."
         },
         {
           "id": "copilot",
           "label": "GitHub Copilot",
-          "sublabel": "github-copilot-acp 1.0.121",
+          "sublabel": "copilot 1.0.125 / 1.580.1 · copilot-home-xdg",
           "group": "harness",
-          "detail": "Keeps OpenCode's built-in github-copilot untouched and maps 0-model Free accounts honestly to Auto / Account default."
+          "detail": "Keeps OpenCode's built-in github-copilot untouched, uses native copilot login inside copilot-home-xdg vaults, and maps 0-model Free accounts honestly to Auto / Account default."
         },
         {
           "id": "agents",
           "label": ".opencode/agents",
-          "sublabel": "opencode_subagent MCP",
+          "sublabel": "same-provider-auto SSE MCP",
           "group": "agent",
-          "detail": "Loopback MCP bridge lets foreign harnesses dispatch native .opencode/agents/*.md specialists and parallel image workers."
+          "detail": "Hardened 127.0.0.1 SSE MCP bridge (256-bit Bearer, 1 MiB cap, depth cap 2) lets foreign harnesses dispatch native .opencode/agents/*.md specialists safely."
         },
         {
           "id": "substrate",
@@ -185,88 +202,100 @@
       ]
     },
     "compliance": {
-      "eyebrow": "From 0.6.x to 0.7.1",
+      "eyebrow": "From 0.6.x to 0.8.0",
       "heading": "We deleted the custom TUI wrappers and kept only the wire.",
-      "body": "Steward 0.6.x fought OpenCode with parallel hosted-session slash facades and 11 runtime dependencies. Version 0.7.1 cuts runtime dependencies to three, hands every session back to OpenCode, and opens the full MIT codebase.",
+      "body": "Steward 0.6.x fought OpenCode with parallel hosted-session slash facades and 11 runtime dependencies. Version 0.8.0 stays at three runtime dependencies while adding @opencode/plugin/rpc UI parity, 0o700 per-account vaults, 61 protected anchors, and a 100/100 HOL security scan.",
       "comparison": {
         "legacyTitle": "0.6.x Hosted Facades",
         "legacyVersion": "Retired",
+        "legacyMetric": "11",
         "legacyPoints": [
           "11 runtime dependencies and custom hosted-session slash wrappers",
           "Parallel UI trees competing with OpenCode transcripts and keybindings",
-          "Manual setup wizards and separate doctor/delegate command layers"
+          "Manual setup wizards, shared ambient creds, and separate doctor/delegate layers"
         ],
-        "currentTitle": "0.7.1 Harness-as-Model",
+        "currentTitle": "0.8.0 Harness-as-Model",
         "currentVersion": "Current on npm (MIT)",
         "currentPoints": [
           "3 runtime dependencies (@opencode/client, diff, jsonc-parser), zero effect in runtime",
-          "Zero-setup startup discovery via bounded session/new with zero prompt frames",
-          "Full MIT source open at github.com/shynlee04/hmoc-steward-acp"
+          "@opencode/plugin/rpc (19 methods) with ACP-V2-47 gated TUI/GUI parity and 0o700 per-account vaults",
+          "61 protected anchors + 13 home exact tails, 3-OS 159/159 public test suite, MIT mirror on GitHub"
         ]
       },
       "tosBanner": {
         "badge": "Antigravity ToS Section 6 (Dec 2, 2026)",
         "title": "Official vendor CLIs only. Zero OAuth shims, zero account bans.",
         "body": "Unofficial OAuth token scrapers, raw API proxies, and quota-pool rotators trigger 403 PERMISSION_DENIED bans across primary accounts. Steward spawns only unmodified official vendor CLIs over standardized ACP, MCP, skills, and hooks."
+      },
+      "holTrust": {
+        "badge": "HOL AI Plugin Scanner · 100/100",
+        "title": "Zero security findings across the shipped 0.8.0 plugin.",
+        "body": "Scanned with HOL AI Plugin Scanner at 100/100 (0 findings), backed by 61 PROTECTED_PERMISSION_ANCHORS, 13 PROTECTED_HOME_EXACT_TAILS, fail-closed credential checks, and 40-char SHA-pinned 3-OS CI."
       }
     },
     "orchestration": {
       "eyebrow": "Harnesses and Cross-Provider Teams",
       "heading": "Pick any vendor as primary, delegate across the rest.",
-      "body": "Switch models mid-session in OpenCode or wire .opencode/agents/*.md specialists across vendors without breaking transcripts, diffs, or /compact continuity.",
+      "body": "Switch models mid-session in OpenCode 2.5.1 or wire .opencode/agents/*.md specialists across vendors without breaking transcripts, diffs, isolated vaults, or /compact continuity.",
       "harnessesTabLabel": "Five official harnesses",
       "teamModeTabLabel": "Cross-provider team mode",
+      "specLabels": {
+        "providerId": "Provider ID",
+        "subagent": "Subagent",
+        "sampleRef": "Sample Ref",
+        "isolation": "Vault Layout"
+      },
       "harnesses": [
         {
           "id": "devin",
-          "summary": "Official Devin CLI (devin acp, baseline 3000.16.16) wired as both primary provider and resumable devin-delegate subagent.",
+          "summary": "Official Devin CLI (devin 3000.16.16) wired as both primary provider and resumable devin-delegate subagent with xdg-all vault isolation.",
           "highlights": [
-            "Resolution: harnesses.devin.bin -> DEVIN_BIN -> devin acp",
-            "Sign-in: native devin auth login with zero secrets in opencode.json",
-            "Continuity: durable SessionBindingDocument and session/load resume"
+            "Resolution: harnesses.devin.bin -> DEVIN_BIN -> devin acp (--process-model in-process)",
+            "Sign-in & vault: native devin auth login inside 0o700 xdg-all vaults with zero secrets in opencode.json",
+            "Continuity: durable SessionBindingDocument, session/load resume, and 120k-char cold seeding"
           ]
         },
         {
           "id": "antigravity",
-          "summary": "Official Antigravity CLI (agy 1.5.25) with verified managed 1.4.3 fallback across macOS and Windows.",
+          "summary": "Official Antigravity CLI (agy 1.5.30) with verified managed 1.4.3 fallback (macOS/Win) and 1.5.2 Linux archive under agy-dual isolation.",
           "highlights": [
-            "Resolution: AGY_ACP_BIN -> harnesses.antigravity.bin -> agy acp -> managed 1.4.3",
-            "Sign-in: agy sign-in, ACP authenticate, /connect, or GEMINI_API_KEY",
-            "Subagents: internal foreign children project onto native ses_fsub* turns"
+            "Resolution: AGY_ACP_BIN -> harnesses.antigravity.bin -> agy acp -> managed 1.4.3 / 1.5.2 archive",
+            "Sign-in & failover: unified Google account (Personal or Enterprise), /connect, or GEMINI_API_KEY with gemini-4-hydrogen#xhigh fallback",
+            "Subagents: internal foreign children project onto native ses_fsub* turns under host permissions"
           ]
         },
         {
           "id": "claude-acp",
-          "summary": "Claude Agent ACP (baseline 0.115.0) with automatic pinned npx fallback when no local binary is configured.",
+          "summary": "Claude Agent ACP (baseline 0.117.1) with automatic pinned npx fallback and per-account claude-config-dir isolation.",
           "highlights": [
-            "Resolution: CLAUDE_ACP_BIN / CLAUDE_CODE_ACP -> claude-agent-acp -> npx @0.115.0",
+            "Resolution: CLAUDE_ACP_BIN / CLAUDE_CODE_ACP -> claude-agent-acp -> npx @agentclientprotocol/claude-agent-acp@0.117.1",
             "Config aliases: accepts claude-acp and claude in opencode.json",
-            "Sign-in: claude auth login or ANTHROPIC_API_KEY with isolated CLAUDE_CONFIG_DIR"
+            "Sign-in & vault: claude auth login or ANTHROPIC_API_KEY inside 0o700 claude-config-dir vaults"
           ]
         },
         {
           "id": "cursor",
-          "summary": "Cursor Agent and Grok Build 2.x unified under the cursor provider with isolated GROK_HOME multi-account support.",
+          "summary": "Cursor Agent 2026.12.10 and Grok Build unified under the cursor provider with isolated cursor-grok-xdg multi-account vaults.",
           "highlights": [
             "Resolution: CURSOR_AGENT_BIN / GROK_AGENT_BIN -> cursor-agent / agent / grok / ~/.grok/bin/agent-host",
-            "Config aliases: cursor, grok-build, and grok",
-            "Sign-in: grok login, cursor-agent login, XAI_API_KEY, or CURSOR_API_KEY"
+            "Config aliases: cursor, grok-build, and grok with zero unverified auto-downloads",
+            "Sign-in & vault: grok login, cursor-agent login, XAI_API_KEY, or CURSOR_API_KEY in 0o700 cursor-grok-xdg vaults"
           ]
         },
         {
           "id": "github-copilot-acp",
-          "summary": "GitHub Copilot ACP registered as github-copilot-acp so OpenCode's built-in github-copilot provider stays intact.",
+          "summary": "GitHub Copilot ACP (1.0.125 / 1.580.1) registered as github-copilot-acp so OpenCode's built-in github-copilot provider stays intact.",
           "highlights": [
-            "Resolution: COPILOT_ACP_BIN -> copilot --acp -> copilot-language-server --acp -> pinned npx",
-            "Honest catalog: Free Copilot 1.0.121 exposes nd-delegate (Auto / Account default)",
-            "Sign-in: GitHub Copilot OAuth, COPILOT_GITHUB_TOKEN, or GITHUB_TOKEN"
+            "Resolution: COPILOT_ACP_BIN -> copilot --acp -> copilot-language-server --acp -> npx 1.0.125 / 1.580.1",
+            "Honest catalog: Free Copilot 1.0.125 exposes nd-delegate (Auto / Account default) in copilot-home-xdg vaults",
+            "Sign-in: native copilot login, COPILOT_GITHUB_TOKEN, or GITHUB_TOKEN"
           ]
         }
       ],
       "teamMode": {
         "badge": "Recorded live in Dec 2026",
         "title": "Antigravity driving DeepSeek, OpenAI, and parallel image generators inside one OpenCode session.",
-        "summary": "Using Steward's loopback opencode_subagent MCP bridge, an Antigravity root session dispatches native .opencode/agents/*.md specialists and parallel visual workers straight back into your transcript.",
+        "summary": "Using Steward's hardened loopback SSE opencode_subagent MCP bridge (127.0.0.1, 256-bit Bearer, depth cap 2), an Antigravity root session dispatches native .opencode/agents/*.md specialists and parallel visual workers straight back into your transcript.",
         "videoLabel": "Watch the full demo",
         "flow": [
           {
@@ -277,9 +306,9 @@
           },
           {
             "step": "Step 2",
-            "actor": "opencode_subagent MCP",
+            "actor": "opencode_subagent SSE MCP",
             "model": "antigravity/gemini-4-hydrogen#xhigh (ses_fsub*)",
-            "output": "Projects internal Antigravity subagents into OpenCode under host permissions"
+            "output": "Projects internal Antigravity subagents into OpenCode over 127.0.0.1 Bearer-authenticated SSE"
           },
           {
             "step": "Step 3",
@@ -291,15 +320,15 @@
             "step": "Step 4",
             "actor": "Parallel image-generator",
             "model": "Antigravity subagents",
-            "output": "Generates all six 1376x768 architecture plates directly from the active session"
+            "output": "Generates architecture plates directly from the active session within depth cap 2"
           }
         ]
       }
     },
     "infographics": {
       "eyebrow": "System Blueprints",
-      "heading": "Six technical plates from the 0.7.1 codebase.",
-      "body": "Generated live inside the cross-provider walkthrough and audited line by line against the shipped plugin.",
+      "heading": "Six technical plates from the 0.8.0 codebase.",
+      "body": "Audited line by line against the shipped 0.8.0 plugin, @opencode/plugin/rpc surface, and 61-anchor defense model.",
       "openFullRes": "Inspect full resolution",
       "items": [
         "overview",
@@ -351,11 +380,11 @@
       "eyebrow": "Zero-Setup Quickstart",
       "line1": "Wire your plugins,",
       "line2": "reopen OpenCode.",
-      "body": "Choose Steward, Substrate, or both for global or project-scoped config. Vendor logins stay inside official CLI stores with zero credentials written to opencode.json.",
+      "body": "Choose Steward, Substrate, or both for global or project-scoped config. Vendor logins stay inside isolated 0o700 vaults and official CLI stores with zero credentials written to opencode.json.",
       "dialogTitle": "OpenCode V2 install sequence",
       "pluginLabel": "Plugins",
       "plugins": {
-        "steward": "Steward 0.7.1",
+        "steward": "Steward 0.8.0",
         "substrate": "Substrate",
         "both": "Steward + Substrate"
       },
@@ -366,14 +395,14 @@
       },
       "stepsLabel": "Commands",
       "notes": {
-        "stewardGlobal": "Adds hmoc-steward-acp@0.7.1 to your global OpenCode plugin config.",
-        "stewardProject": "Wires Steward into ./opencode.json while preserving existing JSONC comments.",
-        "stewardCheck": "Runs a read-only prerequisite check across OpenCode V2 and all five vendor CLIs.",
+        "stewardGlobal": "Adds hmoc-steward-acp@0.8.0 to your global OpenCode plugin config.",
+        "stewardProject": "Wires Steward 0.8.0 into ./opencode.json while preserving existing JSONC comments.",
+        "stewardCheck": "Runs a read-only prerequisite check across OpenCode 2.5.1 and all five vendor CLIs.",
         "substrateGlobal": "Adds hivemind-substrate to your global OpenCode plugin list.",
         "substrateProject": "Place this entry inside ./opencode.json to enable Substrate for this repository.",
         "substrateDaemon": "Initializes the local ~/.hivemind/ daemon, 4-tool MCP server, and optional 4-skill pack.",
         "reload": "Restart OpenCode V2 to load the configured plugins.",
-        "harnesses": "Optional: inspect discovered harnesses, config aliases, and /connect accounts inside OpenCode."
+        "harnesses": "Optional: open /acp-harnesses to inspect isolated vaults, /connect accounts, and capability-gated actions."
       }
     },
     "ledger": {
@@ -386,18 +415,18 @@
           "rows": [
             {
               "kind": "Package",
-              "what": "hmoc-steward-acp@0.7.1 (MIT open source)",
-              "value": "3 runtime deps, zero effect"
+              "what": "hmoc-steward-acp@0.8.0 (MIT read-only GitHub mirror)",
+              "value": "3 runtime deps · OpenCode 2.5.1"
             },
             {
-              "kind": "Harnesses",
-              "what": "devin, antigravity, claude-acp, cursor, github-copilot-acp",
-              "value": "5 active (Freebuff in legacy/)"
+              "kind": "Architecture",
+              "what": "@opencode/plugin/rpc (19 methods) + 5 isolated 0o700 vaults + text-only boundary",
+              "value": "createStewardAcpPlugin · Freebuff in legacy/"
             },
             {
-              "kind": "Security",
-              "what": "ForeignPermissionMediator + realpath containment",
-              "value": "48 protected anchors"
+              "kind": "Security & CI",
+              "what": "61 protected anchors + 13 home exact tails · HOL 100/100 (0 findings)",
+              "value": "3-OS 4-shard CI · 159/159 public suite"
             }
           ]
         },
@@ -432,7 +461,7 @@
       "referralsIntro": "Tools I use alongside Hivemind:",
       "referralFreebuff": "Freebuff",
       "referralZai": "Z.ai GLM Coding Plan",
-      "referralDisclosure": "Personal referral links (I earn credit if you sign up). Freebuff is an external tool and is not one of Steward 0.7.1's five active ACP harnesses."
+      "referralDisclosure": "Personal referral links (I earn credit if you sign up). Freebuff is an external tool and is not one of Steward 0.8.0's five active ACP harnesses."
     },
     "roadmap": {
       "eyebrow": "Next on the Horizon",
@@ -456,7 +485,7 @@
         },
         "blog": {
           "title": "Engineering Blog",
-          "description": "Deep dives on ACP v1-to-v2 spine translation, 48-anchor defense, and MemPalace.",
+          "description": "Deep dives on ACP v1-to-v2 spine translation, 61-anchor defense, and MemPalace.",
           "badge": "Next"
         }
       }
@@ -464,22 +493,79 @@
   },
   "steward": {
     "hero": {
-      "eyebrow": "hmoc-steward-acp@0.7.1 — MIT",
+      "eyebrow": "hmoc-steward-acp@0.8.0 — MIT",
       "accessibleHeadline": "Five official ACP harnesses wired as native OpenCode V2 models",
       "line1": "Harness-as-Model",
       "line2": "for OpenCode V2.",
-      "support": "Every active harness registers as a native OpenCode provider and builtin subagent delegate. Zero prompt-frame discovery, isolated /connect multi-account auth, barrier-aware /compact, and host-governed permissions.",
-      "installCommand": "opencode plugin add hmoc-steward-acp@0.7.1",
-      "installNote": "Targets OpenCode V2 (>=2.1.4 <3, baseline 2.4.5). Freebuff stays quarantined under legacy/."
+      "support": "Every active harness registers as a native OpenCode 2.5.1 provider and builtin subagent over @opencode/plugin/rpc. Zero prompt-frame discovery, 0o700 per-account vault isolation, hardened same-provider-auto SSE MCP bridging, text-only input validation, and host-governed permissions.",
+      "installCommand": "opencode plugin add hmoc-steward-acp@0.8.0",
+      "installNote": "Targets OpenCode V2 (>=2.1.4 <3, baseline 2.5.1) via createStewardAcpPlugin. Freebuff stays quarantined under legacy/.",
+      "metrics": {
+        "harnesses": "Active Harnesses",
+        "runtimeDeps": "Runtime Deps",
+        "protectedAnchors": "Protected Anchors",
+        "holScan": "HOL Security Scan"
+      }
+    },
+    "showcase": {
+      "eyebrow": "What Shipped in 0.8.0",
+      "heading": "Official RPC parity, isolated account vaults, and a hardened SSE bridge.",
+      "body": "Steward 0.8.0 replaces ad-hoc surface glue with @opencode/plugin/rpc, isolates every harness account inside its own 0o700 vault, and hardens loopback subagent bridging and telemetry.",
+      "expandPlate": "Inspect 0.8.0 architecture plate",
+      "tabs": [
+        {
+          "id": "rpc",
+          "label": "RPC & UI Parity",
+          "badge": "@opencode/plugin/rpc · ACP-V2-47",
+          "title": "Client-isolated TUI and Desktop parity with zero dead buttons",
+          "summary": "STEWARD_PROVIDER_RPC exposes 19 typed methods plus providers.changed so TUI /acp-harnesses and Desktop Settings > ACP Harnesses share one contract with zero server leakage.",
+          "bullets": [
+            "createStewardAcpPlugin exports the canonical 0.8.0 server factory wired to @opencode/plugin/rpc",
+            "TUI (/acp-harnesses) and Desktop GUI consume identical RPC endpoints with strict client-tier isolation",
+            "ACP-V2-47 capability gates keep unwired actions (Add harness [n], Apply update [U], Update from source [f]) false in production"
+          ],
+          "codeLabel": "STEWARD_PROVIDER_RPC contract",
+          "codeSample": "// 19 RPC methods + providers.changed\nexport { createStewardAcpPlugin } from \"hmoc-steward-acp\";\n// ACP-V2-47 capability gates (prod defaults)\n// addHarness: false | applyUpdate: false | updateFromSource: false"
+        },
+        {
+          "id": "isolation",
+          "label": "Account Vaults",
+          "badge": "0o700 / 0o600 · 5 layouts",
+          "title": "Per-account vault isolation across all five vendor harnesses",
+          "summary": "Each /connect account lives in its own 0o700 directory with 0o600 credentials, partitioned engine pools, and scrubbed ambient tokens so sessions never bleed across accounts.",
+          "bullets": [
+            "Vault root: <opencode-data>/hivemind-steward-oc-devin/accounts/<harness>/<account> (0o700 dirs, 0o600 files)",
+            "WorkspaceEnginePool keys live engines by ${cwd}\\0${accountKey} alongside AccountPartitionedMap state",
+            "Bidirectional /connect sync, zero-prompt verifyManualAuth, and stripIsolatedAccountEnv prevent ambient token leaks"
+          ],
+          "codeLabel": "Per-account vault tree",
+          "codeSample": "<opencode-data>/hivemind-steward-oc-devin/accounts/\n  devin/<acct>              # xdg-all (0o700)\n  antigravity/<acct>        # agy-dual (0o700)\n  claude-acp/<acct>         # claude-config-dir (0o700)\n  cursor/<acct>             # cursor-grok-xdg (0o700)\n  github-copilot-acp/<acct> # copilot-home-xdg (0o700)"
+        },
+        {
+          "id": "bridge",
+          "label": "SSE Bridge & Telemetry",
+          "badge": "same-provider-auto · text-only",
+          "title": "Hardened loopback SSE MCP bridge and honest native telemetry",
+          "summary": "Foreign harnesses dispatch .opencode/agents/*.md over an authenticated loopback Streamable HTTP SSE bridge while native usage, quota errors, and text-only limits stay explicit.",
+          "bullets": [
+            "http://127.0.0.1:<port>/mcp with 256-bit Bearer timingSafeEqual, 1 MiB / 15s body caps, 15s SSE keepalive, and parent Esc abort",
+            "bridge: true | \"same-provider\" | \"same-provider-auto\" | false with depth cap 2, continuation lineage, and role-narrowing guard",
+            "Native LanguageModelV3Usage + UsageBoundTracker, -32000 quota-vs-auth separation, 120k-char cold seeding, and text-only input boundary"
+          ],
+          "codeLabel": "Hardened loopback bridge",
+          "codeSample": "// Loopback SSE MCP bridge\nurl: \"http://127.0.0.1:<port>/mcp\"  // 256-bit Bearer (timingSafeEqual)\nlimits: { body: \"1 MiB\", timeout: \"15s\", maxDepth: 2 }\nmodalities: [\"text\"]  // ADVERTISED_INPUT_MODALITIES"
+        }
+      ]
     },
     "matrix": {
       "eyebrow": "Five Active Harnesses",
-      "heading": "Binary resolution, baselines, and vendor sign-in.",
-      "body": "Steward spawns unmodified official vendor CLIs over stdio ACP — never OAuth extractors or raw HTTP proxies.",
+      "heading": "Binary resolution, isolation vaults, baselines, and vendor sign-in.",
+      "body": "Steward 0.8.0 spawns unmodified official vendor CLIs over stdio ACP inside isolated 0o700 account vaults — never OAuth extractors or raw HTTP proxies.",
       "columns": {
         "provider": "Provider",
         "delegate": "Subagent",
         "aliases": "Aliases",
+        "isolation": "Isolation",
         "resolution": "Resolution Order",
         "baseline": "Baseline",
         "signIn": "Vendor Sign-In"
@@ -487,22 +573,29 @@
     },
     "security": {
       "eyebrow": "Host-Governed Defense",
-      "heading": "48 protected anchors. OpenCode rules always win.",
+      "heading": "61 protected anchors. 13 home exact tails. OpenCode rules always win.",
       "body": "ForeignPermissionMediator normalizes every incoming session/request_permission ask before OpenCode evaluates it. Explicit deny always wins; once never escalates to always.",
-      "anchorsCountLabel": "48 PROTECTED_PERMISSION_ANCHORS beat *:* allow",
+      "anchorsCountLabel": "61 PROTECTED_PERMISSION_ANCHORS beat *:* allow",
+      "homeTailsLabel": "+ 13 PROTECTED_HOME_EXACT_TAILS",
+      "holBadge": "HOL AI Plugin Scanner: 100/100 (0 findings)",
+      "probe": {
+        "inLabel": "IN",
+        "ruleLabel": "HOST RULE",
+        "decision": "OpenCode PermissionTable — Deny beats *:* allow"
+      },
       "anchorsSample": [
         ".env / .env.*",
         ".ssh/* & id_rsa",
         ".aws/credentials",
         ".git/config & hooks",
         "~/.local/share/opencode",
-        "vendor CLI auth stores"
+        "%APPDATA% & CLI auth stores"
       ],
       "rules": [
         {
-          "title": "Exact-Literal Shell Approvals",
-          "detail": "Persists exact literal shell commands with zero trailing * wildcards. Rejects pipes, wrappers (sudo, env), and nested shells (bash, python).",
-          "status": "Literal only"
+          "title": "Exact-Literal Shell & [d] Deny Store",
+          "detail": "Persists exact literal shell commands with zero trailing * wildcards, rejects pipes, wrappers (sudo, env), and nested shells (bash, python), and saves granular [d] denials per project, account, or provider.",
+          "status": "Literal + [d] deny"
         },
         {
           "title": "Scoped Webfetch Origins",
@@ -511,31 +604,33 @@
         },
         {
           "title": "Canonical realpath Containment",
-          "detail": "Verifies workspace root containment with a 40-hop symlink cap, 16 MiB read limit, and re-verification before writes.",
-          "status": "40-hop cap"
+          "detail": "Verifies workspace root containment with a 40-hop symlink cap, 16 MiB read cap, zero lexical fallback, and re-verification before writes.",
+          "status": "40-hop · 16 MiB"
         },
         {
-          "title": "Env Scrubbing & Redacted Diagnostics",
-          "detail": "Strips LD_*, DYLD_*, NODE_OPTIONS, BUN_OPTIONS, and host tokens from child harnesses; --diagnostics scrubs JWTs, PEM keys, emails, and $HOME.",
-          "status": "Redacted"
+          "title": "Env Scrubbing, Fail-Closed Keys & HOL 100/100",
+          "detail": "stripIsolatedAccountEnv strips ambient tokens and loader vars, opencode.json refuses credential-shaped keys fail-closed, --diagnostics scrubs secrets, and HOL AI Plugin Scanner scores 100/100 (0 findings).",
+          "status": "HOL 100/100"
         }
       ]
     },
     "console": {
-      "eyebrow": "Interactive 0.7.1 Terminal",
-      "heading": "Try CLI diagnostics, slash commands, subagents, or 0.6.x migrations.",
-      "body": "Run Steward 0.7.1 commands live in this simulator or type a retired 0.6.x command like /devin to inspect its native OpenCode V2 replacement.",
+      "eyebrow": "Interactive 0.8.0 Terminal",
+      "heading": "Try CLI diagnostics, slash commands, subagents, or migration checks.",
+      "body": "Run Steward 0.8.0 commands live in this simulator or type a retired 0.6.x or 0.7.x command like /devin to inspect its native OpenCode 2.5.1 replacement.",
       "inputLabel": "Command",
       "runButton": "Run",
       "examplesLabel": "Try a preset",
-      "migrationHint": "Retired 0.6.x slash wrappers now map straight to native OpenCode V2 surfaces."
+      "migrationHint": "Retired 0.6.x slash wrappers and 0.7.x exports now map straight to Steward 0.8.0 and native OpenCode V2 surfaces."
     },
     "config": {
       "eyebrow": "Per-Project Configuration",
       "heading": "Fail-closed overrides and clean single-line disable.",
-      "body": "Pin exact binaries, configure the opencode_subagent bridge (true | \"same-provider\" | \"same-provider-auto\" | false), or skip startup discovery per process.",
+      "body": "Pin exact binaries, configure the loopback SSE opencode_subagent bridge (true | \"same-provider\" | \"same-provider-auto\" | false), or skip startup discovery per process.",
       "snippetTitle": "opencode.json — harnesses.*",
-      "snippetJson": "{\n  \"harnesses\": {\n    \"antigravity\": { \"bin\": \"/path/to/agy\", \"bridge\": true },\n    \"cursor\": { \"bridge\": \"same-provider\" },\n    \"github-copilot\": { \"runtimeVariant\": \"cli\" }\n  }\n}",
+      "snippetJson": "{\n  \"harnesses\": {\n    \"antigravity\": { \"bin\": \"/path/to/agy\", \"bridge\": true },\n    \"cursor\": { \"bridge\": \"same-provider-auto\" },\n    \"github-copilot\": { \"runtimeVariant\": \"cli\" }\n  }\n}",
+      "credentialGuardTitle": "Fail-closed credential guard",
+      "credentialGuardBody": "Steward refuses credential-shaped keys inside opencode.json at load time. Keep tokens in official vendor CLI stores, 0o700 /connect vaults, or process environment variables.",
       "disableTitle": "Disable without uninstalling",
       "disableBody": "Prefix the plugin entry with a hyphen in global or project opencode.json to bypass Steward cleanly on next start.",
       "disableJson": "{\n  \"plugins\": [\"-hivemind-steward-oc-devin\"]\n}",
@@ -545,7 +640,7 @@
     "closing": {
       "line1": "Full MIT source.",
       "line2": "Zero lock-in.",
-      "body": "Audit every adapter, permission rule, and test fixture on GitHub, or run npx hmoc-steward-acp --diagnostics --json on your own machine.",
+      "body": "Audit every adapter, 61-anchor rule, and test fixture on the read-only MIT GitHub mirror, or run npx hmoc-steward-acp --diagnostics --json on your own machine.",
       "primary": "Configure install",
       "secondary": "Open GitHub"
     }
@@ -633,7 +728,7 @@
     "gallery": {
       "eyebrow": "Live Desktop Captures",
       "heading": "Seven Retina captures from the E4.6 Desktop Control Center.",
-      "body": "Captured directly from OpenCode V2 Desktop running side by side with Steward 0.7.1. Click any capture to inspect at full resolution.",
+      "body": "Captured directly from OpenCode V2 Desktop running side by side with Steward 0.8.0. Click any capture to inspect at full resolution.",
       "items": [
         "trajectory",
         "single-mention",
@@ -662,13 +757,13 @@
       "support": "Support"
     },
     "links": {
-      "steward": "Steward 0.7.1",
+      "steward": "Steward 0.8.0",
       "substrate": "Substrate",
       "stewardNpm": "hmoc-steward-acp",
       "substrateNpm": "hivemind-substrate",
       "stewardGithub": "Steward on GitHub",
       "substrateGithub": "Substrate on GitHub",
-      "video": "0.7.1 + E4.6 Demo",
+      "video": "Steward + E4.6 Demo",
       "channel": "YouTube @Elecosys",
       "kofi": "Ko-fi",
       "bmc": "Buy Me a Coffee"

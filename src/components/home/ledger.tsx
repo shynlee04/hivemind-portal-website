@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { LINKS, ROADMAP_ITEMS } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
-import styles from "./home.module.css";
+import styles from "./home-install-ledger.module.css";
 
 export function HomeLedger({
   dict,
@@ -16,7 +16,6 @@ export function HomeLedger({
         <p className="section-kicker">{ledger.eyebrow}</p>
         <h2 className="section-heading">{ledger.heading}</h2>
 
-        {/* Clean Swiss two-column ruled specification table */}
         <div
           className={styles.specTableGrid}
           role="region"
@@ -38,7 +37,6 @@ export function HomeLedger({
           ))}
         </div>
 
-        {/* Candid founder support & transparent disclosure */}
         <div className={styles.supportersBand} data-testid="supporters-panel">
           <div className={styles.supportersLeft}>
             <p className="section-kicker">{supporters.eyebrow}</p>
@@ -92,7 +90,6 @@ export function HomeLedger({
           </div>
         </div>
 
-        {/* Sleek hairline-divided horizon strip — zero 4-card SaaS bloat */}
         <div className={styles.horizonBlock} data-testid="roadmap-section">
           <div className={styles.horizonHead}>
             <div>

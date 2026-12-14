@@ -231,6 +231,14 @@ pre {
   color: var(--instrument-muted);
 }
 
+.band-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
 /* Precision button family — one architectural system */
 .btn {
   display: inline-flex;

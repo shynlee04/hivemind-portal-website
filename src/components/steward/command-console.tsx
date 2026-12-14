@@ -10,6 +10,17 @@ import {
 import type { Locale, PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./steward.module.css";
 
+const PRESET_ORDER = [
+  "npx hmoc-steward-acp --check",
+  "npx hmoc-steward-acp --diagnostics --json",
+  "npx hmoc-steward-acp --project .",
+  "/acp-harnesses",
+  "/connect",
+  "/compact",
+  "harnesses.cursor",
+  "subagent antigravity-delegate",
+] as const;
+
 export function CommandConsole({
   dict,
   locale,
@@ -27,6 +38,22 @@ export function CommandConsole({
   );
   const examples = useMemo(() => commandExamples(locale), [locale]);
   const commandCatalog = useMemo(() => listPluginCommands(locale), [locale]);
+  const presets = useMemo(() => {
+    const catalogKeys = new Set(commandCatalog.map((cmd) => cmd.key));
+    const ordered: Array<string> = [];
+    for (const key of PRESET_ORDER) {
+      if (catalogKeys.has(key) || examples.includes(key)) {
+        ordered.push(key);
+      }
+    }
+    for (const example of examples) {
+      if (!ordered.includes(example)) {
+        ordered.push(example);
+      }
+    }
+    return ordered;
+  }, [commandCatalog, examples]);
+  const activeCommand = submitted.trim();
 
   const runCommandText = (next: string) => {
     setInput(next);
@@ -78,20 +105,27 @@ export function CommandConsole({
             <div className={styles.examplesBox}>
               <span className={styles.examplesLabel}>{section.examplesLabel}</span>
               <div className={styles.exampleRow}>
-                {examples.map((example) => (
-                  <button
-                    key={example}
-                    type="button"
-                    className={styles.exampleBtn}
-                    data-testid={`command-example-${example}`}
-                    onClick={() => runCommandText(example)}
-                  >
-                    <code>{example}</code>
-                  </button>
-                ))}
+                {presets.map((example) => {
+                  const active = activeCommand === example;
+                  return (
+                    <button
+                      key={example}
+                      type="button"
+                      className={styles.exampleBtn}
+                      data-active={active ? "true" : "false"}
+                      aria-pressed={active}
+                      data-testid={`command-example-${example}`}
+                      onClick={() => runCommandText(example)}
+                    >
+                      <code>{example}</code>
+                    </button>
+                  );
+                })}
                 <button
                   type="button"
                   className={styles.exampleBtn}
+                  data-active={activeCommand === "/devin" ? "true" : "false"}
+                  aria-pressed={activeCommand === "/devin"}
                   data-testid="command-example-retired"
                   onClick={() => runCommandText("/devin")}
                 >

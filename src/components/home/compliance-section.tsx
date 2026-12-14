@@ -1,12 +1,13 @@
+import { PRODUCTS } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
-import styles from "./home.module.css";
+import styles from "./home-media-compliance.module.css";
 
 export function ComplianceSection({
   compliance,
 }: {
   readonly compliance: PortalDictionary["home"]["compliance"];
 }) {
-  const { comparison, tosBanner } = compliance;
+  const { comparison, tosBanner, holTrust } = compliance;
 
   return (
     <section className="band band-canvas" data-testid="compliance-section">
@@ -19,7 +20,6 @@ export function ComplianceSection({
           <p className={styles.editorialLead}>{compliance.body}</p>
         </div>
 
-        {/* Pure Swiss typographic architectural diff — zero boxed card clichés */}
         <div className={styles.diffColumns}>
           <article className={styles.diffColLegacy}>
             <div className={styles.diffColHead}>
@@ -27,7 +27,7 @@ export function ComplianceSection({
               <span className={styles.diffStatusMuted}>{comparison.legacyVersion}</span>
             </div>
             <p className={styles.diffBigNum} aria-hidden="true">
-              11
+              {comparison.legacyMetric}
             </p>
             <ul className={styles.diffList}>
               {comparison.legacyPoints.map((point) => (
@@ -44,7 +44,7 @@ export function ComplianceSection({
               <span className={styles.diffStatusCobalt}>{comparison.currentVersion}</span>
             </div>
             <p className={styles.diffBigNumCobalt} aria-hidden="true">
-              3
+              {PRODUCTS.steward.runtimeDeps}
             </p>
             <ul className={styles.diffList}>
               {comparison.currentPoints.map((point) => (
@@ -56,16 +56,27 @@ export function ComplianceSection({
           </article>
         </div>
 
-        {/* Clean architectural ToS Section 6 stance — hairline ruled white sheet */}
-        <aside className={styles.tosSheet} data-testid="tos-compliance-banner">
-          <div className={styles.tosBadgeCol}>
-            <span className={styles.tosDateTag}>{tosBanner.badge}</span>
-          </div>
-          <div className={styles.tosCopyCol}>
-            <h3 className={styles.tosTitle}>{tosBanner.title}</h3>
-            <p className={styles.tosBody}>{tosBanner.body}</p>
-          </div>
-        </aside>
+        <div className={styles.trustGrid}>
+          <aside className={styles.tosSheet} data-testid="tos-compliance-banner">
+            <div className={styles.tosBadgeCol}>
+              <span className={styles.tosDateTag}>{tosBanner.badge}</span>
+            </div>
+            <div className={styles.tosCopyCol}>
+              <h3 className={styles.tosTitle}>{tosBanner.title}</h3>
+              <p className={styles.tosBody}>{tosBanner.body}</p>
+            </div>
+          </aside>
+
+          <aside className={styles.holSheet} data-testid="hol-trust-sheet">
+            <div className={styles.tosBadgeCol}>
+              <span className={styles.holBadgeTag}>{holTrust.badge}</span>
+            </div>
+            <div className={styles.tosCopyCol}>
+              <h3 className={styles.tosTitle}>{holTrust.title}</h3>
+              <p className={styles.tosBody}>{holTrust.body}</p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );

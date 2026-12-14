@@ -4,11 +4,13 @@ import {
   InfographicIdSchema,
   LocaleSchema,
   PortalDictionarySchema,
+  StewardShotIdSchema,
   SubstrateShotIdSchema,
   SUPPORTED_LOCALES,
   type InfographicId,
   type Locale,
   type PortalDictionary,
+  type StewardShotId,
   type SubstrateShotId,
 } from "./schema";
 
@@ -16,11 +18,13 @@ export {
   InfographicIdSchema,
   LocaleSchema,
   PortalDictionarySchema,
+  StewardShotIdSchema,
   SubstrateShotIdSchema,
   SUPPORTED_LOCALES,
   type InfographicId,
   type Locale,
   type PortalDictionary,
+  type StewardShotId,
   type SubstrateShotId,
 };
 

@@ -1,3 +1,4 @@
+import { ShieldAlert } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
 import styles from "./steward.module.css";
@@ -68,6 +69,23 @@ export function StewardConfig({
             </div>
           </div>
         </div>
+
+        <aside
+          className={styles.credentialGuard}
+          data-testid="credential-guard-callout"
+        >
+          <span className={styles.credentialGuardIcon} aria-hidden="true">
+            <ShieldAlert size={16} />
+          </span>
+          <div className={styles.credentialGuardCopy}>
+            <h3 className={styles.credentialGuardTitle}>
+              {config.credentialGuardTitle}
+            </h3>
+            <p className={styles.credentialGuardBody}>
+              {config.credentialGuardBody}
+            </p>
+          </div>
+        </aside>
       </div>
     </section>
   );

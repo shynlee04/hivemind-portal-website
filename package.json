@@ -2,7 +2,7 @@
   "name": "hivemind-portal-website",
   "version": "0.2.0",
   "private": true,
-  "description": "Bilingual (EN/VI) public showcase for the Hivemind OpenCode V2 ecosystem: Steward (hmoc-steward-acp@0.7.1) and Substrate (hivemind-substrate)",
+  "description": "Bilingual (EN/VI) public showcase for the Hivemind OpenCode V2 ecosystem: Steward (hmoc-steward-acp@0.8.0) and Substrate (hivemind-substrate)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

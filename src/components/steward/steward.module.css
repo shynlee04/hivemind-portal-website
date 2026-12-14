@@ -130,7 +130,7 @@
 
 .heroMetrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--rule-strong);
   padding-top: 1rem;
   gap: 1rem;
@@ -196,7 +196,20 @@
 }
 
 .matrixTable tbody tr:hover td {
-  background: var(--canvas);
+  background: var(--sheet);
+}
+
+.isolationBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.52rem;
+  border-radius: var(--radius-xs);
+  background: var(--cobalt-tint);
+  border: 1px solid var(--cobalt-line);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cobalt);
+  white-space: nowrap;
 }
 
 .providerCell {
@@ -260,6 +273,7 @@
 
 .anchorSheet,
 .rulesSheet {
+  min-width: 0;
   background: var(--sheet);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-sm);
@@ -286,6 +300,46 @@
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.securityMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.homeTailsTag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--canvas);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xs);
+  padding: 0.25rem 0.55rem;
+}
+
+.holVerifiedPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-xs);
+  background: var(--signal-ok-tint);
+  border: 1px solid rgba(14, 130, 89, 0.28);
+  font-family: var(--font-mono-stack);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--signal-ok);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.holVerifiedPill svg {
+  flex-shrink: 0;
 }
 
 .anchorList {
@@ -444,6 +498,7 @@
 }
 
 .consoleLeft {
+  min-width: 0;
   display: grid;
   gap: 1.35rem;
 }
@@ -550,6 +605,7 @@
 .catalogKey {
   font-size: 0.8125rem;
   color: #ffffff;
+  overflow-wrap: anywhere;
 }
 
 .catalogWhat {
@@ -611,8 +667,26 @@
   word-break: break-word;
 }
 
+.tuiLine[data-tone="prompt"] .tuiText {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tuiLine[data-tone="agent"] .tuiText,
 .tuiLine[data-tone="accent"] .tuiText {
   color: #8ea5ff;
+}
+
+.tuiLine[data-tone="tool"] .tuiText {
+  color: #7dd3fc;
+}
+
+.tuiLine[data-tone="plan"] .tuiText {
+  color: #fcd34d;
+}
+
+.tuiLine[data-tone="muted"] .tuiText {
+  color: var(--instrument-muted);
 }
 
 .tuiLine[data-tone="ok"] .tuiText {
@@ -672,6 +746,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  flex: none;
+  white-space: nowrap;
   min-height: 34px;
   padding: 0.3rem 0.65rem;
   background: var(--canvas);
@@ -697,6 +773,42 @@
   overflow-x: auto;
   font-size: 0.85rem;
   line-height: 1.58;
+}
+
+.credentialGuard {
+  margin-top: 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--canvas);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--signal-warn);
+  border-radius: var(--radius-xs);
+}
+
+.credentialGuardIcon {
+  color: var(--signal-warn);
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+.credentialGuardCopy {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.credentialGuardTitle {
+  font-family: var(--font-display-stack);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.credentialGuardBody {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-secondary);
 }
 
 /* Closing */
@@ -734,7 +846,13 @@
   .mediatorGrid,
   .consoleGrid,
   .configGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .heroMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

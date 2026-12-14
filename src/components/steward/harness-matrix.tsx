@@ -8,7 +8,7 @@ export function HarnessMatrix({
   readonly matrix: PortalDictionary["steward"]["matrix"];
 }) {
   return (
-    <section className="band band-sheet" data-testid="steward-harness-matrix">
+    <section className="band band-canvas" data-testid="steward-harness-matrix">
       <div className="container">
         <p className="section-kicker">{matrix.eyebrow}</p>
         <h2 className="section-heading">{matrix.heading}</h2>
@@ -21,6 +21,7 @@ export function HarnessMatrix({
                 <th>{matrix.columns.provider}</th>
                 <th>{matrix.columns.delegate}</th>
                 <th>{matrix.columns.aliases}</th>
+                <th>{matrix.columns.isolation}</th>
                 <th>{matrix.columns.resolution}</th>
                 <th>{matrix.columns.baseline}</th>
                 <th>{matrix.columns.signIn}</th>
@@ -46,6 +47,14 @@ export function HarnessMatrix({
                         </code>
                       ))}
                     </div>
+                  </td>
+                  <td>
+                    <code
+                      className={styles.isolationBadge}
+                      data-testid={`matrix-isolation-${harness.id}`}
+                    >
+                      {harness.isolationLayout}
+                    </code>
                   </td>
                   <td>
                     <span className={styles.resolutionText}>

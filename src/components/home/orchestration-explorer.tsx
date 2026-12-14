@@ -4,7 +4,7 @@ import { ArrowUpRight, Play } from "lucide-react";
 import { useState } from "react";
 import { getHarnessById, LINKS, type HarnessId } from "@/modules/ecosystem";
 import type { PortalDictionary } from "@/modules/locale-dictionary";
-import styles from "./home.module.css";
+import styles from "./home-hero-orchestration.module.css";
 
 export function OrchestrationExplorer({
   orchestration,
@@ -24,7 +24,7 @@ export function OrchestrationExplorer({
   return (
     <section className="band band-sheet" data-testid="orchestration-explorer">
       <div className="container">
-        <div className={styles.bandHeadRow}>
+        <div className="band-head-row">
           <div>
             <p className="section-kicker">{orchestration.eyebrow}</p>
             <h2 className="section-heading">{orchestration.heading}</h2>
@@ -100,21 +100,29 @@ export function OrchestrationExplorer({
 
               <dl className={styles.specKeyRow}>
                 <div className={styles.specKeyCell}>
-                  <dt>Provider ID</dt>
+                  <dt>{orchestration.specLabels.providerId}</dt>
                   <dd>
                     <code>{activeHarnessSpec.providerId}</code>
                   </dd>
                 </div>
                 <div className={styles.specKeyCell}>
-                  <dt>Subagent</dt>
+                  <dt>{orchestration.specLabels.subagent}</dt>
                   <dd>
                     <code>{activeHarnessSpec.delegateAgent}</code>
                   </dd>
                 </div>
                 <div className={styles.specKeyCell}>
-                  <dt>Sample Ref</dt>
+                  <dt>{orchestration.specLabels.sampleRef}</dt>
                   <dd>
                     <code>{activeHarnessSpec.sampleRef}</code>
+                  </dd>
+                </div>
+                <div className={styles.specKeyCell}>
+                  <dt>{orchestration.specLabels.isolation}</dt>
+                  <dd>
+                    <code className={styles.isolationBadge}>
+                      {activeHarnessSpec.isolationLayout}
+                    </code>
                   </dd>
                 </div>
               </dl>

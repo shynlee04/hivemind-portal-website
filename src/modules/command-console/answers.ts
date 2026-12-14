@@ -3,6 +3,12 @@ import type { Locale } from "@/modules/locale-dictionary";
 
 export type CommandGroup = "cli" | "tui" | "subagent" | "config";
 
+export interface MigrationCopy {
+  readonly summary: string;
+  readonly replace: string;
+  readonly why: string;
+}
+
 export interface ConsoleCopy {
   readonly groupLabels: Record<CommandGroup, string>;
   readonly commands: ReadonlyArray<{
@@ -108,27 +114,27 @@ export interface ConsoleCopy {
   };
   readonly retiredMigration: {
     readonly titlePrefix: string;
-    readonly hostedSummary: string;
-    readonly quarantinedSummary: string;
-    readonly delegateSummary: string;
-    readonly setupSummary: string;
     readonly labels: {
       readonly retired: string;
       readonly replaceWith: string;
       readonly why: string;
     };
-    readonly hostedReplace: string;
-    readonly hostedWhy: string;
-    readonly quarantinedReplace: string;
-    readonly quarantinedWhy: string;
-    readonly delegateReplace: string;
-    readonly delegateWhy: string;
-    readonly setupReplace: string;
-    readonly setupWhy: string;
+    readonly hosted: MigrationCopy;
+    readonly quarantined: MigrationCopy;
+    readonly delegate: MigrationCopy;
+    readonly setup: MigrationCopy;
+    readonly factory: MigrationCopy;
+    readonly cliArgs: {
+      readonly steward: MigrationCopy;
+      readonly copilot: MigrationCopy;
+    };
+    readonly oauthLegacy: MigrationCopy;
   };
   readonly unknown: { readonly title: string; readonly summary: string };
   readonly emptyTitle: string;
 }
+
+const diagnosticsJson = '{"steward":"0.8.0","host":"2.5.1","runtimeDeps":3,"anchors":61,"homeExactTails":13,"holScore":"100/100","harnesses":5}';
 
 export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
   en: {
@@ -162,12 +168,12 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       {
         group: "tui",
         key: "/connect",
-        what: "Sync multi-account vendor logins (GROK_HOME, CLAUDE_CONFIG_DIR, COPILOT_HOME)",
+        what: "Sync the multi-account vault in both directions with /acp-harnesses",
       },
       {
         group: "tui",
         key: "/compact",
-        what: "Barrier-aware in-place compaction or clean rotate-fresh session",
+        what: "Compact in place or seed a fresh session with protected history",
       },
       {
         group: "subagent",
@@ -177,27 +183,27 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       {
         group: "subagent",
         key: "subagent antigravity-delegate",
-        what: "Run Antigravity child turns (internal foreign children map to ses_fsub*)",
+        what: "Run Antigravity child turns with automatic quota failover",
       },
       {
         group: "subagent",
         key: "subagent claude-acp-delegate",
-        what: "Dispatch Claude Agent ACP (0.115.0) as a builtin subagent",
+        what: "Dispatch Claude Agent ACP (0.117.1) as a builtin subagent",
       },
       {
         group: "subagent",
         key: "subagent cursor-delegate",
-        what: "Dispatch Cursor / Grok Build 2.x as a builtin subagent",
+        what: "Dispatch Cursor (2026.12.10 / Grok Build) as a builtin subagent",
       },
       {
         group: "subagent",
         key: "subagent github-copilot-delegate",
-        what: "Dispatch GitHub Copilot ACP (leaves built-in github-copilot untouched)",
+        what: "Dispatch GitHub Copilot ACP (1.0.125) without changing github-copilot",
       },
       {
         group: "config",
         key: "harnesses.cursor",
-        what: "Configure bin, bridge mode (true | same-provider | false), or aliases",
+        what: "Configure the Cursor binary, same-provider-auto bridge, or aliases",
       },
       {
         group: "config",
@@ -224,11 +230,12 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
         "Read-only prerequisite scan across OpenCode V2 (>=2.1.4 <3) and all 5 Harness CLIs. Writes zero files and runs zero prompt frames.",
       lines: [
         { tone: "prompt", label: "cli", text: "npx hmoc-steward-acp --check" },
-        { tone: "ok", label: "host", text: "OpenCode V2 2.4.5 · plugin API ok" },
-        { tone: "agent", label: "devin", text: "devin acp (3000.16.16) · signed in" },
-        { tone: "agent", label: "antigravity", text: "agy acp (1.5.25) · fallback 1.4.3 ready" },
-        { tone: "agent", label: "cursor", text: "grok / cursor-agent (2026.12.04) · GROK_HOME ok" },
-        { tone: "muted", label: "copilot", text: "copilot --acp (1.0.121) · Auto / Account default" },
+        { tone: "ok", label: "host", text: "OpenCode 2.5.1 · plugin API ok" },
+        { tone: "agent", label: "devin", text: "devin 3000.16.16 · signed in" },
+        { tone: "agent", label: "antigravity", text: "agy 1.5.30 · managed 1.4.3 (macOS/Win)" },
+        { tone: "agent", label: "claude-acp", text: "claude-agent-acp 0.117.1" },
+        { tone: "agent", label: "cursor", text: "cursor 2026.12.10 (Grok Build)" },
+        { tone: "agent", label: "copilot", text: "copilot 1.0.125 / 1.580.1 · CLI / language server" },
       ],
     },
     cliDiagnostics: {
@@ -238,46 +245,49 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       lines: [
         { tone: "prompt", label: "cli", text: "npx hmoc-steward-acp --diagnostics --json" },
         { tone: "tool", label: "redact", text: "scrubbed: tokens, JWTs, PEM keys, emails, $HOME" },
-        { tone: "ok", label: "status", text: '{"steward":"0.7.1","runtimeDeps":3,"anchors":48,"harnesses":5}' },
+        { tone: "ok", label: "status", text: diagnosticsJson },
       ],
     },
     cliProject: {
       title: "npx hmoc-steward-acp --project .",
       summary:
-        "Wires hmoc-steward-acp@0.7.1 into ./opencode.json while preserving comments and keeping zero vendor secrets in project config.",
+        "Adds hmoc-steward-acp@0.8.0 to ./opencode.json without changing comments or storing vendor secrets.",
       lines: [
         { tone: "prompt", label: "cli", text: "npx hmoc-steward-acp --project ." },
-        { tone: "tool", label: "patch", text: './opencode.json -> plugins: ["hmoc-steward-acp@0.7.1"]' },
+        { tone: "tool", label: "patch", text: './opencode.json -> plugins: ["hmoc-steward-acp@0.8.0"]' },
         { tone: "ok", label: "next", text: "Restart OpenCode V2 or inspect with --check" },
       ],
     },
     tuiHarnesses: {
       title: "/acp-harnesses",
       summary:
-        "Opens Steward's RPC-isolated TUI dialog (mirrors Settings > ACP Harnesses in Desktop) to inspect active baselines, aliases, and isolated account stores.",
+        "Manage harnesses and accounts in the TUI or in Desktop under Settings > ACP Harnesses.",
       lines: [
         { tone: "prompt", label: "tui", text: "/acp-harnesses" },
-        { tone: "agent", label: "rpc", text: "STEWARD_PROVIDER_RPC · 5 harnesses registered" },
-        { tone: "ok", label: "accounts", text: "devin | antigravity | claude-acp | cursor | github-copilot-acp" },
+        { tone: "agent", label: "rpc", text: "@opencode/plugin/rpc · STEWARD_PROVIDER_RPC · 19 methods" },
+        { tone: "ok", label: "harnesses", text: "devin | antigravity | claude-acp | cursor | github-copilot-acp" },
+        { tone: "tool", label: "menu", text: "[a] Multi-account vault · [d] Granular deny store" },
+        { tone: "tool", label: "menu", text: "[i] Bridge policy · [v] Write-only secrets" },
+        { tone: "muted", label: "ACP-V2-47", text: "Capability-gated actions [n], [U], [f] are disabled by default in production." },
       ],
     },
     tuiConnect: {
       title: "/connect",
       summary:
-        "Uses OpenCode's native /connect flow synced with /acp-harnesses so each account stays isolated in vendor directories (GROK_HOME, CLAUDE_CONFIG_DIR, COPILOT_HOME).",
+        "OpenCode's /connect and Steward's /acp-harnesses sync the multi-account vault in both directions.",
       lines: [
         { tone: "prompt", label: "tui", text: "/connect" },
-        { tone: "tool", label: "auth", text: "Isolated vendor home · zero credentials in opencode.json" },
-        { tone: "ok", label: "synced", text: "Catalog refreshed via bounded session/new (0 prompt frames)" },
+        { tone: "tool", label: "vault", text: "Isolated 0o700 account directories · no credentials in opencode.json" },
+        { tone: "ok", label: "auth", text: "verifyManualAuth · 0 prompt frames" },
       ],
     },
     tuiCompact: {
       title: "/compact",
       summary:
-        "Barrier-aware compaction: warm ACP peers compact in place preserving role scope; cold or native barriers cleanly rotate-fresh and replay post-barrier turns.",
+        "Steward saves supportsCompact when Turn 1 ends. Warm ACP peers can compact in place. Cold or native barriers require a fresh session.",
       lines: [
         { tone: "prompt", label: "tui", text: "/compact" },
-        { tone: "plan", label: "barrier", text: "Warm peer: in-place · Cold barrier: rotate-fresh + replay" },
+        { tone: "plan", label: "seed", text: "Cold start · 120k-character protected-tail seeding · replay post-barrier turns" },
         { tone: "ok", label: "state", text: "SessionBindingDocument updated · zero duplicate prompts" },
       ],
     },
@@ -296,17 +306,17 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       defaultTask: "inspect failing checks and propose minimal patch",
       harnesses: {
         devin: { session: "ses_4f9c…", model: "devin/swe-2-high#max" },
-        antigravity: { session: "ses_7Kq2…", model: "antigravity/gemini-4-neon#xhigh" },
-        "claude-acp": { session: "ses_9Ac1…", model: "claude-acp (0.115.0)" },
-        cursor: { session: "ses_2Cr8…", model: "cursor (Grok Build 2.x)" },
-        "github-copilot-acp": { session: "ses_5Cp4…", model: "nd-delegate (Auto / Account default)" },
+        antigravity: { session: "ses_7Kq2…", model: "antigravity/gemini-4-neon#xhigh · child quota failover to gemini-4-hydrogen#xhigh" },
+        "claude-acp": { session: "ses_9Ac1…", model: "claude-acp (0.117.1)" },
+        cursor: { session: "ses_2Cr8…", model: "cursor (2026.12.10 / Grok Build)" },
+        "github-copilot-acp": { session: "ses_5Cp4…", model: "copilot (1.0.125) · nd-delegate (Auto / Account default)" },
       },
     },
     configSnippet: {
       title: "opencode.json · harnesses.*",
       summary:
         "Per-project harness tuning: override explicit bin (fails closed if missing), configure opencode_subagent bridge mode, or select Copilot runtimeVariant.",
-      note: 'Aliases accepted: claude -> claude-acp; grok-build / grok -> cursor. Retired 0.6.x keys refuse load.',
+      note: "Steward fails closed. The plugin refuses to load if opencode.json contains credential keys such as apiKey, token, or secret.",
     },
     envBypass: {
       title: "HMOC_STEWARD_STARTUP_DISCOVERY=off",
@@ -328,35 +338,61 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       ],
     },
     retiredMigration: {
-      titlePrefix: "Retired 0.6.x command · ",
-      hostedSummary:
-        "0.7.1 replaced custom 0.6.x hosted-session slash commands with native Harness-as-Model: pick the provider/model directly in OpenCode's model picker.",
-      quarantinedSummary:
-        "Freebuff was quarantined under legacy/ before 0.7.0 and is NOT one of Steward's 5 active ACP Harnesses.",
-      delegateSummary:
-        "0.7.1 retired the custom delegate facade in favor of OpenCode's native builtin subagent tool.",
-      setupSummary:
-        "0.7.1 removed setup wizards and doctor tools: startup discovery is zero-setup, and diagnostics moved to CLI --check / --diagnostics and /acp-harnesses.",
+      titlePrefix: "Retired in Steward 0.8.0 or earlier · ",
       labels: {
         retired: "retired",
-        replaceWith: "0.7.1",
+        replaceWith: "0.8.0",
         why: "change",
       },
-      hostedReplace: "Select devin/* or antigravity/* in OpenCode's model picker (or /acp-harnesses)",
-      hostedWhy: "OpenCode V2 natively owns root transcripts, diffs, and permissions",
-      quarantinedReplace: "Use devin, antigravity, claude-acp, cursor, or github-copilot-acp",
-      quarantinedWhy: "Quarantined to legacy/ · Freebuff remains external-only via referral",
-      delegateReplace: "subagent devin-delegate | subagent antigravity-delegate | subagent cursor-delegate",
-      delegateWhy: "Native OpenCode child sessions with session/load and ses_fsub* projection",
-      setupReplace: "npx hmoc-steward-acp --check  |  --diagnostics --json  |  /acp-harnesses",
-      setupWhy: "Zero-setup startup discovery (0 prompt frames) + native /connect auth",
+      hosted: {
+        summary: "Steward 0.8.0 uses native models instead of the 0.6.x hosted-session commands.",
+        replace: "Select devin/* or antigravity/* in OpenCode's model picker (or /acp-harnesses)",
+        why: "OpenCode V2 owns root transcripts, diffs, and permissions.",
+      },
+      quarantined: {
+        summary: "Freebuff is not one of Steward's 5 active ACP harnesses.",
+        replace: "Use devin, antigravity, claude-acp, cursor, or github-copilot-acp",
+        why: "The runtime stays in legacy/. The referral link is external.",
+      },
+      delegate: {
+        summary: "Steward 0.8.0 uses OpenCode's built-in subagent tool instead of the custom delegate command.",
+        replace: "subagent devin-delegate | subagent antigravity-delegate | subagent cursor-delegate",
+        why: "Native OpenCode child sessions support session/load and ses_fsub* projection.",
+      },
+      setup: {
+        summary: "Steward 0.8.0 discovers harnesses at startup without a setup wizard.",
+        replace: "npx hmoc-steward-acp --check  |  --diagnostics --json  |  /acp-harnesses",
+        why: "Discovery sends no prompt frames. Use /connect to sign in.",
+      },
+      factory: {
+        summary: "Steward 0.8.0 replaces the legacy 0.7.x factory export.",
+        replace: "createStewardAcpPlugin",
+        why: "The new server factory uses @opencode/plugin/rpc.",
+      },
+      cliArgs: {
+        steward: {
+          summary: "Steward 0.8.0 replaces the preview and apply subcommands with flags.",
+          replace: "npx hmoc-steward-acp --check  |  --diagnostics --json  |  --project .",
+          why: "Check prerequisites, print redacted diagnostics, or patch ./opencode.json.",
+        },
+        copilot: {
+          summary: "Use the current GitHub Copilot CLI sign-in command.",
+          replace: "copilot login",
+          why: "The login command no longer needs an auth subcommand.",
+        },
+      },
+      oauthLegacy: {
+        summary: "Antigravity now uses one Google sign-in option for both account types.",
+        replace: 'Select "Google account (Personal or Enterprise)" in /connect.',
+        why: "The separate enterprise OAuth option is no longer available.",
+      },
     },
     unknown: {
-      title: "Not a 0.7.1 Steward command",
+      title: "Not a 0.8.0 Steward command",
       summary:
         "Try npx hmoc-steward-acp --check, /acp-harnesses, /compact, subagent antigravity-delegate, or harnesses.cursor.",
     },
-    emptyTitle: "Type a 0.7.1 command",
+    emptyTitle: "Type a 0.8.0 command",
   },
   vi: {
     groupLabels: {
@@ -389,12 +425,12 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       {
         group: "tui",
         key: "/connect",
-        what: "Đồng bộ đa tài khoản vendor (GROK_HOME, CLAUDE_CONFIG_DIR, COPILOT_HOME)",
+        what: "Đồng bộ hai chiều kho đa tài khoản với /acp-harnesses",
       },
       {
         group: "tui",
         key: "/compact",
-        what: "Nén tại chỗ có nhận thức barrier hoặc xoay phiên mới sạch sẽ",
+        what: "Nén tại chỗ hoặc tạo phiên mới từ phần lịch sử được bảo vệ",
       },
       {
         group: "subagent",
@@ -404,27 +440,27 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       {
         group: "subagent",
         key: "subagent antigravity-delegate",
-        what: "Chạy lượt con Antigravity (subagent nội bộ ánh xạ lên ses_fsub*)",
+        what: "Tự chuyển mô hình khi phiên con Antigravity hết hạn mức",
       },
       {
         group: "subagent",
         key: "subagent claude-acp-delegate",
-        what: "Giao việc cho Claude Agent ACP (0.115.0) qua builtin subagent",
+        what: "Giao việc cho Claude Agent ACP (0.117.1) qua builtin subagent",
       },
       {
         group: "subagent",
         key: "subagent cursor-delegate",
-        what: "Giao việc cho Cursor / Grok Build 2.x qua builtin subagent",
+        what: "Giao việc cho Cursor (2026.12.10 / Grok Build) qua builtin subagent",
       },
       {
         group: "subagent",
         key: "subagent github-copilot-delegate",
-        what: "Giao việc cho GitHub Copilot ACP (giữ nguyên github-copilot mặc định)",
+        what: "Giao việc cho GitHub Copilot ACP (1.0.125), giữ nguyên github-copilot mặc định",
       },
       {
         group: "config",
         key: "harnesses.cursor",
-        what: "Cấu hình bin, chế độ bridge (true | same-provider | false), hoặc alias",
+        what: "Cấu hình tệp thực thi Cursor, bridge same-provider-auto hoặc bí danh",
       },
       {
         group: "config",
@@ -451,11 +487,12 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
         "Quét điều kiện đọc-chỉ trên OpenCode V2 (>=2.1.4 <3) và cả 5 CLI harness. Không ghi file và không gửi frame prompt nào.",
       lines: [
         { tone: "prompt", label: "cli", text: "npx hmoc-steward-acp --check" },
-        { tone: "ok", label: "host", text: "OpenCode V2 2.4.5 · plugin API đạt" },
-        { tone: "agent", label: "devin", text: "devin acp (3000.16.16) · đã đăng nhập" },
-        { tone: "agent", label: "antigravity", text: "agy acp (1.5.25) · dự phòng 1.4.3 sẵn sàng" },
-        { tone: "agent", label: "cursor", text: "grok / cursor-agent (2026.12.04) · GROK_HOME đạt" },
-        { tone: "muted", label: "copilot", text: "copilot --acp (1.0.121) · Auto / Account default" },
+        { tone: "ok", label: "host", text: "OpenCode 2.5.1 · API plugin đạt yêu cầu" },
+        { tone: "agent", label: "devin", text: "devin 3000.16.16 · đã đăng nhập" },
+        { tone: "agent", label: "antigravity", text: "agy 1.5.30 · bản do Steward quản lý 1.4.3 (macOS/Win)" },
+        { tone: "agent", label: "claude-acp", text: "claude-agent-acp 0.117.1" },
+        { tone: "agent", label: "cursor", text: "cursor 2026.12.10 (Grok Build)" },
+        { tone: "agent", label: "copilot", text: "copilot 1.0.125 / 1.580.1 · CLI / máy chủ ngôn ngữ" },
       ],
     },
     cliDiagnostics: {
@@ -465,46 +502,49 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       lines: [
         { tone: "prompt", label: "cli", text: "npx hmoc-steward-acp --diagnostics --json" },
         { tone: "tool", label: "redact", text: "đã che: token, JWT, PEM key, email, $HOME" },
-        { tone: "ok", label: "status", text: '{"steward":"0.7.1","runtimeDeps":3,"anchors":48,"harnesses":5}' },
+        { tone: "ok", label: "status", text: diagnosticsJson },
       ],
     },
     cliProject: {
       title: "npx hmoc-steward-acp --project .",
       summary:
-        "Gắn hmoc-steward-acp@0.7.1 vào ./opencode.json, giữ nguyên comment và không lưu bất kỳ bí mật vendor nào trong config dự án.",
+        "Thêm hmoc-steward-acp@0.8.0 vào ./opencode.json, giữ nguyên chú thích và không lưu thông tin bí mật của nhà cung cấp.",
       lines: [
         { tone: "prompt", label: "cli", text: "npx hmoc-steward-acp --project ." },
-        { tone: "tool", label: "patch", text: './opencode.json -> plugins: ["hmoc-steward-acp@0.7.1"]' },
+        { tone: "tool", label: "patch", text: './opencode.json -> plugins: ["hmoc-steward-acp@0.8.0"]' },
         { tone: "ok", label: "tiếp", text: "Khởi động lại OpenCode V2 hoặc kiểm tra bằng --check" },
       ],
     },
     tuiHarnesses: {
       title: "/acp-harnesses",
       summary:
-        "Mở hộp thoại TUI tách qua RPC (đồng bộ với Settings > ACP Harnesses trên Desktop) để xem baseline, alias và thư mục tài khoản cô lập.",
+        "Quản lý harness và tài khoản trong TUI hoặc tại Settings > ACP Harnesses trên Desktop.",
       lines: [
         { tone: "prompt", label: "tui", text: "/acp-harnesses" },
-        { tone: "agent", label: "rpc", text: "STEWARD_PROVIDER_RPC · đã đăng ký 5 harness" },
-        { tone: "ok", label: "accounts", text: "devin | antigravity | claude-acp | cursor | github-copilot-acp" },
+        { tone: "agent", label: "rpc", text: "@opencode/plugin/rpc · STEWARD_PROVIDER_RPC · 19 phương thức" },
+        { tone: "ok", label: "harnesses", text: "devin | antigravity | claude-acp | cursor | github-copilot-acp" },
+        { tone: "tool", label: "menu", text: "[a] Kho đa tài khoản · [d] Kho quy tắc từ chối chi tiết" },
+        { tone: "tool", label: "menu", text: "[i] Chính sách bridge · [v] Thông tin bí mật chỉ cho phép ghi" },
+        { tone: "muted", label: "ACP-V2-47", text: "Các thao tác [n], [U], [f] phụ thuộc vào tính năng được hỗ trợ và mặc định bị tắt trong môi trường sản xuất." },
       ],
     },
     tuiConnect: {
       title: "/connect",
       summary:
-        "Dùng luồng /connect gốc của OpenCode đồng bộ với /acp-harnesses, cô lập từng tài khoản theo thư mục vendor (GROK_HOME, CLAUDE_CONFIG_DIR, COPILOT_HOME).",
+        "Lệnh /connect của OpenCode và /acp-harnesses của Steward đồng bộ hai chiều kho đa tài khoản.",
       lines: [
         { tone: "prompt", label: "tui", text: "/connect" },
-        { tone: "tool", label: "auth", text: "Vendor home cô lập · 0 credential trong opencode.json" },
-        { tone: "ok", label: "synced", text: "Làm mới catalog qua session/new giới hạn (0 prompt frame)" },
+        { tone: "tool", label: "vault", text: "Thư mục riêng cho từng tài khoản với quyền 0o700 · không lưu thông tin xác thực trong opencode.json" },
+        { tone: "ok", label: "auth", text: "verifyManualAuth · không gửi khung prompt nào" },
       ],
     },
     tuiCompact: {
       title: "/compact",
       summary:
-        "Nén có nhận thức barrier: peer ACP ấm nén tại chỗ giữ nguyên quyền role; barrier lạnh hoặc native xoay phiên mới sạch sẽ và phát lại các lượt sau barrier.",
+        "Steward lưu supportsCompact khi kết thúc lượt đầu tiên. Phiên ACP đang hoạt động có thể nén tại chỗ. Nếu gặp rào cản lạnh hoặc rào cản gốc của OpenCode, Steward tạo phiên mới.",
       lines: [
         { tone: "prompt", label: "tui", text: "/compact" },
-        { tone: "plan", label: "barrier", text: "Peer ấm: tại chỗ · Barrier lạnh: xoay phiên + replay" },
+        { tone: "plan", label: "seed", text: "Khởi tạo phiên mới từ phần cuối lịch sử được bảo vệ (120k ký tự) · phát lại các lượt sau rào cản" },
         { tone: "ok", label: "state", text: "Đã cập nhật SessionBindingDocument · không lặp prompt" },
       ],
     },
@@ -523,17 +563,17 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       defaultTask: "rà soát check lỗi và đề xuất bản vá tối giản",
       harnesses: {
         devin: { session: "ses_4f9c…", model: "devin/swe-2-high#max" },
-        antigravity: { session: "ses_7Kq2…", model: "antigravity/gemini-4-neon#xhigh" },
-        "claude-acp": { session: "ses_9Ac1…", model: "claude-acp (0.115.0)" },
-        cursor: { session: "ses_2Cr8…", model: "cursor (Grok Build 2.x)" },
-        "github-copilot-acp": { session: "ses_5Cp4…", model: "nd-delegate (Auto / Account default)" },
+        antigravity: { session: "ses_7Kq2…", model: "antigravity/gemini-4-neon#xhigh · phiên con chuyển sang gemini-4-hydrogen#xhigh khi hết hạn mức" },
+        "claude-acp": { session: "ses_9Ac1…", model: "claude-acp (0.117.1)" },
+        cursor: { session: "ses_2Cr8…", model: "cursor (2026.12.10 / Grok Build)" },
+        "github-copilot-acp": { session: "ses_5Cp4…", model: "copilot (1.0.125) · nd-delegate (Auto / Account default)" },
       },
     },
     configSnippet: {
       title: "opencode.json · harnesses.*",
       summary:
         "Tinh chỉnh từng dự án: chỉ định bin tường minh (fail-closed nếu thiếu), chỉnh chế độ bridge opencode_subagent, hoặc chọn runtimeVariant cho Copilot.",
-      note: 'Hỗ trợ alias: claude -> claude-acp; grok-build / grok -> cursor. Khóa 0.6.x cũ bị từ chối nạp.',
+      note: "Steward từ chối nạp plugin (fail-closed) nếu opencode.json chứa khóa thông tin xác thực như apiKey, token hoặc secret.",
     },
     envBypass: {
       title: "HMOC_STEWARD_STARTUP_DISCOVERY=off",
@@ -555,34 +595,60 @@ export const CONSOLE_COPY: Record<Locale, ConsoleCopy> = {
       ],
     },
     retiredMigration: {
-      titlePrefix: "Lệnh 0.6.x đã nghỉ hưu · ",
-      hostedSummary:
-        "0.7.1 đã thay các slash command phiên hosted 0.6.x bằng Harness-as-Model: chọn thẳng provider/model trong bộ chọn model gốc của OpenCode.",
-      quarantinedSummary:
-        "Freebuff đã được cách ly vào legacy/ trước 0.7.0 và KHÔNG nằm trong 5 ACP Harness đang hoạt động của Steward.",
-      delegateSummary:
-        "0.7.1 đã bỏ lớp delegate tùy biến cũ để dùng công cụ builtin subagent gốc của OpenCode.",
-      setupSummary:
-        "0.7.1 đã bỏ wizard cài đặt và tool doctor: discovery khi khởi động không cần setup, còn chẩn đoán chuyển sang CLI --check / --diagnostics và /acp-harnesses.",
+      titlePrefix: "Đã bỏ từ Steward 0.8.0 hoặc trước đó · ",
       labels: {
         retired: "đã bỏ",
-        replaceWith: "0.7.1",
+        replaceWith: "0.8.0",
         why: "lý do",
       },
-      hostedReplace: "Chọn devin/* hoặc antigravity/* trong model picker của OpenCode (hoặc /acp-harnesses)",
-      hostedWhy: "OpenCode V2 quản lý trực tiếp transcript gốc, diff và bảng quyền",
-      quarantinedReplace: "Dùng devin, antigravity, claude-acp, cursor, hoặc github-copilot-acp",
-      quarantinedWhy: "Đã cách ly vào legacy/ · Freebuff chỉ là liên kết giới thiệu bên ngoài",
-      delegateReplace: "subagent devin-delegate | subagent antigravity-delegate | subagent cursor-delegate",
-      delegateWhy: "Phiên con OpenCode gốc hỗ trợ session/load và ánh xạ ses_fsub*",
-      setupReplace: "npx hmoc-steward-acp --check  |  --diagnostics --json  |  /acp-harnesses",
-      setupWhy: "Discovery không cần wizard (0 prompt frame) + đồng bộ /connect gốc",
+      hosted: {
+        summary: "Với Steward 0.8.0, bạn chọn mô hình trực tiếp trong OpenCode thay vì dùng lệnh mở phiên từ xa của bản 0.6.x.",
+        replace: "Chọn devin/* hoặc antigravity/* trong bộ chọn mô hình của OpenCode hoặc qua /acp-harnesses.",
+        why: "OpenCode V2 quản lý lịch sử hội thoại của phiên chính, các thay đổi trong mã và quyền truy cập.",
+      },
+      quarantined: {
+        summary: "Freebuff không nằm trong 5 harness ACP đang hoạt động của Steward.",
+        replace: "Dùng devin, antigravity, claude-acp, cursor hoặc github-copilot-acp.",
+        why: "Mã chạy Freebuff chỉ còn trong legacy/. Liên kết giới thiệu dẫn đến trang bên ngoài.",
+      },
+      delegate: {
+        summary: "Steward 0.8.0 dùng công cụ subagent có sẵn trong OpenCode thay cho lệnh giao việc tùy chỉnh.",
+        replace: "subagent devin-delegate | subagent antigravity-delegate | subagent cursor-delegate",
+        why: "Phiên con của OpenCode hỗ trợ session/load và ánh xạ ses_fsub*.",
+      },
+      setup: {
+        summary: "Steward 0.8.0 tự phát hiện các harness khi khởi động, không cần trình hướng dẫn thiết lập.",
+        replace: "npx hmoc-steward-acp --check  |  --diagnostics --json  |  /acp-harnesses",
+        why: "Quá trình phát hiện không gửi yêu cầu nào đến mô hình. Dùng /connect để đăng nhập.",
+      },
+      factory: {
+        summary: "Steward 0.8.0 đã thay hàm khởi tạo plugin của bản 0.7.x.",
+        replace: "createStewardAcpPlugin",
+        why: "Hàm khởi tạo mới ở phía máy chủ dùng @opencode/plugin/rpc.",
+      },
+      cliArgs: {
+        steward: {
+          summary: "Steward 0.8.0 dùng cờ thay cho hai lệnh con preview và apply.",
+          replace: "npx hmoc-steward-acp --check  |  --diagnostics --json  |  --project .",
+          why: "Các cờ này lần lượt kiểm tra điều kiện cần, xuất báo cáo chẩn đoán đã ẩn dữ liệu nhạy cảm hoặc cập nhật ./opencode.json.",
+        },
+        copilot: {
+          summary: "Dùng lệnh đăng nhập mới của GitHub Copilot CLI.",
+          replace: "copilot login",
+          why: "Bạn không còn cần lệnh con auth khi đăng nhập.",
+        },
+      },
+      oauthLegacy: {
+        summary: "Antigravity hiện dùng chung một cách đăng nhập Google cho tài khoản cá nhân và doanh nghiệp.",
+        replace: 'Chọn "Google account (Personal or Enterprise)" trong /connect.',
+        why: "Antigravity đã bỏ tùy chọn OAuth riêng cho tài khoản doanh nghiệp.",
+      },
     },
     unknown: {
-      title: "Không phải lệnh Steward 0.7.1",
+      title: "Không phải lệnh Steward 0.8.0",
       summary:
         "Thử npx hmoc-steward-acp --check, /acp-harnesses, /compact, subagent antigravity-delegate, hoặc harnesses.cursor.",
     },
-    emptyTitle: "Gõ một lệnh 0.7.1",
+    emptyTitle: "Nhập một lệnh của Steward 0.8.0",
   },
 };
